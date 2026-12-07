@@ -1,0 +1,79 @@
+[
+  {
+    "id": "en-late",
+    "language": "en",
+    "source": "Residents gathered in the school gym on Thursday evening. The meeting started a few minutes late after a microphone failed. The town council approved a six-month ban on overnight truck parking on Elm Street. New parking signs will go up on Monday.",
+    "reference": "The town council approved a six-month ban on overnight truck parking on Elm Street.",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "en-lead",
+    "language": "en",
+    "source": "The museum will waive admission fees on the first Sunday of each month. Previously only school groups could enter free on Sundays. Visitors still need to book a timed ticket online. The café will keep its usual hours.",
+    "reference": "The museum will waive admission fees on the first Sunday of each month.",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "fa-late",
+    "language": "fa",
+    "source": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد. حاضران چند عکس قدیمی از محله را تماشا کردند. شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند. چراغ‌های مسیر اصلی پیش از اجرای برنامه بررسی می‌شوند.",
+    "reference": "شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "fa-lead",
+    "language": "fa",
+    "source": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز مراجعه می‌کردند. ساعت پاسخگویی از هشت صبح تا دوازده ظهر خواهد بود. شمارهٔ تماس روی تابلوی ورودی نصب می‌شود.",
+    "reference": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند.",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "ps-late",
+    "language": "ps",
+    "source": "غونډه د ښوونځي په تالار کې سهار پیل شوه. ګډونوالو له چای وروسته د تېر کال راپور واورېد. ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي. د رغونې پر مهال به خلکو ته د اوبو ټانکر ولاړ وي.",
+    "reference": "ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي.",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "ps-lead",
+    "language": "ps",
+    "source": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي. دوکاندارانو تېر کال د ګڼې ګوڼې په اړه شکایت کړی و. موټرچلوونکي تر څنګ کوڅه کې له وړیا تمځای څخه کار اخیستلی شي. نوې نښې به د یکشنبې په ماښام ولګول شي.",
+    "reference": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي.",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "prs-late",
+    "language": "prs",
+    "source": "نشست در صحن مکتب در آغاز روز برگزار شد. چند تن از باشندگان دربارۀ هوای سرد صحبت کردند. شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود. باشندگان در این مدت می‌توانند از پل کنار بازار بگذرند.",
+    "reference": "شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود.",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "prs-lead",
+    "language": "prs",
+    "source": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند. پیش از این کتابخانه ساعت پنج بسته می‌شد. محصلان می‌توانند از اتاق مطالعه استفاده کنند. ساعت کاری روزهای دیگر به همان شکل ادامه دارد.",
+    "reference": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند.",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "zh-late",
+    "language": "zh",
+    "source": "听证会在社区活动室举行。街坊先看了去年拍摄的河岸照片。市政府决定从下周起暂停河岸停车场运营两个月。临时停车位将设在体育馆旁边。",
+    "reference": "市政府决定从下周起暂停河岸停车场运营两个月。",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "ar-late",
+    "language": "ar",
+    "source": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. استمع الحاضرون أولًا إلى تقرير الأنشطة السابقة. قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه. تستأنف المحال عملها صباح الخميس.",
+    "reference": "قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+    "key_sentence_position": 3
+  },
+  {
+    "id": "ur-late",
+    "language": "ur",
+    "source": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ شرکا نے پہلے گزشتہ ماہ کی رپورٹ سنی۔ بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔ اس دوران لوگ بازار کے پاس والا پل استعمال کر سکیں گے۔",
+    "reference": "بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔",
+    "key_sentence_position": 3
+  }
+]

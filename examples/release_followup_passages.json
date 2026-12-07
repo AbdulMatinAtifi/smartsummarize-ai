@@ -1,0 +1,51 @@
+[
+  {
+    "id": "en-check",
+    "language": "en",
+    "source": "The board meeting started after a brief delay. The pool will close on Friday. The recreation building also houses a gym, a café, a meeting hall, two changing rooms, and a small equipment store.",
+    "reference": "The pool will close on Friday.",
+    "key_sentence_position": 2
+  },
+  {
+    "id": "fa-check",
+    "language": "fa",
+    "source": "آزمون فردا لغو شد. در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود. مدرسه زمان تازه را تا پایان هفته اعلام می‌کند.",
+    "reference": "آزمون فردا لغو شد.",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "ps-check",
+    "language": "ps",
+    "source": "په ښوونځي کې غونډه وشوه. د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي. خلک کولای شي له غرمې مخکې روغتیايي مرکز ته ورشي.",
+    "reference": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي.",
+    "key_sentence_position": 2
+  },
+  {
+    "id": "prs-check",
+    "language": "prs",
+    "source": "هفتهٔ گذشته باران زیاد بارید. شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند. کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+    "reference": "شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند.",
+    "key_sentence_position": 2
+  },
+  {
+    "id": "zh-check",
+    "language": "zh",
+    "source": "博物馆明天恢复开放。这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。参观者仍需提前预约。",
+    "reference": "博物馆明天恢复开放。",
+    "key_sentence_position": 1
+  },
+  {
+    "id": "ar-check",
+    "language": "ar",
+    "source": "وُزِّعت أوراق الاجتماع على الأعضاء عند الباب. أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس. تضم لجنة النقل ممثلين عن المدارس والمكتبات والمراكز الرياضية والأندية المحلية.",
+    "reference": "أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس.",
+    "key_sentence_position": 2
+  },
+  {
+    "id": "ur-check",
+    "language": "ur",
+    "source": "صبح سے بارش ہو رہی تھی۔ ریلوے نے شام کی آخری گاڑی منسوخ کر دی۔ مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر سکتے ہیں۔",
+    "reference": "ریلوے نے شام کی آخری گاڑی منسوخ کر دی۔",
+    "key_sentence_position": 2
+  }
+]

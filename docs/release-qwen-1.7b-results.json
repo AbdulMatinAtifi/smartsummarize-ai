@@ -1,0 +1,112 @@
+[
+  {
+    "model": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "decoding": "greedy",
+    "model_load_seconds": 2.158,
+    "outputs": [
+      {
+        "id": "en-late",
+        "summary": "Residents gathered in the school gym on Thursday evening, and the town council approved a six-month ban on overnight truck parking on Elm Street.",
+        "seconds": 3.7643
+      },
+      {
+        "id": "en-lead",
+        "summary": "The museum will waive admission fees on the first Sunday of each month, allowing visitors to enter free, while the café will maintain its usual hours.",
+        "seconds": 3.2387
+      },
+      {
+        "id": "fa-late",
+        "summary": "برنامه با سخنرانی مدیر مدرسه آغاز شد و شهرداری تصویب کرد که پارک محله تا ساعت ده شب باز بماند.",
+        "seconds": 5.4694
+      },
+      {
+        "id": "fa-lead",
+        "summary": "مرکز بهداشت محله از شنبه به دوازده ظهر ساعت پاسخگویی را آغاز می‌کند.",
+        "seconds": 4.3421
+      },
+      {
+        "id": "ps-late",
+        "summary": "د رغونې پر مهال به خلکو ته د اوبو ټانکر ولاړ وي.",
+        "seconds": 5.4838
+      },
+      {
+        "id": "ps-lead",
+        "summary": "د ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي.",
+        "seconds": 4.8566
+      },
+      {
+        "id": "prs-late",
+        "summary": "نشست در صحن مکتب در آغاز روز برگزار شد و باشندگان دربارۀ هوای سرد صحبت کردند.",
+        "seconds": 5.7259
+      },
+      {
+        "id": "prs-lead",
+        "summary": "کتابخانه شهر به هفتۀ آینده ساعت پنج به هشت شام باز می‌ماند.",
+        "seconds": 4.1636
+      },
+      {
+        "id": "zh-late",
+        "summary": "听证会决定暂停河岸停车场运营两个月，临时停车位设在体育馆旁边。",
+        "seconds": 2.6553
+      },
+      {
+        "id": "ar-late",
+        "summary": "بدأ الاجتماع في قاعة المدرسة بعد الظهر، وقرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه، وستستأنف المحال عملها صباح الخميس.",
+        "seconds": 4.0499
+      },
+      {
+        "id": "ur-late",
+        "summary": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ بلدیہ نے دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔",
+        "seconds": 5.8789
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3-1.7B-Q8_0.gguf"
+  },
+  {
+    "model": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "decoding": "greedy",
+    "model_load_seconds": 2.158,
+    "outputs": [
+      {
+        "id": "en-check",
+        "summary": "The board meeting started after a brief delay, and the pool will close on Friday.",
+        "seconds": 1.6388
+      },
+      {
+        "id": "fa-check",
+        "summary": "آزمون فردا لغو شد.",
+        "seconds": 2.6004
+      },
+      {
+        "id": "ps-check",
+        "summary": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي.",
+        "seconds": 4.0025
+      },
+      {
+        "id": "prs-check",
+        "summary": "هفته گذشته باران زیاد بارید و کارمندان یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+        "seconds": 4.2127
+      },
+      {
+        "id": "zh-check",
+        "summary": "博物馆明天恢复开放，其大厅曾展出书画、古籍、青铜器和历史照片，参观者仍需提前预约。",
+        "seconds": 2.0191
+      },
+      {
+        "id": "ar-check",
+        "summary": "أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس.",
+        "seconds": 2.0563
+      },
+      {
+        "id": "ur-check",
+        "summary": "صبح سے بارش ہو رہی تھی، ریلوے نے شام کی آخری گاڑی منسوخ کر دی، مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر",
+        "seconds": 6.6783
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3-1.7B-Q8_0.gguf"
+  }
+]

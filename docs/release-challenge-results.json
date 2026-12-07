@@ -1,0 +1,402 @@
+{
+  "baseline": [
+    {
+      "id": "en-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "Residents gathered in the school gym on Thursday evening.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "Residents gathered in the school gym on Thursday evening. The meeting started a few minutes late after a microphone failed.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "Residents gathered in the school gym on Thursday evening. The meeting started a few minutes late after a microphone failed. The town council approved a six-month ban on overnight truck parking on Elm Street.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "en-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "The museum will waive admission fees on the first Sunday of each month.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "The museum will waive admission fees on the first Sunday of each month. Previously only school groups could enter free on Sundays.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "The museum will waive admission fees on the first Sunday of each month. Previously only school groups could enter free on Sundays. The café will keep its usual hours.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد. حاضران چند عکس قدیمی از محله را تماشا کردند.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد. حاضران چند عکس قدیمی از محله را تماشا کردند. شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز مراجعه می‌کردند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز مراجعه می‌کردند. ساعت پاسخگویی از هشت صبح تا دوازده ظهر خواهد بود.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "غونډه د ښوونځي په تالار کې سهار پیل شوه.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "غونډه د ښوونځي په تالار کې سهار پیل شوه. ګډونوالو له چای وروسته د تېر کال راپور واورېد.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "غونډه د ښوونځي په تالار کې سهار پیل شوه. ګډونوالو له چای وروسته د تېر کال راپور واورېد. ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي. دوکاندارانو تېر کال د ګڼې ګوڼې په اړه شکایت کړی و.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي. دوکاندارانو تېر کال د ګڼې ګوڼې په اړه شکایت کړی و. نوې نښې به د یکشنبې په ماښام ولګول شي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "prs-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "نشست در صحن مکتب در آغاز روز برگزار شد.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "نشست در صحن مکتب در آغاز روز برگزار شد. چند تن از باشندگان دربارۀ هوای سرد صحبت کردند.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "نشست در صحن مکتب در آغاز روز برگزار شد. چند تن از باشندگان دربارۀ هوای سرد صحبت کردند. باشندگان در این مدت می‌توانند از پل کنار بازار بگذرند.",
+          "includes_main": false
+        }
+      }
+    },
+    {
+      "id": "prs-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند. پیش از این کتابخانه ساعت پنج بسته می‌شد.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند. پیش از این کتابخانه ساعت پنج بسته می‌شد. محصلان می‌توانند از اتاق مطالعه استفاده کنند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "zh-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "听证会在社区活动室举行。",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "听证会在社区活动室举行。 街坊先看了去年拍摄的河岸照片。",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "听证会在社区活动室举行。 街坊先看了去年拍摄的河岸照片。 市政府决定从下周起暂停河岸停车场运营两个月。",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ar-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "بدأ الاجتماع في قاعة المدرسة بعد الظهر.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. استمع الحاضرون أولًا إلى تقرير الأنشطة السابقة.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. استمع الحاضرون أولًا إلى تقرير الأنشطة السابقة. قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ur-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ شرکا نے پہلے گزشتہ ماہ کی رپورٹ سنی۔",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ شرکا نے پہلے گزشتہ ماہ کی رپورٹ سنی۔ بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔",
+          "includes_main": true
+        }
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "id": "en-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "The town council approved a six-month ban on overnight truck parking on Elm Street.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "Residents gathered in the school gym on Thursday evening. The town council approved a six-month ban on overnight truck parking on Elm Street.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "Residents gathered in the school gym on Thursday evening. The meeting started a few minutes late after a microphone failed. The town council approved a six-month ban on overnight truck parking on Elm Street.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "en-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "The museum will waive admission fees on the first Sunday of each month.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "The museum will waive admission fees on the first Sunday of each month. Previously only school groups could enter free on Sundays.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "The museum will waive admission fees on the first Sunday of each month. Previously only school groups could enter free on Sundays. The café will keep its usual hours.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد. شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد. حاضران چند عکس قدیمی از محله را تماشا کردند. شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز مراجعه می‌کردند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "مرکز بهداشت محله از شنبه خدمات نوبت‌دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز مراجعه می‌کردند. ساعت پاسخگویی از هشت صبح تا دوازده ظهر خواهد بود.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي. د رغونې پر مهال به خلکو ته د اوبو ټانکر ولاړ وي.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "غونډه د ښوونځي په تالار کې سهار پیل شوه. ولسوالۍ پرېکړه وکړه چې د کلي د اوبو بند شوی پایپ به تر جمعې پورې ورغوي. د رغونې پر مهال به خلکو ته د اوبو ټانکر ولاړ وي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي. موټرچلوونکي تر څنګ کوڅه کې له وړیا تمځای څخه کار اخیستلی شي.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کوي. دوکاندارانو تېر کال د ګڼې ګوڼې په اړه شکایت کړی و. موټرچلوونکي تر څنګ کوڅه کې له وړیا تمځای څخه کار اخیستلی شي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "prs-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود. باشندگان در این مدت می‌توانند از پل کنار بازار بگذرند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "نشست در صحن مکتب در آغاز روز برگزار شد. شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود. باشندگان در این مدت می‌توانند از پل کنار بازار بگذرند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "prs-lead",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند. پیش از این کتابخانه ساعت پنج بسته می‌شد.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "کتابخانۀ عامۀ شهر از هفتۀ آینده روزهای پنج‌شنبه تا ساعت هشت شام باز می‌ماند. پیش از این کتابخانه ساعت پنج بسته می‌شد. ساعت کاری روزهای دیگر به همان شکل ادامه دارد.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "zh-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "市政府决定从下周起暂停河岸停车场运营两个月。",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "街坊先看了去年拍摄的河岸照片。 市政府决定从下周起暂停河岸停车场运营两个月。",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "听证会在社区活动室举行。 街坊先看了去年拍摄的河岸照片。 市政府决定从下周起暂停河岸停车场运营两个月。",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ar-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. استمع الحاضرون أولًا إلى تقرير الأنشطة السابقة. قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ur-late",
+      "key_sentence_position": 3,
+      "summaries": {
+        "short": {
+          "text": "بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔ اس دوران لوگ بازار کے پاس والا پل استعمال کر سکیں گے۔",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ بلدیہ نے اعلان کیا کہ دریا کا پیدل پل پیر سے ایک ہفتے کے لیے بند ہوگا۔ اس دوران لوگ بازار کے پاس والا پل استعمال کر سکیں گے۔",
+          "includes_main": true
+        }
+      }
+    }
+  ]
+}

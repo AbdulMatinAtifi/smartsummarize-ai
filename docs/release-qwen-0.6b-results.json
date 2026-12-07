@@ -1,0 +1,63 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "model_load_seconds": 65.776,
+  "outputs": [
+    {
+      "id": "en-late",
+      "summary": "Residents gathered in the school gym on Thursday evening. The meeting started a few minutes late after a microphone failed. The town council approved a six-month ban on overnight truck parking on Elm Street. New parking signs will go up on Monday.",
+      "seconds": 12.059
+    },
+    {
+      "id": "en-lead",
+      "summary": "The museum will waive admission fees on the first Sunday of each month, allowing school groups to enter free on Sundays, while visitors still need to book a timed ticket online.",
+      "seconds": 9.2034
+    },
+    {
+      "id": "fa-late",
+      "summary": "برنامه با سخنرانی کوتاه مدیر مدرسه آغاز شد، و حاضران چند عکس قدیمی از محله را تماشا کردند. شهرداری تصویب که پارک محله",
+      "seconds": 16.9889
+    },
+    {
+      "id": "fa-lead",
+      "summary": "مرکز بهداشت محله از شنبه خدمات نوبت به مرکز مراجعه دهی تلفنی را آغاز می‌کند. پیش از این مراجعان برای گرفتن نوبت به مرکز",
+      "seconds": 22.2645
+    },
+    {
+      "id": "ps-late",
+      "summary": "غونډه د ښوونځي په تالار کې سهار پیل شوه. د رغونې پر مهال به خلکو ته د اوبو ټانکر ولاړ وي.",
+      "seconds": 13.7502
+    },
+    {
+      "id": "ps-lead",
+      "summary": "چې د دوکاندارانو تېر کال د ګڼې ګوڼې په اړه شکایت کړی و. نوې نښې به د یکشنبې په ماښام ولګول شي.",
+      "seconds": 15.0151
+    },
+    {
+      "id": "prs-late",
+      "summary": "در آغاز روز، در صحن مکتب دربارۀ هوای سرد، شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود. باش",
+      "seconds": 15.1741
+    },
+    {
+      "id": "prs-lead",
+      "summary": "کتابخانۀ عامۀ شهر در هفتۀ آینده روزهای پنج شنبه تا ساعت هشت شام باز می‌ماند.",
+      "seconds": 10.254
+    },
+    {
+      "id": "zh-late",
+      "summary": "听证会在社区活动室举行。市政府决定从下周起暂停河岸停车场运营两个月，临时停车位将设在体育馆旁边。",
+      "seconds": 6.6929
+    },
+    {
+      "id": "ar-late",
+      "summary": "بدأ الاجتماع في قاعة المدرسة بعد الظهر. قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+      "seconds": 6.3387
+    },
+    {
+      "id": "ur-late",
+      "summary": "اجلاس صبح اسکول کے ہال میں شروع ہوا۔ شرکا نے پہلے گزشتہ ماہ کی رپورٹ سنی۔ بلدیہ نے اعلان کیا کہ دری",
+      "seconds": 14.8753
+    }
+  ],
+  "decoding": "unseeded sampling using checkpoint defaults"
+}

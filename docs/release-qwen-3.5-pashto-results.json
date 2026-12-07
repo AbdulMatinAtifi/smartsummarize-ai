@@ -1,0 +1,39 @@
+[
+  {
+    "model": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "decoding": "greedy",
+    "model_load_seconds": 2.68,
+    "pashto_prompt": true,
+    "outputs": [
+      {
+        "id": "ps-late",
+        "summary": "د ښوونځي په تالار کې د سهار ګډونوالو د تېر کال راپور واورې او ولسوالۍ پرېکړه وکړه چې د کلي اوبو بند شوی پایپ تر جمعې پورې ورغوي او د رغونې پر مهال د اوبو ټانکرونه به ورکړل شي",
+        "seconds": 14.7192
+      },
+      {
+        "id": "ps-lead",
+        "summary": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کړی او نوې نښې به د یکشنبې په ماښام ولګول شي.",
+        "seconds": 8.2499
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3.5-4B-UD-Q4_K_XL.gguf"
+  },
+  {
+    "model": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "decoding": "greedy",
+    "model_load_seconds": 2.68,
+    "pashto_prompt": true,
+    "outputs": [
+      {
+        "id": "ps-check",
+        "summary": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي او خلک کولای شي له غرمې مخکې په ښوونځي کې د غونډې ته ورشي.",
+        "seconds": 7.7505
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3.5-4B-UD-Q4_K_XL.gguf"
+  }
+]

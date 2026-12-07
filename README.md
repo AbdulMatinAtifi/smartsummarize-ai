@@ -9,6 +9,8 @@ The release pilot exercised English, Persian, Pashto, Dari, Chinese, Arabic, and
 Urdu. The abstractive model introduced unsupported details in the pilot.
 Extractive mode returns source sentences and can miss the main point.
 See the [pilot results and release decision](docs/evaluation.md).
+The [release validation follow-up](docs/release-validation.md) tests less
+predictable sentence order and a separate abstractive checkpoint.
 
 ## Verify the foundation
 

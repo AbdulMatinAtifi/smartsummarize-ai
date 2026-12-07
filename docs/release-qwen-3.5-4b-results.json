@@ -1,0 +1,112 @@
+[
+  {
+    "model": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "decoding": "greedy",
+    "model_load_seconds": 2.704,
+    "outputs": [
+      {
+        "id": "en-late",
+        "summary": "The town council approved a six-month ban on overnight truck parking on Elm Street.",
+        "seconds": 3.9867
+      },
+      {
+        "id": "en-lead",
+        "summary": "The museum will waive admission fees for all visitors on the first Sunday of each month, replacing the previous policy that allowed only school groups free entry on Sundays, while requiring timed tickets to be booked online and keeping café hours unchanged.",
+        "seconds": 5.6961
+      },
+      {
+        "id": "fa-late",
+        "summary": "شهرداری تصویب کرد که پارک محله از هفتهٔ آینده تا ساعت ده شب باز بماند.",
+        "seconds": 5.3483
+      },
+      {
+        "id": "fa-lead",
+        "summary": "مرکز بهداشت محله از شنبه با نصب شماره تماس روی تابلوی ورودی، خدمات نوبت‌دهی تلفنی را با ساعت پاسخگویی از هشت صبح تا دوازده ظهر آغاز می‌کند.",
+        "seconds": 7.0377
+      },
+      {
+        "id": "ps-late",
+        "summary": "ولسوالۍ د کلي د اوبو بند شوي پایپ د جمعې پورې د رغونې لپاره د چای وروسته د تېر کال راپور واورېدو پر مهال د ښوونځي په تالار کې د سهار پیل کولو پر مهال د اوبو ټانکر په واسطه د خلکو ته د ا",
+        "seconds": 13.0642
+      },
+      {
+        "id": "ps-lead",
+        "summary": "ښاروالۍ د دوشنبې له ورځې د بازار پر لوی سړک د موټرو تمول منع کړی دی.",
+        "seconds": 6.3299
+      },
+      {
+        "id": "prs-late",
+        "summary": "شاروالی اعلام کرد که پل پیاده‌رو از روز شنبه به مدت دو هفته بسته می‌شود.",
+        "seconds": 5.5273
+      },
+      {
+        "id": "prs-lead",
+        "summary": "کتابخانه عمومی شهر از هفته آینده روزهای پنج‌شنبه تا ساعت هشت شب باز خواهد ماند.",
+        "seconds": 3.8889
+      },
+      {
+        "id": "zh-late",
+        "summary": "市政府决定从下周起暂停河岸停车场运营两个月，并将临时停车位设在体育馆旁边。",
+        "seconds": 3.9125
+      },
+      {
+        "id": "ar-late",
+        "summary": "قرر المجلس إغلاق السوق يوم الأربعاء لإصلاح شبكة المياه.",
+        "seconds": 3.465
+      },
+      {
+        "id": "ur-late",
+        "summary": "بلدیہ نے اعلان کیا کہ پیر سے ایک ہفتے کے لیے دریا کا پیدل پل بند ہوگا اور لوگ بازار کے پاس والا پل استعمال کریں گے۔",
+        "seconds": 7.5885
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3.5-4B-UD-Q4_K_XL.gguf"
+  },
+  {
+    "model": "unsloth/Qwen3.5-4B-GGUF",
+    "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+    "decoding": "greedy",
+    "model_load_seconds": 2.704,
+    "outputs": [
+      {
+        "id": "en-check",
+        "summary": "The board meeting started after a brief delay and decided that the pool will close on Friday.",
+        "seconds": 3.0906
+      },
+      {
+        "id": "fa-check",
+        "summary": "آزمون فردا لغو شد و مدرسه زمان جدید را تا پایان هفته اعلام می‌کند.",
+        "seconds": 3.5851
+      },
+      {
+        "id": "ps-check",
+        "summary": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي او خلک کولای شي له غرمې مخکې ورشي.",
+        "seconds": 7.1753
+      },
+      {
+        "id": "prs-check",
+        "summary": "هفتهٔ گذشته با باران زیاد، شاروالی آب ناحیه از صبح جمعه تا چاشت آب را قطع کرد و کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم کردند.",
+        "seconds": 6.6127
+      },
+      {
+        "id": "zh-check",
+        "summary": "博物馆将于明天恢复开放，但参观者仍需提前预约。",
+        "seconds": 2.3858
+      },
+      {
+        "id": "ar-check",
+        "summary": "أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس.",
+        "seconds": 3.0047
+      },
+      {
+        "id": "ur-check",
+        "summary": "ریلوے نے بارش کی وجہ سے شام کی آخری گاڑی منسوخ کر دی ہے اور مسافروں کو ٹکٹ تبدیل کرنے کے لیے دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر کا استعمال کرنے کی ہدایت کی ہے۔",
+        "seconds": 8.3804
+      }
+    ],
+    "runner": "llama.cpp b13046",
+    "checkpoint": "Qwen3.5-4B-UD-Q4_K_XL.gguf"
+  }
+]

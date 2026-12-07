@@ -1,0 +1,258 @@
+{
+  "baseline": [
+    {
+      "id": "en-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "The board meeting started after a brief delay.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "The board meeting started after a brief delay. The pool will close on Friday.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "The board meeting started after a brief delay. The pool will close on Friday. The recreation building also houses a gym, a café, a meeting hall, two changing rooms, and a small equipment store.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-check",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "آزمون فردا لغو شد.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "آزمون فردا لغو شد. در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "آزمون فردا لغو شد. در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود. مدرسه زمان تازه را تا پایان هفته اعلام می‌کند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "په ښوونځي کې غونډه وشوه.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "په ښوونځي کې غونډه وشوه. د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "په ښوونځي کې غونډه وشوه. د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي. خلک کولای شي له غرمې مخکې روغتیايي مرکز ته ورشي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "prs-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "هفتهٔ گذشته باران زیاد بارید.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "هفتهٔ گذشته باران زیاد بارید. شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "هفتهٔ گذشته باران زیاد بارید. شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند. کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "zh-check",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "博物馆明天恢复开放。",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "博物馆明天恢复开放。 这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "博物馆明天恢复开放。 这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。 参观者仍需提前预约。",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ar-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "وُزِّعت أوراق الاجتماع على الأعضاء عند الباب.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "وُزِّعت أوراق الاجتماع على الأعضاء عند الباب. أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "وُزِّعت أوراق الاجتماع على الأعضاء عند الباب. أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس. تضم لجنة النقل ممثلين عن المدارس والمكتبات والمراكز الرياضية والأندية المحلية.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ur-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "صبح سے بارش ہو رہی تھی۔",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "صبح سے بارش ہو رہی تھی۔ ریلوے نے شام کی آخری گاڑی منسوخ کر دی۔",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "صبح سے بارش ہو رہی تھی۔ ریلوے نے شام کی آخری گاڑی منسوخ کر دی۔ مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر سکتے ہیں۔",
+          "includes_main": true
+        }
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "id": "en-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "The recreation building also houses a gym, a café, a meeting hall, two changing rooms, and a small equipment store.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "The board meeting started after a brief delay. The recreation building also houses a gym, a café, a meeting hall, two changing rooms, and a small equipment store.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "The board meeting started after a brief delay. The pool will close on Friday. The recreation building also houses a gym, a café, a meeting hall, two changing rooms, and a small equipment store.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "fa-check",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود. مدرسه زمان تازه را تا پایان هفته اعلام می‌کند.",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "آزمون فردا لغو شد. در سال گذشته سالن مدرسه پس از تعمیر سقف، نصب پنجره و رنگ‌آمیزی دیوار دوباره افتتاح شده بود. مدرسه زمان تازه را تا پایان هفته اعلام می‌کند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ps-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي.",
+          "includes_main": true
+        },
+        "medium": {
+          "text": "د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي. خلک کولای شي له غرمې مخکې روغتیايي مرکز ته ورشي.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "په ښوونځي کې غونډه وشوه. د کلي روغتیايي مرکز د یکشنبې په ورځ وړیا واکسین ورکوي. خلک کولای شي له غرمې مخکې روغتیايي مرکز ته ورشي.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "prs-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند. کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "هفتهٔ گذشته باران زیاد بارید. شاروالی آب ناحیه را از صبح جمعه تا چاشت قطع می‌کند. کارمندان در آن مدت یک نل شکسته و دو شیر خراب را ترمیم می‌کنند.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "zh-check",
+      "key_sentence_position": 1,
+      "summaries": {
+        "short": {
+          "text": "这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "博物馆明天恢复开放。 这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "博物馆明天恢复开放。 这座建筑的大厅曾展出书画、古籍、青铜器和各地捐赠的历史照片。 参观者仍需提前预约。",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ar-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "تضم لجنة النقل ممثلين عن المدارس والمكتبات والمراكز الرياضية والأندية المحلية.",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس. تضم لجنة النقل ممثلين عن المدارس والمكتبات والمراكز الرياضية والأندية المحلية.",
+          "includes_main": true
+        },
+        "detailed": {
+          "text": "وُزِّعت أوراق الاجتماع على الأعضاء عند الباب. أقرّ المجلس تمديد الإعفاء من رسوم الحافلات حتى نهاية أغسطس. تضم لجنة النقل ممثلين عن المدارس والمكتبات والمراكز الرياضية والأندية المحلية.",
+          "includes_main": true
+        }
+      }
+    },
+    {
+      "id": "ur-check",
+      "key_sentence_position": 2,
+      "summaries": {
+        "short": {
+          "text": "مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر سکتے ہیں۔",
+          "includes_main": false
+        },
+        "medium": {
+          "text": "صبح سے بارش ہو رہی تھی۔ مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر سکتے ہیں۔",
+          "includes_main": false
+        },
+        "detailed": {
+          "text": "صبح سے بارش ہو رہی تھی۔ ریلوے نے شام کی آخری گاڑی منسوخ کر دی۔ مسافر اپنا ٹکٹ کل صبح دفتر، آن لائن سروس یا مرکزی اسٹیشن کے معلوماتی کاؤنٹر سے تبدیل کر سکتے ہیں۔",
+          "includes_main": true
+        }
+      }
+    }
+  ]
+}
