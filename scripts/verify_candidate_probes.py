@@ -217,6 +217,8 @@ PROBES = (
         "en",
         True,
     ),
+    ("Arabic everyone", "غادر الجميع السوق.", "غادر كل أحد السوق.", "ar", True),
+    ("Arabic everyone Auto", "غادر الجميع السوق.", "غادر كل أحد السوق.", None, True),
 )
 
 LANGUAGE_CONTROLS = {

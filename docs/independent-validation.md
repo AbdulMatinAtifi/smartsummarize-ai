@@ -6,21 +6,32 @@ release evidence for these changes.
 
 ## Prepare and freeze
 
-1. Ask authors who have not seen the guard, its probes, or previous outputs to
-   provide representative passages in each language being considered for
-   release. Use JSON with unique `id`, `language`, and `source` fields.
-   Retain main-point references and reviewer notes in a separate file keyed by
-   ID. Paraphrase traps and rare events can be a diagnostic set alongside the
-   representative sample.
-2. Freeze the source manifest, model, code, release targets, and intended
-   language claims before the first run. Use the same passage in paired
-   **Manual** and **Auto** runs. The supplied language is used by Manual. Auto
-   receives only the source text and uses the app's normal language path.
-3. Have native reviewers adjudicate Pashto and Dari, especially meaning,
-   language drift, qualifications, and critical actor, amount, or time changes.
-   Compare each displayed summary with its source and separately review the
-   raw candidate when one was returned. Hide the gate decision and condition
-   during initial quality scoring where practical.
+1. Commission two or more independent human authors per language. Target
+   100 eligible representative passages each for Pashto, Dari, and Persian
+   (85 is the planning floor at 30% fallback). Use the other four languages
+   for diagnostic evidence in this round. Keep representative and diagnostic
+   assignments and main-point references in a separate ID-keyed answer file.
+2. Before freezing, have a pair of native keyword auditors per relevant
+   language review the gate wording, weekday aliases, and ambiguity examples.
+   Do not give them the independent evaluation corpus. Use different people
+   for summary scoring and adjudication. Resolve proposed fixes and rerun
+   regressions before assigning the final gate hash.
+3. Start the pinned server and run token-only preflight. Preserve the submission,
+   eligible corpus, excluded IDs, and reasons. Hash the eligible corpus in
+   the freeze manifest. Preserve author independence by replacing exclusions
+   before freezing if needed to meet the sampling plan.
+
+   ```powershell
+   python -m scripts.preflight_corpus --corpus submitted.json --eligible independent.json --report token-audit.json
+   ```
+
+4. Freeze the eligible corpus, model, code, release targets, and intended
+   language claims before generation. Pair Manual and Auto on the same sources.
+   Manual uses the supplied language and Auto receives only the source text.
+5. After generation, send each summary scorer only their randomized language
+   CSV and scoring instructions. Use two independent native scorers and appoint
+   a third native reader per language to adjudicate. Keep gate lists, conditions,
+   and the coordinator key out of scoring. Text may reveal a verbatim fallback.
 
 ## Measure and decide
 
@@ -29,10 +40,14 @@ descriptive summary. Count unsupported facts in **displayed abstractive**
 outputs separately from the factuality and coverage of extractive fallbacks.
 Count supported drafts rejected by the gate, unsupported drafts displayed,
 incomplete generations, fallback rate, and main point captured on all
-attempts. Uncertain language or material facts require adjudication.
+attempts. Record factuality and severity separately. Count unresolved factual uncertainty
+as unsupported and potentially material until adjudicated. Report pre-adjudication
+exact agreement with denominators for factuality, severity (where either scorer
+flagged an issue), main point, and language fidelity per language. Record the
+third native reader’s adjudication separately.
 
 For each language and mode being claimed, the provisional targets remain zero
-observed displayed factual errors, at most 30% fallback, and at least 80%
+observed material factual errors, at most 30% fallback, and at least 80%
 main-point coverage. A missed target or unadjudicated material claim keeps that
 language and mode experimental. Do not tune on the same passages and count
 them again as independent evidence. If a fix is made, freeze a new evaluation
@@ -76,10 +91,14 @@ text, and fallback status. It does not score results. Keep independently
 reviewed judgments separately, keyed by passage ID and evaluation mode.
 
 Prepare randomized reviewer CSVs after generation. Share only the language CSV
-with reviewers. Keep the coordinator key private.
+and scoring instructions with reviewers. Keep the coordinator key private. The
+export uses random UUIDs, shuffled rows, one row per identical source/display
+pair per language, and UTF-8 with BOM. Use the supplied main-point reference
+only to judge coverage. The private key maps each judgment back to every
+underlying attempt.
 
 ```powershell
-python -m scripts.prepare_native_review --results validation-results.jsonl --corpus independent.json --destination native-review
+python -m scripts.prepare_native_review --results validation-results.jsonl --corpus independent.json --destination native-review --answer-key answer-key.json
 ```
 
 See the [release tiers and freeze policy](validation-freeze-policy.md).

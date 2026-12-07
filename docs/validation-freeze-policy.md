@@ -20,9 +20,12 @@ review and adjudication are required before a tier changes.
 
 Before measurement, record the confirmed Git commit and evaluation tag, gate
 bundle SHA-256, model file SHA-256, llama.cpp revision and settings, corpus
-SHA-256, and review instructions. The review-candidate tag is an immutable
-snapshot for checking the zip. The evaluation freeze follows the independent
-probe rerun. Any changes to the gate, prompts, model, runtime settings, or
+SHA-256, and review instructions. Keep the token-preflight exclusion log with the
+freeze record. The review-candidate tag is an immutable
+snapshot for checking the zip. The evaluation freeze follows pre-freeze native keyword and weekday review,
+resolution of its findings, and the final probe rerun. The audit team is
+separate from the native summary scorers and adjudicators. Keyword findings
+received after the freeze go into the next round. Any changes to the gate, prompts, model, runtime settings, or
 fallback rules require a new freeze and fresh independent passages.
 
 If a threshold is missed or a material claim is unresolved, keep the affected

@@ -156,3 +156,11 @@ def test_calendar_alias_and_noncausal_so_far_are_allowed():
 )
 def test_weekday_aliases_and_modal_may_are_allowed(source, summary, language):
     assert result(source, summary, language).supported
+
+
+@pytest.mark.parametrize("language", ["ar", None])
+def test_arabic_everyone_is_not_sunday(language):
+    assert result("غادر الجميع السوق.", "غادر كل أحد السوق.", language).supported
+    check = result("يفتح السوق يوم الجمعة.", "يفتح السوق يوم الأحد.", language)
+    assert not check.supported
+    assert "month or weekday" in check.reason
