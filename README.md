@@ -45,7 +45,22 @@ python -m pytest -q -s tests/test_real_model.py
 Remove-Item Env:SMARTSUMMARIZE_REAL_MODEL
 ```
 
-## Roadmap
+## Run the local app
+
+The local Streamlit interface keeps the current passage and summary in browser-session
+state for reruns. The app does not write submitted text to disk.
+
+```powershell
+python -m pip install -r requirements-ui.txt -r requirements-model.txt
+streamlit run app.py
+```
+
+Load a sample or paste a passage, choose a length, and select **Generate**.
+Use **Extractive** to run without model dependencies. The output includes the
+generation mode, any language or factuality warnings, statistics, and a UTF-8 TXT
+download. To run the interface tests, also install `requirements-dev.txt`.
+
+## Delivery phases
 
 1. Project foundation and offline tests
 2. Multilingual summarization engine and CPU smoke tests
