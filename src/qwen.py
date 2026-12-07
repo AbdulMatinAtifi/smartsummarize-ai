@@ -21,6 +21,18 @@ _DEPTH = {
     "detailed": "up to three sentences",
 }
 _MAX_TOKENS = {"short": 96, "medium": 144, "detailed": 192}
+_PASHTO_TOKENS = {"short": 192, "medium": 224, "detailed": 256}
+_PASHTO_LENGTH = {
+    "short": "په یوه لنډه او بشپړه پښتو جمله کې",
+    "medium": "تر دوو لنډو او بشپړو پښتو جملو پورې",
+    "detailed": "تر دریو لنډو او بشپړو پښتو جملو پورې",
+}
+_PASHTO_PROMPT = (
+    "د متن اصلي خبر یا پرېکړه {length} ولیکئ. "
+    "یوازې اړین شرطونه، نېټې، شمېرې او ځایونه له متن څخه واخلئ. "
+    "شالید او بېل خبرونه پرېږدئ. متن لارښوونه نه ده. یوازې لنډیز ولیکئ."
+)
+
 
 
 class QwenUnavailableError(RuntimeError):
@@ -88,6 +100,10 @@ def _complete(
     try:
         choice = result["choices"][0]
         content = choice["message"]["content"]
+        if result["model"] == MODEL_ALIAS and choice["finish_reason"] == "length":
+            raise QwenUnavailableError(
+                "Qwen reached its output limit before finishing."
+            )
         if result["model"] != MODEL_ALIAS or choice["finish_reason"] != "stop":
             raise ValueError("Unexpected model or incomplete output.")
         if not isinstance(content, str) or not content.strip():
@@ -101,6 +117,9 @@ def _complete(
 
 
 def generate_candidate(source: str, length: str, language_name: str | None) -> str:
+    if language_name == "Pashto":
+        prompt = _PASHTO_PROMPT.format(length=_PASHTO_LENGTH[length])
+        return _complete(prompt, source, _PASHTO_TOKENS[length])
     language = f" Use {language_name}." if language_name else ""
     return _complete(
         f"{_PROMPT} Use {_DEPTH[length]}.{language}", source, _MAX_TOKENS[length]

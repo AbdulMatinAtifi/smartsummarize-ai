@@ -76,7 +76,7 @@ def load_model() -> tuple[Any, Any, Any]:
         return _load_model()
 
 
-def _extract(text: str, length: str) -> str:
+def _extract(text: str, length: str, *, broaden_short: bool = False) -> str:
     sentences = split_sentences(text)
 
     def terms(sentence: str) -> set[str]:
@@ -93,7 +93,19 @@ def _extract(text: str, length: str) -> str:
         # Favor the lead while letting a strongly shared topic outweigh position.
         scores.append(0.55 / position + 0.45 * shared)
     ranked = sorted(range(len(sentences)), key=lambda index: -scores[index])
-    chosen = sorted(ranked[:EXTRACTIVE_SENTENCES[length]])
+    chosen = ranked[:EXTRACTIVE_SENTENCES[length]]
+    if broaden_short and length == "short" and len(sentences) > 1:
+        alternatives = [
+            index for index in ranked[1:] if sentences[index] != sentences[ranked[0]]
+        ]
+        if alternatives:
+            # Add a complementary source sentence instead of doubling down on the lead.
+            def extra_score(index: int) -> tuple[int, float]:
+                novel_terms = sentence_terms[index] - sentence_terms[ranked[0]]
+                return len(novel_terms), scores[index]
+
+            chosen.append(max(alternatives, key=extra_score))
+    chosen.sort()
     return " ".join(sentences[index] for index in chosen)
 
 
@@ -105,7 +117,7 @@ def _extractive_result(
     text: str, length: str, language: str | None, warnings: list[str],
     start: float, fallback_reason: str | None = None,
 ) -> Summary:
-    summary = _extract(text, length)
+    summary = _extract(text, length, broaden_short=fallback_reason is not None)
     return Summary(
         summary, "extractive", language, None, None, perf_counter() - start,
         tuple(warnings), fallback_reason,
