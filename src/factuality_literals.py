@@ -12,7 +12,7 @@ _WORD_NUMBERS = dict(enumerate(
 ))
 _WORD_VALUES = {word: str(value) for value, word in _WORD_NUMBERS.items()}
 _TOKEN = re.compile(
-    r"(?<!\w)(?:\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}|"
+    r"(?<!\w)(?:\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}(?::\d{2})?|"
     r"\d{1,3}(?:[,٬ \u202f\u00a0]\d{3})+(?:[.٫]\d+)?|"
     r"\d+(?:[.٫]\d+)?|"
     + "|".join(_WORD_VALUES)
@@ -25,6 +25,16 @@ _WEEKDAYS = (
 _WEEKDAY = re.compile(r"\b(?:" + "|".join(_WEEKDAYS) + r")\b", re.IGNORECASE)
 _NAME = re.compile(r"\b[A-Z][a-z]{1,}\b")
 _TEMPORAL_PREPOSITION = re.compile(r"\b(?:in|at|on|by|since)\s*$", re.IGNORECASE)
+_YEAR_CONTEXT = re.compile(
+    r"\b(?:in|since|during|by|from|until|year)\s*$", re.IGNORECASE,
+)
+_HOUR_CONTEXT = re.compile(
+    r"\b(?:opens?|opened|closes?|closed|starts?|started|ends?|ended|"
+    r"departs?|departed|arrives?|arrived|meets?|met|begins?|began|"
+    r"reopens?|reopened)\s+(?:at|by|until|before|after)\s*$",
+    re.IGNORECASE,
+)
+_TEMPORAL_END = re.compile(r"\s*(?:$|[.,;!?،。！？](?!\d))")
 _NEGATION = re.compile(r"\b(?:not|never|no|cannot)\b|n['’]t\b", re.IGNORECASE)
 _WORD = re.compile(r"[a-z]+", re.IGNORECASE)
 _FUNCTION_WORDS = {
@@ -47,8 +57,10 @@ def _fact(token: str) -> tuple[str, str]:
         except ValueError:
             return "literal", token
     if ":" in token:
-        hour, minute = map(int, token.split(":"))
-        return "time", f"{hour:02d}:{minute:02d}"
+        hour, minute, second = map(int, (token + ":00").split(":")[:3])
+        if hour >= 24 or minute >= 60 or second >= 60:
+            return "literal", token
+        return "time", f"{hour:02d}:{minute:02d}:{second:02d}"
     if token.casefold() in _WORD_VALUES:
         return "number", _WORD_VALUES[token.casefold()]
     translated = token.replace("٫", ".")
@@ -60,19 +72,33 @@ def _fact(token: str) -> tuple[str, str]:
 
 
 def _numeric_facts(text: str):
-    return (_fact(match[0]) for match in _TOKEN.finditer(_ascii_digits(text)))
+    normalized = _ascii_digits(text)
+    for match in _TOKEN.finditer(normalized):
+        kind, value = _fact(match[0])
+        if kind == "number" and match[0].isdigit():
+            before = normalized[:match.start()]
+            after = normalized[match.end():]
+            if _TEMPORAL_END.match(after):
+                if len(match[0]) == 4 and _YEAR_CONTEXT.search(before):
+                    kind = "year"
+                elif (
+                    len(match[0]) <= 2 and int(value) < 24
+                    and _HOUR_CONTEXT.search(before)
+                ):
+                    kind = "hour"
+        yield kind, value
 
 
 def _supports_numbers(source: str, summary: str) -> bool:
     available = Counter(_numeric_facts(source))
-    missing = Counter(_numeric_facts(summary)) - available
+    requested = Counter(_numeric_facts(summary))
     projections = Counter()
-    for (kind, value), count in available.items():
+    for (kind, value), count in (available - requested).items():
         if kind == "date":
-            projections["number", value[:4]] += count
-        elif kind == "time" and value.endswith(":00"):
-            projections["number", str(int(value[:2]))] += count
-    return not (missing - projections)
+            projections["year", value[:4]] += count
+        elif kind == "time" and value.endswith(":00:00"):
+            projections["hour", str(int(value[:2]))] += count
+    return not (requested - available - projections)
 
 
 def _named_amounts(text: str) -> dict[str, set[str]]:

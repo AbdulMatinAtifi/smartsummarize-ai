@@ -20,6 +20,7 @@ def result(source, summary, language=None):
     ("Alice received 1,000 tickets.", "Alice received 1000 tickets."),
     ("It opened on 2026-12-07.", "It opened in 2026."),
     ("It opens at 10:00.", "It opens at 10."),
+    ("It opens at 10:00:00.", "It opens at 10."),
     ("The shop opened on Monday and remains open.", "It has been open since Monday."),
     ("The hall closed owing to flooding.", "The hall closed because of flooding."),
     ("The hall closure was caused by rain.", "The hall closed because of rain."),
@@ -36,6 +37,12 @@ def test_equivalent_formatting_and_causal_markers(source, summary):
     ("Alice received 2 tickets and Bob received 3 tickets.",
      "Alice received 3 tickets and Bob received 2 tickets."),
     ("The shop opened at 10:30.", "The shop opened at 10."),
+    ("The shop opened at 10:00:30.", "The shop opened at 10."),
+    ("The shop opened at 10:00.", "The shop sold 10 tickets."),
+    ("The shop opened at 10:00.", "Attendance was capped at 10."),
+    ("The museum opened on 2026-12-07.", "The museum held 2026 books."),
+    ("The museum opened on 2026-12-07.", "The museum held 7 books."),
+    ("The museum opened in 2026.", "The museum held 2026 books."),
     ("The museum opened in 2026.", "The museum opened on 2026-12-07."),
 ])
 def test_literal_conflicts_reject_a_permissive_verdict(source, summary):

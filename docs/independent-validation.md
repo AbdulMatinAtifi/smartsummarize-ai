@@ -59,3 +59,12 @@ The runner writes one JSON object per attempt containing the language mode,
 reference language, selected language, draft where available, displayed
 text, and fallback status. It does not score results. Keep independently
 reviewed judgments separately, keyed by passage ID and evaluation mode.
+
+Prepare randomized reviewer CSVs after generation. Share only the language CSV
+with reviewers. Keep the coordinator key private.
+
+```powershell
+python -m scripts.prepare_native_review --results validation-results.jsonl --corpus independent.json --destination native-review
+```
+
+See the [release tiers and freeze policy](validation-freeze-policy.md).

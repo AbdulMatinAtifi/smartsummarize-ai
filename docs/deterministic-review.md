@@ -10,7 +10,8 @@ been blocked by semantic review. The Pashto timing draft was the newly blocked c
 The literal layer now normalizes Unicode decimal digits, grouping separators,
 ISO dates, whole-hour times, and a small English number-word vocabulary. It
 supports reducing a source date to its year or a source whole-hour time to
-its hour. The semantic reviewer still has to check the resulting time meaning.
+its hour in explicit English temporal contexts. Quantities cannot borrow these
+values. Other shorthand still goes through conservative literal checks. The semantic reviewer still has to check the resulting time meaning.
 English weekday, near-identical-clause polarity, and simple named-amount checks
 catch the reported counterexamples. Expanded causal cues catch the documented
 examples in English, Chinese, Persian, Pashto and Urdu. These remain
