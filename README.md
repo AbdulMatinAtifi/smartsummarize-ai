@@ -70,7 +70,8 @@ with mT5 XL-Sum. The output includes the generation mode, warnings, statistics, 
 download. To run the interface tests, also install `requirements-dev.txt`.
 
 The experimental source-checked Qwen option uses a separate local server.
-See [setup and factuality checks](docs/factuality-gate.md).
+See [setup and factuality checks](docs/factuality-gate.md) and the
+[blind-pilot release decision](docs/blind-factuality-report.md).
 
 [English screenshot](docs/screenshots/english-extractive.png) ·
 [Pashto screenshot](docs/screenshots/pashto-extractive.png)

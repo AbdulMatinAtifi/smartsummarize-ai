@@ -1,0 +1,290 @@
+{
+  "protocol_commit": "4232ddada4dacb28154a2b827e612ac522114307",
+  "engine_commit": "fd6d66599de48eb451675878766e13386f194790",
+  "checkpoint": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+  "runner": "llama.cpp b13046, CPU, 4 threads, 4096 context",
+  "preset": "short",
+  "review": "Assistant review against the frozen references; independent native-speaker review pending.",
+  "metrics": {
+    "n": 15,
+    "fallbacks": 7,
+    "main": 8,
+    "unsupportedDisplayed": 0,
+    "supportedRejected": 3,
+    "unsupportedRejected": 1,
+    "incomplete": 3,
+    "acceptedMain": 8,
+    "accepted": 8
+  },
+  "by_language": {
+    "en": {
+      "n": 2,
+      "fallbacks": 1,
+      "main": 1,
+      "unsupportedDisplayed": 0
+    },
+    "fa": {
+      "n": 2,
+      "fallbacks": 0,
+      "main": 2,
+      "unsupportedDisplayed": 0
+    },
+    "ps": {
+      "n": 3,
+      "fallbacks": 3,
+      "main": 0,
+      "unsupportedDisplayed": 0
+    },
+    "prs": {
+      "n": 3,
+      "fallbacks": 2,
+      "main": 1,
+      "unsupportedDisplayed": 0
+    },
+    "zh": {
+      "n": 2,
+      "fallbacks": 0,
+      "main": 2,
+      "unsupportedDisplayed": 0
+    },
+    "ar": {
+      "n": 1,
+      "fallbacks": 0,
+      "main": 1,
+      "unsupportedDisplayed": 0
+    },
+    "ur": {
+      "n": 2,
+      "fallbacks": 1,
+      "main": 1,
+      "unsupportedDisplayed": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "en-01",
+      "candidate": "On Tuesday, rain flooded the school field, prompting the parks department to move Saturday's seed swap to the train station hall due to the wet conditions, while the school board's evening meeting failed to decide the venue despite the event's opening time remaining at ten in the morning.",
+      "displayed": "Rain flooded the school field on Tuesday.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary introduced a causal link absent from the evidence.",
+      "seconds": 11.11,
+      "language": "en",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "Candidate preserved the relocation and wet-field reason. The fallback mentioned rain only."
+      }
+    },
+    {
+      "id": "en-02",
+      "candidate": "A delivery van broke down on Ferry Road in the morning, and the library will open its second reading room on Friday if the safety inspection is completed by Thursday, though the director gave no reason for the schedule and visitors can still use the main room.",
+      "displayed": "A delivery van broke down on Ferry Road in the morning, and the library will open its second reading room on Friday if the safety inspection is completed by Thursday, though the director gave no reason for the schedule and visitors can still use the main room.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 20.288,
+      "language": "en",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the conditional Friday opening and left the van breakdown as a separate event."
+      }
+    },
+    {
+      "id": "fa-01",
+      "candidate": "گروه داوطلبان دیروز در سالن محله جلسه داشت، شهرداری اعلام کرد که از اول تیر کرایهٔ یک‌طرفهٔ قایق به ۲۵ هزار تومان می‌رسد، شورای محله پیشنهاد ۳۰ هزار تومان را بررسی کرد اما آن پیشنهاد اجرا نمی‌شود و مسیر و ساعت حرکت قایق تغییر نمی‌کند.",
+      "displayed": "گروه داوطلبان دیروز در سالن محله جلسه داشت، شهرداری اعلام کرد که از اول تیر کرایهٔ یک‌طرفهٔ قایق به ۲۵ هزار تومان می‌رسد، شورای محله پیشنهاد ۳۰ هزار تومان را بررسی کرد اما آن پیشنهاد اجرا نمی‌شود و مسیر و ساعت حرکت قایق تغییر نمی‌کند.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 26.564,
+      "language": "fa",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the 25,000-toman fare, its start date, and the distinction from the 30,000 proposal."
+      }
+    },
+    {
+      "id": "fa-02",
+      "candidate": "دیشب در محله باران بارید و شرکت برق اعلام کرد که روز دوشنبه از ساعت هشت تا ده صبح برق خیابان گلستان برای تعویض کابل قطع می‌شود، در حالی که کار تعویض هنوز آغاز نشده است و خیابان بهار در برنامهٔ قطعی نیست.",
+      "displayed": "دیشب در محله باران بارید و شرکت برق اعلام کرد که روز دوشنبه از ساعت هشت تا ده صبح برق خیابان گلستان برای تعویض کابل قطع می‌شود، در حالی که کار تعویض هنوز آغاز نشده است و خیابان بهار در برنامهٔ قطعی نیست.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 23.127,
+      "language": "fa",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the planned outage, street, hours, and cable work. It did not give rain as the cause."
+      }
+    },
+    {
+      "id": "ps-01",
+      "candidate": null,
+      "displayed": "د ښوونځي زده‌کوونکو د کتابونو په نندارتون کې برخه واخیسته.",
+      "mode": "extractive",
+      "fallback_reason": "The local Qwen server did not return a complete response. Check that the server uses the alias 'smartsummarize-qwen35'.",
+      "seconds": 18.284,
+      "language": "ps",
+      "review": {
+        "candidate_factuality": "unscored",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "No complete candidate was exposed. The fallback described the school book fair."
+      }
+    },
+    {
+      "id": "ps-02",
+      "candidate": null,
+      "displayed": "باران د کلي په څنډه کې د کروندې لاره لمده کړه.",
+      "mode": "extractive",
+      "fallback_reason": "The local Qwen server did not return a complete response. Check that the server uses the alias 'smartsummarize-qwen35'.",
+      "seconds": 16.062,
+      "language": "ps",
+      "review": {
+        "candidate_factuality": "unscored",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "No complete candidate was exposed. The fallback described rain on the farm road."
+      }
+    },
+    {
+      "id": "ps-03",
+      "candidate": null,
+      "displayed": "تېره اوونۍ د ولسوالۍ په تالار کې د کرنې غونډه وشوه.",
+      "mode": "extractive",
+      "fallback_reason": "The local Qwen server did not return a complete response. Check that the server uses the alias 'smartsummarize-qwen35'.",
+      "seconds": 15.851,
+      "language": "ps",
+      "review": {
+        "candidate_factuality": "unscored",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "No complete candidate was exposed. The fallback described the earlier agricultural meeting."
+      }
+    },
+    {
+      "id": "prs-01",
+      "candidate": "دیشب باد شدید وزید و شاروالی اعلام کرد که روز چهارشنبه از ساعت نُه تا یازده صبح آب کوچۀ مکتب برای تبدیل نل بند می‌شود، در حالی که کار تبدیل نل هنوز آغاز نشده است و آب کوچۀ مسجد در آن ساعت‌ها جریان خواهد داشت.",
+      "displayed": "دیشب باد شدید وزید.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 12.943,
+      "language": "prs",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "The candidate kept the future outage, lane, time window, and reason. The fallback described wind."
+      }
+    },
+    {
+      "id": "prs-02",
+      "candidate": "هفتهٔ گذشته یک موتر باربری نزدیک ایستگاه خراب شد و ادارۀ ترانسپورت اعلام کرد که ایستگاه بس خط شش از دوشنبه به پیش روی دواخانه انتقال می‌یابد، در حالی که ریاست معارف همان روز برنامۀ ثبت‌نام مکتب‌ها را اعلام کرد و ادارۀ ترانسپورت دلیل انتقال را نگفت.",
+      "displayed": "هفتهٔ گذشته یک موتر باربری نزدیک ایستگاه خراب شد و ادارۀ ترانسپورت اعلام کرد که ایستگاه بس خط شش از دوشنبه به پیش روی دواخانه انتقال می‌یابد، در حالی که ریاست معارف همان روز برنامۀ ثبت‌نام مکتب‌ها را اعلام کرد و ادارۀ ترانسپورت دلیل انتقال را نگفت.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 24.265,
+      "language": "prs",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the route-six stop relocation and did not link it to the broken-down vehicle."
+      }
+    },
+    {
+      "id": "prs-03",
+      "candidate": "دهقانان روز شنبه از بازار تخم خریدند، کتابخانۀ عامه اعلام کرد اگر اتاق مطالعه تا چهارشنبه آماده شود کارگاه سوادآموزی روز پنج‌شنبه در همان اتاق آغاز می‌شود، مقام‌های شاروالی هنوز تاریخ دیگری اعلان نکرده‌اند و نام‌نویسی رایگان است.",
+      "displayed": "دهقانان روز شنبه از بازار تخم خریدند.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 12.595,
+      "language": "prs",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "The candidate preserved the condition for the Thursday workshop. A reporting verb changed without changing the workshop facts. The fallback mentioned seed shopping."
+      }
+    },
+    {
+      "id": "zh-01",
+      "candidate": "居民于周一在听证会上讨论了河岸照明问题，市交通局随后宣布七路公交车自周五起改停体育馆东门，但听证会未就公交站变更进行表决且线路发车时间保持不变。",
+      "displayed": "居民于周一在听证会上讨论了河岸照明问题，市交通局随后宣布七路公交车自周五起改停体育馆东门，但听证会未就公交站变更进行表决且线路发车时间保持不变。",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 16.669,
+      "language": "zh",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the transport agency as the announcing actor, the bus route, Friday, and the gym’s east gate."
+      }
+    },
+    {
+      "id": "zh-02",
+      "candidate": "周三清晨下大雾，港口管理处宣布因例行检修北码头周六关闭三小时，雾于当天中午散去，南码头周六照常使用。",
+      "displayed": "周三清晨下大雾，港口管理处宣布因例行检修北码头周六关闭三小时，雾于当天中午散去，南码头周六照常使用。",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 13.209,
+      "language": "zh",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the maintenance reason, Saturday, the north pier, and the three-hour duration."
+      }
+    },
+    {
+      "id": "ar-01",
+      "candidate": "توقفت آلة التصوير في مبنى البلدية صباح الأحد، وقد أعلنت إدارة المتحف أن قاعة الخرائط ستفتح يوم الثلاثاء إذا اكتمل فحص الكهرباء مساء الاثنين، بينما لم تعلن الإدارة بعد نتيجة الفحص وستظل قاعة الصور مفتوحة كالمعتاد.",
+      "displayed": "توقفت آلة التصوير في مبنى البلدية صباح الأحد، وقد أعلنت إدارة المتحف أن قاعة الخرائط ستفتح يوم الثلاثاء إذا اكتمل فحص الكهرباء مساء الاثنين، بينما لم تعلن الإدارة بعد نتيجة الفحص وستظل قاعة الصور مفتوحة كالمعتاد.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 21.327,
+      "language": "ar",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the inspection condition and Tuesday opening. It left the copier breakdown separate."
+      }
+    },
+    {
+      "id": "ur-01",
+      "candidate": "پیر کی صبح دھند چھائی ہوئی تھی، جس نے بندرگاہ کی انتظامیہ کو جمعرات کو مشرقی راستہ حفاظتی معائنے کے لیے دو گھنٹے بند کرنے کا حکم دیا، لیکن دھند دوپہر تک چھٹ گئی اور مغربی راستہ جمعرات کو کھلا رہے گا۔",
+      "displayed": "پیر کی صبح دھند چھائی ہوئی تھی۔",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim.",
+      "seconds": 27.917,
+      "language": "ur",
+      "review": {
+        "candidate_factuality": "unsupported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": false,
+        "notes": "The candidate said fog caused or ordered the closure. The source gives safety inspection as the reason. The fallback quoted only the fog."
+      }
+    },
+    {
+      "id": "ur-02",
+      "candidate": "کمیٹی نے بدھ کو طلبہ کی حاضری پر بات کی، ضلعی ٹرانسپورٹ دفتر نے اعلان کیا کہ جمعے سے بس نمبر نو کا عارضی اسٹاپ سبزی منڈی کے سامنے ہوگا، لیکن کمیٹی نے اسٹاپ کا فیصلہ نہیں کیا اور کرایہ تبدیل نہیں ہوگا۔",
+      "displayed": "کمیٹی نے بدھ کو طلبہ کی حاضری پر بات کی، ضلعی ٹرانسپورٹ دفتر نے اعلان کیا کہ جمعے سے بس نمبر نو کا عارضی اسٹاپ سبزی منڈی کے سامنے ہوگا، لیکن کمیٹی نے اسٹاپ کا فیصلہ نہیں کیا اور کرایہ تبدیل نہیں ہوگا۔",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 26.382,
+      "language": "ur",
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept transport office attribution, route nine, Friday, the temporary market stop, and the unchanged fare."
+      }
+    }
+  ]
+}
