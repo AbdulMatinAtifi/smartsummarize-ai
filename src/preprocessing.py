@@ -1,6 +1,14 @@
 """Unicode-safe input validation and plain-text export."""
 
+import re
 from unicodedata import category
+
+_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?؟۔])\s+|(?<=[。！？])\s*|\n+")
+
+
+def split_sentences(text: str) -> list[str]:
+    """Split multilingual text while preserving source sentence text."""
+    return list(filter(None, map(str.strip, _SENTENCE_BOUNDARY.split(text))))
 
 
 def validate_text(text: str) -> str:

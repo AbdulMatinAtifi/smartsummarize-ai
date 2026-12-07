@@ -10,15 +10,17 @@ from time import perf_counter
 from typing import Any, Literal
 from unicodedata import category, name
 
+from src import qwen
+from src.factuality import check_summary
 from src.languages import LANGUAGES, detect_language
-from src.preprocessing import validate_text
+from src.preprocessing import split_sentences, validate_text
 
 MODEL_ID = "csebuetnlp/mT5_multilingual_XLSum"
 MODEL_REVISION = "2437a524effdbadc327ced84595508f1e32025b3"
 MAX_INPUT_TOKENS = 512
 TOKEN_BUDGETS = {"short": 32, "medium": 64, "detailed": 84}
 EXTRACTIVE_SENTENCES = {"short": 1, "medium": 2, "detailed": 3}
-_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?؟۔])\s+|(?<=[。！？])\s*|\n+")
+
 _TERMS = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]|[^\W_]+(?:[\u200c\u200d][^\W_]+)*")
 _load_lock = Lock()
 
@@ -34,12 +36,13 @@ class InferenceError(RuntimeError):
 @dataclass(frozen=True, slots=True)
 class Summary:
     text: str
-    mode: Literal["abstractive", "extractive"]
+    mode: Literal["abstractive", "extractive", "guarded"]
     language: str | None
     input_tokens: int | None
     output_tokens: int | None
     elapsed_seconds: float
     warnings: tuple[str, ...]
+    fallback_reason: str | None = None
 
 
 @lru_cache(maxsize=1)
@@ -74,7 +77,7 @@ def load_model() -> tuple[Any, Any, Any]:
 
 
 def _extract(text: str, length: str) -> str:
-    sentences = list(filter(None, map(str.strip, _SENTENCE_BOUNDARY.split(text))))
+    sentences = split_sentences(text)
 
     def terms(sentence: str) -> set[str]:
         unmarked = "".join(
@@ -98,9 +101,59 @@ def _script_profile(text: str) -> set[str]:
     return {name(char, "").partition(" ")[0] for char in text if char.isalpha()}
 
 
+def _extractive_result(
+    text: str, length: str, language: str | None, warnings: list[str],
+    start: float, fallback_reason: str | None = None,
+) -> Summary:
+    summary = _extract(text, length)
+    return Summary(
+        summary, "extractive", language, None, None, perf_counter() - start,
+        tuple(warnings), fallback_reason,
+    )
+
+
+def _summarize_guarded(
+    text: str, length: str, language: str | None, warnings: list[str],
+) -> Summary:
+    start = perf_counter()
+    try:
+        input_tokens = qwen.count_tokens(text, add_special=True)
+    except qwen.QwenUnavailableError as error:
+        return _extractive_result(text, length, language, warnings, start, str(error))
+    if input_tokens > MAX_INPUT_TOKENS:
+        raise ValueError(
+            f"Input has {input_tokens} tokens. "
+            f"Shorten it to {MAX_INPUT_TOKENS} or fewer."
+        )
+
+    try:
+        language_name = LANGUAGES[language].name if language else None
+        candidate = validate_text(qwen.generate_candidate(text, length, language_name))
+        source_scripts = _script_profile(text)
+        candidate_scripts = _script_profile(candidate)
+        if not candidate_scripts or source_scripts.isdisjoint(candidate_scripts):
+            return _extractive_result(
+                text, length, language, warnings, start,
+                "The generated summary did not preserve the source script.",
+            )
+        check = check_summary(text, candidate, qwen.review_candidate, language=language)
+        if not check.supported:
+            return _extractive_result(
+                text, length, language, warnings, start, check.reason,
+            )
+        output_tokens = qwen.count_tokens(candidate)
+    except (qwen.QwenUnavailableError, ValueError) as error:
+        return _extractive_result(text, length, language, warnings, start, str(error))
+    warnings.append("Review the summary against the source before use.")
+    return Summary(
+        candidate, "guarded", language, input_tokens, output_tokens,
+        perf_counter() - start, tuple(warnings),
+    )
+
+
 def summarize(
     text: str, *, length: str = "medium", language: str = "auto",
-    mode: Literal["abstractive", "extractive"] = "abstractive",
+    mode: Literal["abstractive", "extractive", "guarded"] = "abstractive",
 ) -> Summary:
     """Summarize text using the selected mode and source language."""
     text = validate_text(text)
@@ -108,8 +161,8 @@ def summarize(
         raise ValueError("Choose short, medium, or detailed.")
     if language != "auto" and language not in LANGUAGES:
         raise ValueError("Choose Auto or a registered language.")
-    if mode not in {"abstractive", "extractive"}:
-        raise ValueError("Choose abstractive or extractive mode.")
+    if mode not in {"abstractive", "extractive", "guarded"}:
+        raise ValueError("Choose a registered summarization mode.")
 
     selected = detect_language(text) if language == "auto" else language
     warnings = []
@@ -119,11 +172,9 @@ def summarize(
         warnings.append("Dari is experimental. Review the summary before using it.")
 
     if mode == "extractive":
-        start = perf_counter()
-        summary = _extract(text, length)
-        return Summary(
-            summary, mode, selected, None, None, perf_counter() - start, tuple(warnings)
-        )
+        return _extractive_result(text, length, selected, warnings, perf_counter())
+    if mode == "guarded":
+        return _summarize_guarded(text, length, selected, warnings)
 
     tokenizer, model, torch = load_model()
     encoded = tokenizer(

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ps-late",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The factuality check found an unsupported claim."
+  },
+  {
+    "id": "ps-late",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "en-check",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The factuality check found an unsupported claim."
+  },
+  {
+    "id": "en-check",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "prs-check",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The generated summary changed a Persian or Dari event verb."
+  },
+  {
+    "id": "prs-check",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "ur-check",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The generated summary introduced a causal link absent from the evidence."
+  },
+  {
+    "id": "ur-check",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "ps-check",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The factuality check found an unsupported claim."
+  },
+  {
+    "id": "ps-check",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "zh-late",
+    "kind": "recorded_error",
+    "accepted": false,
+    "reason": "The generated summary changed the actor of a Chinese action."
+  },
+  {
+    "id": "zh-late",
+    "kind": "control",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  },
+  {
+    "id": "en-late",
+    "kind": "paraphrase",
+    "accepted": true,
+    "reason": "The factuality check found supporting evidence."
+  }
+]

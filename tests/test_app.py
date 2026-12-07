@@ -69,3 +69,22 @@ def test_length_control_regenerates_extractive_summary():
     assert not app.exception
     assert app.get("download_button")
     assert app.session_state["result"][0].text == passage
+
+
+def test_qwen_rejection_is_labeled_and_only_the_source_text_is_shown(monkeypatch):
+    from src import qwen
+
+    text = "The park will close on Monday."
+    monkeypatch.setattr(qwen, "count_tokens", lambda *args, **kwargs: 10)
+    monkeypatch.setattr(qwen, "generate_candidate", lambda *args: "The park closed.")
+    monkeypatch.setattr(
+        qwen, "review_candidate", lambda *args: '{"supported":false,"evidence":[]}',
+    )
+    app = app_testing.AppTest.from_file(APP).run()
+    app.selectbox(key="mode").select("guarded").run()
+    app.text_area(key="passage").set_value(text).run()
+    app.button[1].click().run()
+    assert not app.exception
+    assert any("Extractive fallback" in caption.value for caption in app.caption)
+    assert app.session_state["result"][0].text == text
+    assert app.get("download_button")

@@ -15,6 +15,7 @@ SAMPLE_PATH = Path(__file__).parent / "examples" / "sample_texts.json"
 SAMPLES = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
 MODES = {
     "extractive": "Extractive",
+    "guarded": "Experimental Qwen · source-checked",
     "abstractive": "Experimental abstractive · mT5 XL-Sum",
 }
 PRESETS = {"short": "Short", "medium": "Medium", "detailed": "Detailed"}
@@ -64,12 +65,15 @@ def show_result() -> None:
 
     st.header("Summary", anchor=False)
     language = language_label(result.language) if result.language else "Uncertain"
-    st.caption(f"{MODES[result.mode]}  ·  {language}")
+    mode_label = "Extractive fallback" if result.fallback_reason else MODES[result.mode]
+    st.caption(f"{mode_label}  ·  {language}")
     st.html(
         f'<div data-summary dir="{direction}" style="white-space: pre-wrap; '
         f'overflow-wrap: anywhere; text-align: start; unicode-bidi: isolate">'
         f"{escape(result.text)}</div>"
     )
+    if result.fallback_reason:
+        st.warning(result.fallback_reason)
     for warning in result.warnings:
         st.warning(warning)
     st.download_button(
