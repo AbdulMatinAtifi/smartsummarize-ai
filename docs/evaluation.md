@@ -5,7 +5,34 @@ passage, and every abstractive summary introduced an unsupported location.
 Extractive output avoided invented locations by quoting the source, though it
 sometimes kept a secondary detail and omitted the main point.
 
-## Method
+## Private preview rerun
+
+The app now defaults to Extractive. Experimental abstractive remains selectable.
+The revised ranking favors early sentences and rewards terms repeated across
+distinct sentences. Both modes were rerun on the original 11 passages.
+
+For the qualitative comparison, a repair-desk summary had to identify the
+library and repair service. A bus-stop summary had to describe the relocation
+and include its duration or destination. By this rubric, extractive coverage
+rose from **3 of 11** to **11 of 11**. Each updated extractive output is one
+verbatim source sentence. All 11 passages state the main event in the lead,
+so this result applies to this pilot. The Short extractive bus summaries still
+omit the unchanged timetable.
+
+| Extractive mean | Baseline | Revised |
+| --- | ---: | ---: |
+| ROUGE-1 F1 | 0.341 | 0.490 |
+| ROUGE-L F1 | 0.300 | 0.434 |
+| Character reduction | 76.6% | 67.0% |
+
+Eight extractive selections changed. The revised summaries kept more source
+text on average. All 11 experimental abstractive outputs matched the baseline
+and repeated the same unsupported locations. Cached model loading in the rerun
+took 19.68 seconds.
+
+[Rerun outputs and metrics](evaluation-preview-results.json)
+
+## Pilot method
 
 The pilot used 11 original, synthetic passages and a project-authored reference
 for each. English, Persian, Pashto, and experimental Dari each have two passages.
@@ -40,7 +67,7 @@ python -m scripts.evaluate
 
 [Per-passage summaries and metrics](evaluation-results.json)
 
-## Results
+## Baseline results
 
 Cached model loading took 15.99 seconds. The table shows means for each
 language and mode, with generation time separate from loading. Every extractive
@@ -63,7 +90,7 @@ output was a shorter, verbatim source sentence after the Urdu fix.
 | Urdu | 1 | abstractive | 69.3% | 0.323 | 0.323 | 5.89 s |
 | Urdu | 1 | extractive | 75.5% | 0.643 | 0.643 | 0.2 ms |
 
-## Qualitative review
+## Baseline qualitative review
 
 | Sample | Abstractive output review |
 | --- | --- |

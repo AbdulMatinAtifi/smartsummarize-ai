@@ -76,17 +76,19 @@ def load_model() -> tuple[Any, Any, Any]:
 def _extract(text: str, length: str) -> str:
     sentences = list(filter(None, map(str.strip, _SENTENCE_BOUNDARY.split(text))))
 
-    def terms(sentence: str) -> list[str]:
+    def terms(sentence: str) -> set[str]:
         unmarked = "".join(
             char for char in sentence.casefold() if not category(char).startswith("M")
         )
-        return _TERMS.findall(unmarked)
+        return set(_TERMS.findall(unmarked))
 
-    frequencies = Counter(term for sentence in sentences for term in terms(sentence))
+    sentence_terms = [terms(sentence) for sentence in sentences]
+    frequencies = Counter(term for words in sentence_terms for term in words)
     scores = []
-    for sentence in sentences:
-        words = set(terms(sentence))
-        scores.append(sum(frequencies[word] for word in words) / max(len(words), 1))
+    for position, words in enumerate(sentence_terms, start=1):
+        shared = sum(frequencies[word] > 1 for word in words) / max(len(words), 1)
+        # Favor the lead while letting a strongly shared topic outweigh position.
+        scores.append(0.55 / position + 0.45 * shared)
     ranked = sorted(range(len(sentences)), key=lambda index: -scores[index])
     chosen = sorted(ranked[:EXTRACTIVE_SENTENCES[length]])
     return " ".join(sentences[index] for index in chosen)

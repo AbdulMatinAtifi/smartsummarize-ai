@@ -13,7 +13,10 @@ from src.summarizer import InferenceError, ModelUnavailableError, summarize
 
 SAMPLE_PATH = Path(__file__).parent / "examples" / "sample_texts.json"
 SAMPLES = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
-MODES = {"abstractive": "Abstractive · mT5 XL-Sum", "extractive": "Extractive"}
+MODES = {
+    "extractive": "Extractive",
+    "abstractive": "Experimental abstractive · mT5 XL-Sum",
+}
 PRESETS = {"short": "Short", "medium": "Medium", "detailed": "Detailed"}
 
 
@@ -113,7 +116,7 @@ def main() -> None:
     mode = mode_column.selectbox(
         "Mode", list(MODES), format_func=MODES.__getitem__, key="mode",
         on_change=clear_result,
-        help="Extractive mode selects source sentences and runs without the model.",
+        help="Extractive quotes the source. Abstractive output may invent details.",
     )
 
     # Keep the editor readable with pasted RTL text, including when Auto abstains.

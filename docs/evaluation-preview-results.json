@@ -1,0 +1,243 @@
+{
+  "model": "csebuetnlp/mT5_multilingual_XLSum",
+  "revision": "2437a524effdbadc327ced84595508f1e32025b3",
+  "python": "3.12.16",
+  "torch": "2.8.0+cpu",
+  "platform": "Windows-11-10.0.26340-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "model_load_seconds": 19.675,
+  "preset": "short",
+  "samples": [
+    {
+      "id": "en-01",
+      "language": "en",
+      "auto_language": "en",
+      "outputs": {
+        "abstractive": {
+          "summary": "Residents at a Lincolnshire library are being asked to leave their desks for repairs.",
+          "seconds": 12.0405,
+          "character_reduction_pct": 75.0,
+          "rouge1_f1": 0.2222,
+          "rougeL_f1": 0.1481
+        },
+        "extractive": {
+          "summary": "On Tuesday, the Eastbank library opened a repair desk in its meeting room.",
+          "seconds": 0.0003,
+          "character_reduction_pct": 78.24,
+          "rouge1_f1": 0.6154,
+          "rougeL_f1": 0.5385
+        }
+      }
+    },
+    {
+      "id": "en-02",
+      "language": "en",
+      "auto_language": "en",
+      "outputs": {
+        "abstractive": {
+          "summary": "A temporary bus stop in Bristol is to be closed to passengers as part of repairs to the pavement.",
+          "seconds": 7.5684,
+          "character_reduction_pct": 71.13,
+          "rouge1_f1": 0.1667,
+          "rougeL_f1": 0.1667
+        },
+        "extractive": {
+          "summary": "The Cedar Street bus stop will move to the corner of King Street for three weeks while the pavement is repaired.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 66.67,
+          "rouge1_f1": 0.3684,
+          "rougeL_f1": 0.3158
+        }
+      }
+    },
+    {
+      "id": "fa-01",
+      "language": "fa",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "یک کتابخانهٔ محله در شمال انگلستان برای مراجعه کنندگان به چراغ ها و پنکه های خراب راه اندازی",
+          "seconds": 7.2099,
+          "character_reduction_pct": 66.42,
+          "rouge1_f1": 0.1379,
+          "rougeL_f1": 0.1379
+        },
+        "extractive": {
+          "summary": "کتابخانهٔ محله روز سه‌شنبه یک میز تعمیر وسایل کوچک در سالن جلسه راه‌اندازی کرد.",
+          "seconds": 0.0003,
+          "character_reduction_pct": 71.17,
+          "rouge1_f1": 0.48,
+          "rougeL_f1": 0.4
+        }
+      }
+    },
+    {
+      "id": "fa-02",
+      "language": "fa",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "ایستگاه اتوبوس خیابان سرو در مرکز تهران برای اولین بار از دوشنبه به وقت محلی منتقل می شود.",
+          "seconds": 7.1001,
+          "character_reduction_pct": 65.12,
+          "rouge1_f1": 0.1714,
+          "rougeL_f1": 0.1143
+        },
+        "extractive": {
+          "summary": "شهرداری اعلام کرد ایستگاه اتوبوس خیابان سرو از دوشنبه به مدت سه هفته به ابتدای خیابان بهار منتقل می‌شود.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 59.69,
+          "rouge1_f1": 0.3333,
+          "rougeL_f1": 0.2778
+        }
+      }
+    },
+    {
+      "id": "ps-01",
+      "language": "ps",
+      "auto_language": "ps",
+      "outputs": {
+        "abstractive": {
+          "summary": "د خیبر پښتونخوا په مرکز کلي کې د وړو کورنیو وسایلو د ترمیم مېز پرانیست.",
+          "seconds": 7.6532,
+          "character_reduction_pct": 69.92,
+          "rouge1_f1": 0.5,
+          "rougeL_f1": 0.5
+        },
+        "extractive": {
+          "summary": "د کلي کتابتون د سې شنبې په ورځ د وړو کورنیو وسایلو د ترمیم مېز پرانیست.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 69.92,
+          "rouge1_f1": 0.6207,
+          "rougeL_f1": 0.6207
+        }
+      }
+    },
+    {
+      "id": "ps-02",
+      "language": "ps",
+      "auto_language": "ps",
+      "outputs": {
+        "abstractive": {
+          "summary": "د امریکا متحدو ایالتونو پلازمېنه واشنګټن کې د یوې کوڅې د سړک ترمیم له ام",
+          "seconds": 7.6545,
+          "character_reduction_pct": 72.73,
+          "rouge1_f1": 0.1818,
+          "rougeL_f1": 0.1818
+        },
+        "extractive": {
+          "summary": "ښاروالۍ اعلان وکړ چې د سړک د ترمیم له امله به د بس تمځای له دوشنبې څخه د درې اوونیو لپاره بلې کوڅې ته ولېږدول شي.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 57.2,
+          "rouge1_f1": 0.3636,
+          "rougeL_f1": 0.2727
+        }
+      }
+    },
+    {
+      "id": "prs-01",
+      "language": "prs",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "در حالی که شمار مراجعان کتابخانه محل در شمال انگلستان به بیش از دو هزار نفر رسیده است، این کتاب",
+          "seconds": 11.0987,
+          "character_reduction_pct": 63.88,
+          "rouge1_f1": 0.0645,
+          "rougeL_f1": 0.0645
+        },
+        "extractive": {
+          "summary": "کتابخانۀ محل روز سه‌شنبه در اتاق جلسه میزی برای ترمیم وسایل کوچک خانه باز کرد.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 70.34,
+          "rouge1_f1": 0.5385,
+          "rougeL_f1": 0.4615
+        }
+      }
+    },
+    {
+      "id": "prs-02",
+      "language": "prs",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "یک ایستگاه بس سرک سرو در شمال افغانستان به دلیل ترمیم پیاده رو از روز دوشنبه برای سه هفته به سر",
+          "seconds": 8.0466,
+          "character_reduction_pct": 64.42,
+          "rouge1_f1": 0.2857,
+          "rougeL_f1": 0.2286
+        },
+        "extractive": {
+          "summary": "شاروالی اعلان کرد که ایستگاه بس سرک سرو به دلیل ترمیم پیاده‌رو از روز دوشنبه برای سه هفته به سرک بهار انتقال می‌یابد.",
+          "seconds": 0.0003,
+          "character_reduction_pct": 56.18,
+          "rouge1_f1": 0.3784,
+          "rougeL_f1": 0.3243
+        }
+      }
+    },
+    {
+      "id": "zh-01",
+      "language": "zh",
+      "auto_language": "zh",
+      "outputs": {
+        "abstractive": {
+          "summary": "中国海南省东岸图书馆周二(6月26日)开放便民维修台。",
+          "seconds": 9.1242,
+          "character_reduction_pct": 71.88,
+          "rouge1_f1": 0.3846,
+          "rougeL_f1": 0.3462
+        },
+        "extractive": {
+          "summary": "东岸图书馆周二在会议室开设了便民维修台，为居民免费维修台灯、电风扇等小家电。",
+          "seconds": 0.0002,
+          "character_reduction_pct": 60.42,
+          "rouge1_f1": 0.5,
+          "rougeL_f1": 0.375
+        }
+      }
+    },
+    {
+      "id": "ar-01",
+      "language": "ar",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "يعمل متطوعون في مدينة نيويورك الأمريكية لإصلاح الأجهزة المنزلية الصغيرة.",
+          "seconds": 10.005,
+          "character_reduction_pct": 73.91,
+          "rouge1_f1": 0.381,
+          "rougeL_f1": 0.381
+        },
+        "extractive": {
+          "summary": "افتتحت مكتبة الحي يوم الثلاثاء ركنًا مجانيًا لإصلاح الأجهزة المنزلية الصغيرة.",
+          "seconds": 0.0002,
+          "character_reduction_pct": 72.1,
+          "rouge1_f1": 0.5455,
+          "rougeL_f1": 0.5455
+        }
+      }
+    },
+    {
+      "id": "ur-01",
+      "language": "ur",
+      "auto_language": null,
+      "outputs": {
+        "abstractive": {
+          "summary": "امریکی ریاست مغربی بنگال کے ایک محلے میں ہزاروں افراد گھریلو آلات کی مرمت کر رہے ہیں۔",
+          "seconds": 8.2036,
+          "character_reduction_pct": 69.31,
+          "rouge1_f1": 0.3226,
+          "rougeL_f1": 0.3226
+        },
+        "extractive": {
+          "summary": "محلے کی لائبریری نے منگل کو چھوٹے گھریلو آلات کی مرمت کا مرکز کھولا۔",
+          "seconds": 0.0002,
+          "character_reduction_pct": 75.45,
+          "rouge1_f1": 0.6429,
+          "rougeL_f1": 0.6429
+        }
+      }
+    }
+  ]
+}

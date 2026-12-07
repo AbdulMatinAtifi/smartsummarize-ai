@@ -25,9 +25,9 @@ def test_extract_is_explicit_and_keeps_source_order(monkeypatch):
         pytest.fail("extractive mode tried to load the model")
 
     monkeypatch.setattr(summarizer, "load_model", fail_if_loaded)
-    text = "واژهٔ اول. بذر در کتابخانه. بذر برای کتابخانه."
+    text = "واژهٔ اول. بذر در کتابخانه. کتابخانه در بذر."
     result = summarizer.summarize(text, language="prs", mode="extractive")
-    assert result.text == "بذر در کتابخانه. بذر برای کتابخانه."
+    assert result.text == "بذر در کتابخانه. کتابخانه در بذر."
     assert result.mode == "extractive"
     assert result.language == "prs"
     assert result.input_tokens is None
@@ -51,6 +51,27 @@ def test_extractive_mode_splits_urdu_full_stops():
         " ".join(sentences), language="ur", length="short", mode="extractive",
     )
     assert result.text in sentences
+
+
+def test_extractive_repetition_in_one_sentence_does_not_override_the_lead():
+    lead = "The library opened a repair desk for residents."
+    text = f"{lead} Please register, register, register, register."
+    result = summarizer.summarize(
+        text, language="en", length="short", mode="extractive",
+    )
+    assert result.text == lead
+
+
+def test_extractive_can_select_a_shared_topic_after_background():
+    topic = "کتابخانه چراغ‌ها را تعمیر می‌کند."
+    text = (
+        f"اطلاعیه دیروز چاپ شد. {topic} "
+        "کتابخانه چراغ‌ها را رایگان تعمیر می‌کند و شنبه باز است."
+    )
+    result = summarizer.summarize(
+        text, language="fa", length="short", mode="extractive",
+    )
+    assert result.text == topic
 
 
 @pytest.mark.parametrize(

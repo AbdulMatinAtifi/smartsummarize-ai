@@ -7,9 +7,11 @@ generation. Four-beam decoding uses no sampling. The response reports generation
 time separately from model loading, and reports counts for the input and visible
 output. The first download uses Hugging Face, and model weights stay in the local cache.
 
-Extractive mode ranks sentences by term frequency, selects up to one, two, or three
-sentences depending on the length, and returns them in source order. It can run with
-the standard library alone. Model token counts are unavailable in this mode.
+Extractive mode favors early sentences and rewards the fraction of distinct terms
+shared with other sentences. Each term counts once per sentence.
+The engine selects up to one, two, or three sentences depending on length and
+returns them in source order. It runs with the standard library alone. Model token
+counts are unavailable in this mode.
 
 ## Language identification
 

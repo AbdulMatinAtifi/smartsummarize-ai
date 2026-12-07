@@ -57,13 +57,14 @@ The local Streamlit interface keeps the current passage and summary in browser-s
 state for reruns. The app does not write submitted text to disk.
 
 ```powershell
-python -m pip install -r requirements-ui.txt -r requirements-model.txt
+python -m pip install -r requirements-ui.txt
 streamlit run app.py
 ```
 
 Load a sample or paste a passage, choose a length, and select **Generate**.
-Use **Extractive** to run without model dependencies. The output includes the
-generation mode, any language or factuality warnings, statistics, and a UTF-8 TXT
+**Extractive** is the preview default and runs without model dependencies.
+Install the dependencies in `requirements-model.txt` to try **Experimental abstractive**
+with mT5 XL-Sum. The output includes the generation mode, warnings, statistics, and a UTF-8 TXT
 download. To run the interface tests, also install `requirements-dev.txt`.
 
 [English screenshot](docs/screenshots/english-extractive.png) ·
