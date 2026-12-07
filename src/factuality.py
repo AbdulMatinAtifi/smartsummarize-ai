@@ -23,17 +23,28 @@ _CAUSAL_MARKERS = (
     "په سبب",
     "کی وجہ سے",
     "کے باعث",
+    "کیونکہ",
     "بسبب",
     "نتيجة",
     "因为",
     "由于",
     "导致",
 )
+_CAUSE_EQUIVALENTS = {
+    "due to": "because",
+    "کی وجہ سے": "کیونکہ",
+    "کے باعث": "کیونکہ",
+}
+_IRANIAN_REPORTING = re.compile(
+    r"(?<!\w)(?:اعلام کرد|اعلام کردند|خبر داد|گفته است|میگوید)(?!\w)"
+)
+_IRANIAN_PRESENT_TRANSFER = re.compile(r"(?<!\w)انتقال مییابد(?!\w)")
 _IRANIAN_EVENT = re.compile(
     r"(?<!\w)([\u0621-\u06ff\u200c]+)\s+"
     r"(کرد(?:ند)?|شد(?:ند)?|داد(?:ند)?|"
     r"می[\u200c ]?(?:کند|کنند|شود|شوند|دهد|دهند))(?!\w)"
 )
+_PASHTO_AFTER = re.compile(r"(?<!\w)وروسته(?!\w)")
 _HAN_ATTRIBUTION = re.compile(
     r"([\u3400-\u9fff]{2})(决定|宣布|批准|拒绝|決定|拒絕)"
 )
@@ -78,14 +89,17 @@ def _numbers(text: str) -> Counter:
 def _causal_markers(text: str) -> set[str]:
     text = _normalized(text)
     return {
-        marker
+        _CAUSE_EQUIVALENTS.get(marker, marker)
         for marker in _CAUSAL_MARKERS
         if re.search(rf"(?<![a-z]){re.escape(marker)}(?![a-z])", text)
     }
 
 
 def _iranian_events(text: str) -> set[tuple[str, str]]:
-    return set(_IRANIAN_EVENT.findall(_normalized(text).replace("\u200c", "")))
+    normalized = _normalized(text).replace("\u200c", "")
+    normalized = _IRANIAN_REPORTING.sub("گزارش", normalized)
+    normalized = _IRANIAN_PRESENT_TRANSFER.sub("منتقل میشود", normalized)
+    return set(_IRANIAN_EVENT.findall(normalized))
 
 
 def _unsupported_literal(source: str, summary: str, language: str | None) -> str | None:
@@ -95,6 +109,9 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
         return (
             "The generated summary introduced a causal link absent from the evidence."
         )
+    if language == "ps":
+        if _PASHTO_AFTER.search(summary) and not _PASHTO_AFTER.search(source):
+            return "The summary introduced an unsupported Pashto timing link."
     if language in {"fa", "prs"}:
         if _iranian_events(summary) - _iranian_events(source):
             return "The generated summary changed a Persian or Dari event verb."

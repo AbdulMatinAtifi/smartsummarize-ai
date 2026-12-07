@@ -35,3 +35,44 @@ def test_short_guarded_fallback_adds_a_complementary_source_sentence(monkeypatch
     assert result.fallback_reason
     assert result.text == f"{lead} {main}"
     assert summarize(source, length="short", mode="extractive").text == lead
+
+
+def test_pashto_unsourced_after_does_not_reach_reviewer(monkeypatch):
+    source = "تېره اوونۍ د کرنې غونډه وشوه. د اوبو اداره د سه شنبې په ورځ اوبه بندوي."
+    candidate = "د غونډې وروسته د اوبو اداره د سه شنبې په ورځ اوبه بندوي."
+    monkeypatch.setattr(qwen, "count_tokens", lambda *args, **kwargs: 20)
+    monkeypatch.setattr(qwen, "generate_candidate", lambda *args: candidate)
+
+    def reviewer(*args):
+        pytest.fail("The new timing link should be rejected before semantic review.")
+
+    monkeypatch.setattr(qwen, "review_candidate", reviewer)
+    result = summarize(source, mode="guarded", language="ps", length="short")
+    assert result.text == source
+    assert result.mode == "extractive"
+    assert "timing link" in result.fallback_reason
+
+
+@pytest.mark.parametrize(("language", "source", "candidate"), [
+    (
+        "en", "The room closed because of the repairs.",
+        "The room closed due to repairs.",
+    ),
+    ("ur", "راستہ بند ہے کیونکہ مرمت ہو رہی ہے۔", "راستہ مرمت کی وجہ سے بند ہے۔"),
+    (
+        "prs", "ریاست گفته است که بس انتقال می‌یابد.",
+        "ریاست اعلام کرد که بس منتقل می‌شود.",
+    ),
+])
+def test_equivalent_wording_still_requires_review(language, source, candidate):
+    from src.factuality import check_summary
+
+    def supported(*args):
+        return '{"supported":true,"evidence":[1]}'
+
+    def unsupported(*args):
+        return '{"supported":false,"evidence":[]}'
+
+    assert check_summary(source, candidate, supported, language=language).supported
+    rejected = check_summary(source, candidate, unsupported, language=language)
+    assert not rejected.supported

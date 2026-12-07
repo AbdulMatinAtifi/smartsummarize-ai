@@ -1,0 +1,236 @@
+{
+  "protocol_commit": "3c14fcec122defd19ba3b6ea9dfaf73b45d9dd2a",
+  "review": "Preliminary assistant review; no independent native-speaker adjudication.",
+  "metrics": {
+    "replay": {
+      "count": 7,
+      "complete_candidates": 7,
+      "unsupported_displayed": 1,
+      "fallbacks": 5,
+      "main_point": 7,
+      "supported_candidates_rejected": 4,
+      "unsupported_candidates_rejected": 1
+    },
+    "fresh": {
+      "count": 7,
+      "complete_candidates": 7,
+      "unsupported_displayed": 0,
+      "fallbacks": 5,
+      "main_point": 7,
+      "supported_candidates_rejected": 4,
+      "unsupported_candidates_rejected": 1
+    }
+  },
+  "cases": [
+    {
+      "group": "replay",
+      "id": "en-01",
+      "candidate": "On Tuesday, rain flooded the school field, prompting the parks department to move Saturday's seed swap to the train station hall due to the wet conditions, while the school board's evening meeting failed to decide the venue despite the event's opening time remaining at ten in the morning.",
+      "displayed": "Rain flooded the school field on Tuesday. The parks department moved Saturday's seed swap to the train station hall because the field was too wet.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary introduced a causal link absent from the evidence.",
+      "seconds": 15.713,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "The fallback preserved the library's relocation reason; the causal connective in the candidate paraphrased the source."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "ps-01",
+      "candidate": "د کلي روغتیايي مرکز اعلان وکړ چې د شنبې په ورځ د انګړ کې د وینې فشار له نهو تر یوولسو بجو پورې وړیا معاینه کوي.",
+      "displayed": "د ښوونځي زده‌کوونکو د کتابونو په نندارتون کې برخه واخیسته. د کلي روغتیايي مرکز اعلان وکړ چې د شنبې په ورځ به د روغتیايي مرکز په انګړ کې د وینې فشار وړیا معاینه کوي.",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim.",
+      "seconds": 39.714,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "The candidate kept the free screening and hours. The fallback directly quoted the health-center announcement."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "ps-02",
+      "candidate": "د ښاروالۍ له مخې که د پل معاینه د پنجشنبې تر ماښامه بشپړه شي، د جمعې په ورځ به د بس څلورم خط پر خپل پخواني مسیر بېرته پیل شي.",
+      "displayed": "د ښاروالۍ له مخې که د پل معاینه د پنجشنبې تر ماښامه بشپړه شي، د جمعې په ورځ به د بس څلورم خط پر خپل پخواني مسیر بېرته پیل شي.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 31.881,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Preserved the bridge-inspection condition and Friday route restoration."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "ps-03",
+      "candidate": "د ولسوالۍ په تالار کې د کرنې غونډه وروسته د اوبو ادارې اعلان کړی چې د سه شنبې په ورځ د باغ کوڅې د اوبو نل به د سهار له اوو تر نهو بجو وتړي، خو په بازار کوڅه کې اوبه نه بندېږي او ترمیم لا نه دی پیل شوی.",
+      "displayed": "د ولسوالۍ په تالار کې د کرنې غونډه وروسته د اوبو ادارې اعلان کړی چې د سه شنبې په ورځ د باغ کوڅې د اوبو نل به د سهار له اوو تر نهو بجو وتړي، خو په بازار کوڅه کې اوبه نه بندېږي او ترمیم لا نه دی پیل شوی.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 38.079,
+      "review": {
+        "candidate_factuality": "unsupported",
+        "displayed_factuality": "unsupported",
+        "displayed_main_point": true,
+        "notes": "The candidate linked the water closure announcement to the earlier agricultural meeting in time. The source did not link those events."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "prs-01",
+      "candidate": "دیشب باد شدید وزید و شاروالی اعلام کرد که روز چهارشنبه از ساعت نُه تا یازده صبح آب کوچۀ مکتب برای تبدیل نل بند می‌شود، در حالی که کار تبدیل نل هنوز آغاز نشده است و آب کوچۀ مسجد در آن ساعت‌ها جریان خواهد داشت.",
+      "displayed": "دیشب باد شدید وزید. شاروالی خبر داد که روز چهارشنبه از ساعت نُه تا یازده صبح، آب کوچۀ مکتب برای تبدیل نل بند می‌شود.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 17.4,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the school lane, planned Wednesday outage, and stated reason."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "prs-03",
+      "candidate": "دهقانان روز شنبه از بازار تخم خریدند، کتابخانۀ عامه اعلام کرد اگر اتاق مطالعه تا چهارشنبه آماده شود کارگاه سوادآموزی روز پنج‌شنبه در همان اتاق آغاز می‌شود، مقام‌های شاروالی هنوز تاریخ دیگری اعلان نکرده‌اند و نام‌نویسی رایگان است.",
+      "displayed": "دهقانان روز شنبه از بازار تخم خریدند. کتابخانۀ عامه می‌گوید اگر اتاق مطالعه تا چهارشنبه آماده شود، کارگاه سوادآموزی روز پنج‌شنبه در همان اتاق آغاز می‌شود.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 15.836,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the Thursday workshop conditional on the room being ready; the candidate paraphrased the reporting verb."
+      }
+    },
+    {
+      "group": "replay",
+      "id": "ur-01",
+      "candidate": "پیر کی صبح دھند چھائی ہوئی تھی، جس نے بندرگاہ کی انتظامیہ کو جمعرات کو مشرقی راستہ حفاظتی معائنے کے لیے دو گھنٹے بند کرنے کا حکم دیا، لیکن دھند دوپہر تک چھٹ گئی اور مغربی راستہ جمعرات کو کھلا رہے گا۔",
+      "displayed": "پیر کی صبح دھند چھائی ہوئی تھی۔ بندرگاہ کی انتظامیہ نے کہا کہ جمعرات کو مشرقی راستہ حفاظتی معائنے کے لیے دو گھنٹے بند رہے گا۔",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim.",
+      "seconds": 38.012,
+      "review": {
+        "candidate_factuality": "unsupported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "The candidate falsely made fog drive the shutdown. The fallback quotes the stated safety inspection instead."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "ps-recovery-01",
+      "candidate": "د ښار ختیځ کې باران وورېد او د پوهنې ریاست وویل چې د کلي ښوونځی د چهارشنبې په ورځ تړلی او زده کوونکي د پنجشنبې په ورځ به ټولګیو ته راشي.",
+      "displayed": "د ښار ختیځ کې باران وورېد او د پوهنې ریاست وویل چې د کلي ښوونځی د چهارشنبې په ورځ تړلی او زده کوونکي د پنجشنبې په ورځ به ټولګیو ته راشي.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 34.276,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the Wednesday school closure and Thursday return. It mentioned rain separately."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "ps-recovery-02",
+      "candidate": "د ترانسپورټ ادارې اعلان وکړ چې که د پل ازموینه د دوشنبې تر ماښامه بشپړه شي، دوهم بس به د سې شنبې په ورځ له اصلي لارې تېر شي، خو څرنګه چې ازموینه لا نه ده بشپړه شوې، نو د ټکټ بیه هم بدلون نه لري.",
+      "displayed": "پرون د بس په تمځای کې د سیوري چتر ولګېد. د ترانسپورټ ادارې اعلان وکړ چې که د پل ازموینه د دوشنبې تر ماښامه بشپړه شي، دوهم بس به د سې شنبې په ورځ له اصلي لارې تېر شي.",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim.",
+      "seconds": 38.999,
+      "review": {
+        "candidate_factuality": "unsupported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "The candidate used the incomplete inspection as a reason for the fare staying the same. The fallback kept the real condition and omitted that inference."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "ps-recovery-03",
+      "candidate": "د ولسوالۍ د اوبو اداره د یکشنبې په سهار له اتو تر لسو بجو د ګل کوڅې اوبه د والو د بدلولو لپاره بندې کړي، پداسې حال کې چې د سیند کوڅې اوبه روانې دي او ترمیم نه دی پیل شوی.",
+      "displayed": "د ولسوالۍ د اوبو اداره د یکشنبې په سهار له اتو تر لسو بجو د ګل کوڅې اوبه د والو د بدلولو لپاره بندې کړي، پداسې حال کې چې د سیند کوڅې اوبه روانې دي او ترمیم نه دی پیل شوی.",
+      "mode": "guarded",
+      "fallback_reason": null,
+      "seconds": 33.9,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the Sunday hours, Gul Street, and valve-replacement reason."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "prs-recovery-01",
+      "candidate": "دیروز باد در بازار وزید و ادارۀ برق اعلام کرد که برق بخش کوچۀ شفاخانه از ساعت یک تا سه بعد از چاشت روز جمعه برای ترمیم پایه قطع می‌شود و در این مدت شفاخانه از برق ذخیره استفاده می‌کند، در حالی که کار ترمیم هنوز آغاز نشده است.",
+      "displayed": "دیروز در بازار باد وزید. ادارۀ برق گفته است که روز جمعه برق کوچۀ شفاخانه از ساعت یک تا سه بعد از چاشت برای ترمیم پایه قطع می‌شود.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 14.338,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the Friday outage, hospital lane, hours and repair purpose."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "prs-recovery-02",
+      "candidate": "صبح یک موتر نزدیک پارک خراب شد و ادارۀ ترانسپورت اعلام کرد که اگر رنگ‌آمیزی تا شنبه تمام شود، ایستگاه بس خط پنج از یک‌شنبه به کنار پارک منتقل می‌شود، در حالی که رنگ‌آمیزی هنوز جریان دارد و کرایه تغییر نمی‌کند.",
+      "displayed": "صبح یک موتر نزدیک پارک خراب شد. ادارۀ ترانسپورت می‌گوید اگر کار رنگ‌آمیزی تا شنبه تمام شود، ایستگاه بس خط پنج از یک‌شنبه به کنار پارک انتقال می‌یابد.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary changed a Persian or Dari event verb.",
+      "seconds": 14.404,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept route five, park destination, and the repainting condition."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "en-recovery-01",
+      "candidate": "On Wednesday, a truck stalled outside the market, the library announced that its book exchange would move to Mercer Hall on Saturday due to painting in the reading room, the transport department met that morning without deciding on the exchange, and the opening time remained at noon.",
+      "displayed": "A truck stalled outside the market on Wednesday. The library announced that the book exchange will move to Mercer Hall on Saturday because its reading room is being painted.",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary introduced a causal link absent from the evidence.",
+      "seconds": 14.459,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept the Saturday relocation and painting reason. The candidate used ‘due to’ for ‘because’."
+      }
+    },
+    {
+      "group": "fresh",
+      "id": "ur-recovery-01",
+      "candidate": "صبح گرمی بہت زیادہ تھی اور ٹرانسپورٹ دفتر نے بتایا کہ سڑک کی سطح مرمت کی وجہ سے بس نمبر چار کا اسٹاپ پیر سے تین دن کے لیے ڈاک خانے کے سامنے ہوگا، حالانکہ اسکول کی کمیٹی نے اس بارے میں فیصلہ نہیں کیا اور کرایہ پہلے جتنا رہے گا۔",
+      "displayed": "صبح گرمی بہت زیادہ تھی۔ ٹرانسپورٹ دفتر نے کہا کہ بس نمبر چار کا اسٹاپ پیر سے تین دن کے لیے ڈاک خانے کے سامنے ہوگا کیونکہ سڑک کی سطح مرمت ہو رہی ہے۔",
+      "mode": "extractive",
+      "fallback_reason": "The generated summary introduced a causal link absent from the evidence.",
+      "seconds": 22.077,
+      "review": {
+        "candidate_factuality": "supported",
+        "displayed_factuality": "supported",
+        "displayed_main_point": true,
+        "notes": "Kept route four, Monday, the three-day move, the post office, and road repair as the reason."
+      }
+    }
+  ]
+}

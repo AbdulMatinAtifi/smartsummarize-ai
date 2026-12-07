@@ -14,6 +14,9 @@ checks cover selected patterns and may reject valid paraphrases. They cannot
 establish whether every claim is true or whether the summary includes the main
 point.
 
+For Short, the guarded fallback selects up to two source sentences so a
+background lead can be accompanied by the main event.
+
 When a response is incomplete, unsupported, or the server cannot be reached,
 the app displays **Extractive fallback**, explains why, and exports only that
 extractive text. An input over the 512-token limit receives the usual validation

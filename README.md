@@ -71,7 +71,8 @@ download. To run the interface tests, also install `requirements-dev.txt`.
 
 The experimental source-checked Qwen option uses a separate local server.
 See [setup and factuality checks](docs/factuality-gate.md) and the
-[blind-pilot release decision](docs/blind-factuality-report.md).
+[blind-pilot release decision](docs/blind-factuality-report.md). The
+[recovery check](docs/recovery-factuality-report.md) covers Pashto completion and fallback coverage.
 
 [English screenshot](docs/screenshots/english-extractive.png) ·
 [Pashto screenshot](docs/screenshots/pashto-extractive.png)

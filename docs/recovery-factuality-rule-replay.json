@@ -1,0 +1,66 @@
+{
+  "method": "Stored generated candidates reviewed locally by the updated production guard and fallback. Qwen did not regenerate them.",
+  "model": "Pinned Qwen3.5 4B Q4 GGUF, llama.cpp b13046 CPU",
+  "accepted": [
+    "prs-recovery-01",
+    "prs-recovery-02",
+    "en-recovery-01",
+    "ur-recovery-01"
+  ],
+  "blocked": [
+    "ps-03",
+    "ur-01",
+    "ps-recovery-02"
+  ],
+  "cases": [
+    {
+      "id": "ps-03",
+      "candidate": "د ولسوالۍ په تالار کې د کرنې غونډه وروسته د اوبو ادارې اعلان کړی چې د سه شنبې په ورځ د باغ کوڅې د اوبو نل به د سهار له اوو تر نهو بجو وتړي، خو په بازار کوڅه کې اوبه نه بندېږي او ترمیم لا نه دی پیل شوی.",
+      "displayed": "تېره اوونۍ د ولسوالۍ په تالار کې د کرنې غونډه وشوه. د اوبو ادارې اعلان کړی چې د سه شنبې په ورځ به یوازې د باغ کوڅې د اوبو نل د سهار له اوو تر نهو بجو وتړي.",
+      "mode": "extractive",
+      "fallback_reason": "The summary introduced an unsupported Pashto timing link."
+    },
+    {
+      "id": "ur-01",
+      "candidate": "پیر کی صبح دھند چھائی ہوئی تھی، جس نے بندرگاہ کی انتظامیہ کو جمعرات کو مشرقی راستہ حفاظتی معائنے کے لیے دو گھنٹے بند کرنے کا حکم دیا، لیکن دھند دوپہر تک چھٹ گئی اور مغربی راستہ جمعرات کو کھلا رہے گا۔",
+      "displayed": "پیر کی صبح دھند چھائی ہوئی تھی۔ بندرگاہ کی انتظامیہ نے کہا کہ جمعرات کو مشرقی راستہ حفاظتی معائنے کے لیے دو گھنٹے بند رہے گا۔",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim."
+    },
+    {
+      "id": "ps-recovery-02",
+      "candidate": "د ترانسپورټ ادارې اعلان وکړ چې که د پل ازموینه د دوشنبې تر ماښامه بشپړه شي، دوهم بس به د سې شنبې په ورځ له اصلي لارې تېر شي، خو څرنګه چې ازموینه لا نه ده بشپړه شوې، نو د ټکټ بیه هم بدلون نه لري.",
+      "displayed": "پرون د بس په تمځای کې د سیوري چتر ولګېد. د ترانسپورټ ادارې اعلان وکړ چې که د پل ازموینه د دوشنبې تر ماښامه بشپړه شي، دوهم بس به د سې شنبې په ورځ له اصلي لارې تېر شي.",
+      "mode": "extractive",
+      "fallback_reason": "The factuality check found an unsupported claim."
+    },
+    {
+      "id": "prs-recovery-01",
+      "candidate": "دیروز باد در بازار وزید و ادارۀ برق اعلام کرد که برق بخش کوچۀ شفاخانه از ساعت یک تا سه بعد از چاشت روز جمعه برای ترمیم پایه قطع می‌شود و در این مدت شفاخانه از برق ذخیره استفاده می‌کند، در حالی که کار ترمیم هنوز آغاز نشده است.",
+      "displayed": "دیروز باد در بازار وزید و ادارۀ برق اعلام کرد که برق بخش کوچۀ شفاخانه از ساعت یک تا سه بعد از چاشت روز جمعه برای ترمیم پایه قطع می‌شود و در این مدت شفاخانه از برق ذخیره استفاده می‌کند، در حالی که کار ترمیم هنوز آغاز نشده است.",
+      "mode": "guarded",
+      "fallback_reason": null
+    },
+    {
+      "id": "prs-recovery-02",
+      "candidate": "صبح یک موتر نزدیک پارک خراب شد و ادارۀ ترانسپورت اعلام کرد که اگر رنگ‌آمیزی تا شنبه تمام شود، ایستگاه بس خط پنج از یک‌شنبه به کنار پارک منتقل می‌شود، در حالی که رنگ‌آمیزی هنوز جریان دارد و کرایه تغییر نمی‌کند.",
+      "displayed": "صبح یک موتر نزدیک پارک خراب شد و ادارۀ ترانسپورت اعلام کرد که اگر رنگ‌آمیزی تا شنبه تمام شود، ایستگاه بس خط پنج از یک‌شنبه به کنار پارک منتقل می‌شود، در حالی که رنگ‌آمیزی هنوز جریان دارد و کرایه تغییر نمی‌کند.",
+      "mode": "guarded",
+      "fallback_reason": null
+    },
+    {
+      "id": "en-recovery-01",
+      "candidate": "On Wednesday, a truck stalled outside the market, the library announced that its book exchange would move to Mercer Hall on Saturday due to painting in the reading room, the transport department met that morning without deciding on the exchange, and the opening time remained at noon.",
+      "displayed": "On Wednesday, a truck stalled outside the market, the library announced that its book exchange would move to Mercer Hall on Saturday due to painting in the reading room, the transport department met that morning without deciding on the exchange, and the opening time remained at noon.",
+      "mode": "guarded",
+      "fallback_reason": null
+    },
+    {
+      "id": "ur-recovery-01",
+      "candidate": "صبح گرمی بہت زیادہ تھی اور ٹرانسپورٹ دفتر نے بتایا کہ سڑک کی سطح مرمت کی وجہ سے بس نمبر چار کا اسٹاپ پیر سے تین دن کے لیے ڈاک خانے کے سامنے ہوگا، حالانکہ اسکول کی کمیٹی نے اس بارے میں فیصلہ نہیں کیا اور کرایہ پہلے جتنا رہے گا۔",
+      "displayed": "صبح گرمی بہت زیادہ تھی اور ٹرانسپورٹ دفتر نے بتایا کہ سڑک کی سطح مرمت کی وجہ سے بس نمبر چار کا اسٹاپ پیر سے تین دن کے لیے ڈاک خانے کے سامنے ہوگا، حالانکہ اسکول کی کمیٹی نے اس بارے میں فیصلہ نہیں کیا اور کرایہ پہلے جتنا رہے گا۔",
+      "mode": "guarded",
+      "fallback_reason": null
+    }
+  ]
+}
