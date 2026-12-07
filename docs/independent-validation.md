@@ -16,7 +16,16 @@ release evidence for these changes.
    Do not give them the independent evaluation corpus. Use different people
    for summary scoring and adjudication. Resolve proposed fixes and rerun
    regressions before assigning the final gate hash.
-3. Start the pinned server and run token-only preflight. Preserve the submission,
+3. Check the submission and private answer key before starting the server.
+   The intake command reports declared authors and submitted counts. Compare
+   those against the targets, then verify actual eligible counts after token
+   preflight. Confirm authorship, language, and permission with the contributors.
+
+   ```powershell
+   python -m scripts.validate_corpus_intake --corpus submitted.json --answer-key answer-key.json
+   ```
+
+   Start the pinned server and run token-only preflight. Preserve the submission,
    eligible corpus, excluded IDs, and reasons. Hash the eligible corpus in
    the freeze manifest. Preserve author independence by replacing exclusions
    before freezing if needed to meet the sampling plan.
