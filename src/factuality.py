@@ -2,36 +2,62 @@
 
 import json
 import re
-from collections import Counter
 from dataclasses import dataclass
 from typing import Callable
-from unicodedata import decimal, normalize
+from unicodedata import normalize
 
+from src.factuality_literals import literal_difference
+from src.languages import (
+    incompatible_languages,
+    iranian_variety_evidence,
+    language_evidence,
+)
 from src.preprocessing import split_sentences
 
-_NUMBER = re.compile(r"\d+(?:[.,٬٫:/-]\d+)*")
 _CAUSAL_MARKERS = (
     "because",
     "due to",
     "caused by",
     "as a result of",
     "owing to",
+    "so",
+    "therefore",
+    "since",
+    "led to",
     "به دلیل",
     "به علت",
     "در نتیجه",
+    "چون",
     "له امله",
     "په سبب",
+    "نو",
     "کی وجہ سے",
     "کے باعث",
     "کیونکہ",
+    "جس نے",
     "بسبب",
     "نتيجة",
     "因为",
     "由于",
     "导致",
+    "所以",
+    "因此",
 )
 _CAUSE_EQUIVALENTS = {
     "due to": "because",
+    "owing to": "because",
+    "caused by": "because",
+    "as a result of": "because",
+    "so": "because",
+    "therefore": "because",
+    "led to": "because",
+    "since": "because",
+    "由于": "因为",
+    "所以": "因为",
+    "因此": "因为",
+    "导致": "因为",
+    "چون": "به دلیل",
+    "به علت": "به دلیل",
     "کی وجہ سے": "کیونکہ",
     "کے باعث": "کیونکہ",
 }
@@ -78,12 +104,16 @@ def _normalized(text: str) -> str:
     return " ".join(normalize("NFC", text).casefold().split())
 
 
-def _numbers(text: str) -> Counter:
-    normalized = normalize("NFKC", text)
-    digits = "".join(
-        str(decimal(char)) if char.isdecimal() else char for char in normalized
-    )
-    return Counter(_NUMBER.findall(digits))
+def _find_causal_marker(text: str, marker: str) -> bool:
+    if marker in {"因为", "由于", "导致", "所以", "因此"}:
+        return marker in text
+    if marker == "since":
+        temporal = (
+            r"then|today|yesterday|tomorrow|last|next|early|late|"
+            r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d"
+        )
+        return bool(re.search(rf"\bsince\b(?!\s+(?:{temporal}))", text))
+    return bool(re.search(rf"(?<!\w){re.escape(marker)}(?!\w)", text))
 
 
 def _causal_markers(text: str) -> set[str]:
@@ -91,7 +121,7 @@ def _causal_markers(text: str) -> set[str]:
     return {
         _CAUSE_EQUIVALENTS.get(marker, marker)
         for marker in _CAUSAL_MARKERS
-        if re.search(rf"(?<![a-z]){re.escape(marker)}(?![a-z])", text)
+        if _find_causal_marker(text, marker)
     }
 
 
@@ -103,19 +133,20 @@ def _iranian_events(text: str) -> set[tuple[str, str]]:
 
 
 def _unsupported_literal(source: str, summary: str, language: str | None) -> str | None:
-    if _numbers(summary) - _numbers(source):
-        return "The generated summary introduced a number absent from the evidence."
+    literal_error = literal_difference(source, summary, language)
+    if literal_error:
+        return literal_error
     if _causal_markers(summary) - _causal_markers(source):
         return (
             "The generated summary introduced a causal link absent from the evidence."
         )
-    if language == "ps":
+    if language in {None, "ps"}:
         if _PASHTO_AFTER.search(summary) and not _PASHTO_AFTER.search(source):
             return "The summary introduced an unsupported Pashto timing link."
-    if language in {"fa", "prs"}:
+    if language in {None, "fa", "prs"}:
         if _iranian_events(summary) - _iranian_events(source):
             return "The generated summary changed a Persian or Dari event verb."
-    if language == "zh":
+    if language in {None, "zh"}:
         source_actors = set(_HAN_ATTRIBUTION.findall(source))
         if set(_HAN_ATTRIBUTION.findall(summary)) - source_actors:
             return "The generated summary changed the actor of a Chinese action."
@@ -133,6 +164,19 @@ def check_summary(
     sentences = split_sentences(source)
     if not sentences or not split_sentences(summary):
         return FactualityCheck(False, "The factuality check received no usable text.")
+    inferred_source = language_evidence(source)
+    candidate_language = language_evidence(summary)
+    expected = language or inferred_source
+    if (
+        expected and candidate_language
+        and incompatible_languages(expected, candidate_language)
+    ):
+        return FactualityCheck(False, "The summary appears to change language.")
+    source_variety = iranian_variety_evidence(source)
+    candidate_variety = iranian_variety_evidence(summary)
+    if source_variety and candidate_variety and source_variety != candidate_variety:
+        return FactualityCheck(False, "The summary appears to change language variety.")
+    language = expected
     reason = _unsupported_literal(source, summary, language)
     if reason:
         return FactualityCheck(False, reason)

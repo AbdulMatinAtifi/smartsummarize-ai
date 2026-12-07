@@ -1,0 +1,88 @@
+"""Regression probes from the deterministic-layer review."""
+
+import pytest
+
+from src.factuality import check_summary
+
+
+def supported(*args):
+    return '{"supported":true,"evidence":[1,2]}'
+
+
+def result(source, summary, language=None):
+    def review(*args):
+        return '{"supported":true,"evidence":[1]}'
+
+    return check_summary(source, summary, review, language=language)
+
+
+@pytest.mark.parametrize(("source", "summary"), [
+    ("Alice received 1,000 tickets.", "Alice received 1000 tickets."),
+    ("It opened on 2026-12-07.", "It opened in 2026."),
+    ("It opens at 10:00.", "It opens at 10."),
+    ("The shop opened on Monday and remains open.", "It has been open since Monday."),
+    ("The hall closed owing to flooding.", "The hall closed because of flooding."),
+    ("The hall closure was caused by rain.", "The hall closed because of rain."),
+])
+def test_equivalent_formatting_and_causal_markers(source, summary):
+    assert result(source, summary, "en").supported
+
+
+@pytest.mark.parametrize(("source", "summary"), [
+    ("The library did not close on Friday.", "The library closed on Friday."),
+    ("The library closed on Friday.", "The library did not close on Friday."),
+    ("Two buses arrived.", "Three buses arrived."),
+    ("The library closed on Monday.", "The library closed on Tuesday."),
+    ("Alice received 2 tickets and Bob received 3 tickets.",
+     "Alice received 3 tickets and Bob received 2 tickets."),
+    ("The shop opened at 10:30.", "The shop opened at 10."),
+    ("The museum opened in 2026.", "The museum opened on 2026-12-07."),
+])
+def test_literal_conflicts_reject_a_permissive_verdict(source, summary):
+    assert not result(source, summary).supported
+
+
+@pytest.mark.parametrize(("source", "summary"), [
+    ("Rain fell. The park closed.", "Rain fell, so the park closed."),
+    ("Rain fell. The park closed.", "Rain fell; therefore the park closed."),
+    ("Rain fell. The park closed.", "The park closed since rain fell."),
+    ("Rain fell. The park closed.", "Rain led to the park closure."),
+    ("下雨了。公园关闭。", "下雨了，所以公园关闭。"),
+    ("下雨了。公园关闭。", "下雨了，因此公园关闭。"),
+    ("باران بارید. پارک بسته شد.", "پارک بسته شد چون باران بارید."),
+    ("باران وورېد. پارک وتړل شو.", "باران وورېد، نو پارک وتړل شو."),
+    ("بارش ہوئی۔ پارک بند ہوا۔", "بارش ہوئی جس نے پارک بند کر دیا۔"),
+])
+def test_new_cause_is_blocked_even_if_verifier_supports_it(source, summary):
+    check = check_summary(source, summary, supported)
+    assert not check.supported
+    assert "causal" in check.reason
+
+
+@pytest.mark.parametrize(("source", "summary", "expected"), [
+    ("The city announced that the museum will close.",
+     "Le musée sera fermé dans la ville.", "en"),
+    ("د ښار له خوا اعلان وشو چې د ښوونځي دروازه تړل کېږي.",
+     "شهرداری اعلام کرد خیابان بسته خواهد شد.", "ps"),
+    ("شاروالی اعلام کرد که سرک نزدیک دواخانه بسته خواهد شد.",
+     "شہر میں سڑک بند ہے اور لوگ وہاں نہیں جائیں گے۔", "prs"),
+])
+@pytest.mark.parametrize("manual", [True, False])
+def test_detectable_language_drift(source, summary, expected, manual):
+    check = result(source, summary, expected if manual else None)
+    assert not check.supported
+    assert "change language" in check.reason
+
+
+def test_auto_applies_persian_dari_event_checks_even_without_a_language_guess():
+    check = result("آب قطع می‌شود.", "آب قطع شد.")
+    assert not check.supported
+    assert "event verb" in check.reason
+
+
+def test_dari_to_persian_reports_conflicting_variety_cues():
+    source = "شاروالی گفت سرک کنار دواخانه برای بس بسته می‌شود."
+    translated = "شهرداری گفت خیابان کنار داروخانه برای اتوبوس بسته می‌شود."
+    check = result(source, translated, "prs")
+    assert not check.supported
+    assert "variety" in check.reason

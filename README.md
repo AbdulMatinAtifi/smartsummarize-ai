@@ -26,7 +26,7 @@ Checks run offline after installing the development tools. Character counts use 
 code points and include whitespace. Word counts are whitespace-based estimates and
 are omitted for Chinese and Japanese text.
 
-## Run the CPU engine
+## Research-only mT5 CPU engine
 
 Install the optional inference dependencies after activating the Python 3.12 environment.
 The first run downloads the pinned mT5 XL-Sum checkpoint (about 2.33 GB) to the
@@ -65,17 +65,21 @@ streamlit run app.py
 
 Load a sample or paste a passage, choose a length, and select **Generate**.
 **Extractive** is the preview default and runs without model dependencies.
-Install the dependencies in `requirements-model.txt` to try **Experimental abstractive**
-with mT5 XL-Sum. The output includes the generation mode, warnings, statistics, and a UTF-8 TXT
-download. To run the interface tests, also install `requirements-dev.txt`.
+For non-commercial mT5 research, install `requirements-model.txt` and opt in
+with `$env:SMARTSUMMARIZE_ENABLE_RESEARCH_MT5 = "1"` before starting Streamlit.
+Results include the generation mode, warnings, statistics, and a UTF-8 TXT download. To run the interface tests, also install `requirements-dev.txt`.
 
 The experimental source-checked Qwen option uses a separate local server.
 See [setup and factuality checks](docs/factuality-gate.md) and the
 [blind-pilot release decision](docs/blind-factuality-report.md). The
 [recovery check](docs/recovery-factuality-report.md) covers Pashto completion and fallback coverage.
+See the [deterministic-layer review](docs/deterministic-review.md) and
+[independent validation handoff](docs/independent-validation.md).
 
 [English screenshot](docs/screenshots/english-extractive.png) ·
 [Pashto screenshot](docs/screenshots/pashto-extractive.png)
+
+The original code is MIT. See [component licenses](docs/licenses.md).
 
 SmartSummarize downloads the pinned checkpoint from Hugging Face for local use.
 The upstream XL-Sum repository limits its contents to non-commercial research

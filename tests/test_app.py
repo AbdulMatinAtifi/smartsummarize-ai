@@ -8,10 +8,11 @@ app_testing = pytest.importorskip("streamlit.testing.v1")
 APP = Path(__file__).resolve().parents[1] / "app.py"
 
 
-def test_blank_input_shows_an_error():
+def test_blank_input_shows_an_error(monkeypatch):
+    monkeypatch.delenv("SMARTSUMMARIZE_ENABLE_RESEARCH_MT5", raising=False)
     app = app_testing.AppTest.from_file(APP).run()
     assert app.selectbox(key="mode").value == "extractive"
-    assert "Experimental abstractive · mT5 XL-Sum" in app.selectbox(key="mode").options
+    assert "Research only · mT5 XL-Sum" not in app.selectbox(key="mode").options
     app.button[1].click().run()
     assert not app.exception
     assert app.error[0].value == "Enter some text to summarize."
@@ -38,6 +39,7 @@ def test_load_rtl_sample_generate_and_clear():
 
 
 def test_model_error_keeps_editor_available(monkeypatch):
+    monkeypatch.setenv("SMARTSUMMARIZE_ENABLE_RESEARCH_MT5", "1")
     message = "Model unavailable. Use extractive mode."
 
     def unavailable():

@@ -1,14 +1,16 @@
 # Experimental source-checked Qwen mode
 
 The private preview offers **Experimental Qwen · source-checked** alongside
-**Extractive** and the older mT5 experiment. Extractive is the default. The Qwen
+**Extractive**. Extractive is the default. The older mT5 experiment is a separate
+research opt-in. The Qwen
 option runs generation and a second evidence check on a local llama.cpp server.
 The same checkpoint performs both calls, so this is an automated screen with
 correlated failure modes. It is not independent factual verification.
 
-The gate rejects introduced digit-based numbers and selected explicit causal
-markers, and applies conservative rules for common Persian and Dari compound
-event verbs and Chinese actor-attribution phrases. It asks Qwen to cite numbered
+The gate compares normalized number, date, and time forms and checks selected
+causal markers. It also checks simple English polarity, weekdays and named
+amounts, common Persian and Dari event verbs, Chinese actor attribution, and
+distinctive language-drift cues. Auto applies these checks when evidence permits. It asks Qwen to cite numbered
 source sentences and applies the literal checks to the cited evidence. The
 checks cover selected patterns and may reject valid paraphrases. They cannot
 establish whether every claim is true or whether the summary includes the main

@@ -1,6 +1,7 @@
 """Streamlit interface for local multilingual summarization."""
 
 import json
+import os
 from html import escape
 from pathlib import Path
 
@@ -16,7 +17,7 @@ SAMPLES = json.loads(SAMPLE_PATH.read_text(encoding="utf-8"))
 MODES = {
     "extractive": "Extractive",
     "guarded": "Experimental Qwen · source-checked",
-    "abstractive": "Experimental abstractive · mT5 XL-Sum",
+    "abstractive": "Research only · mT5 XL-Sum",
 }
 PRESETS = {"short": "Short", "medium": "Medium", "detailed": "Detailed"}
 
@@ -117,8 +118,11 @@ def main() -> None:
         "Summary length", list(PRESETS), index=1, format_func=PRESETS.__getitem__,
         key="length", on_change=clear_result,
     )
+    available_modes = ["extractive", "guarded"]
+    if os.environ.get("SMARTSUMMARIZE_ENABLE_RESEARCH_MT5") == "1":
+        available_modes.append("abstractive")
     mode = mode_column.selectbox(
-        "Mode", list(MODES), format_func=MODES.__getitem__, key="mode",
+        "Mode", available_modes, format_func=MODES.__getitem__, key="mode",
         on_change=clear_result,
         help="Extractive quotes the source. Abstractive output may invent details.",
     )
