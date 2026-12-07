@@ -48,3 +48,21 @@ def test_model_error_keeps_editor_available(monkeypatch):
     assert not app.exception
     assert app.error[0].value == message
     assert app.text_area(key="passage").value == "A passage to summarize."
+
+
+def test_length_control_regenerates_extractive_summary():
+    app = app_testing.AppTest.from_file(APP).run()
+    app.button[0].click().run()
+    passage = app.text_area(key="passage").value
+    app.selectbox(key="mode").select("extractive").run()
+    app.selectbox(key="length").select("short").run()
+    app.button[1].click().run()
+    assert app.get("download_button")
+    assert len(app.session_state["result"][0].text) < len(passage)
+
+    app.selectbox(key="length").select("detailed").run()
+    assert not app.get("download_button")
+    app.button[1].click().run()
+    assert not app.exception
+    assert app.get("download_button")
+    assert app.session_state["result"][0].text == passage

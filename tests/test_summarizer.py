@@ -45,6 +45,14 @@ def test_extractive_short_summary_uses_verbatim_source_text(code):
     assert result.text in passage
 
 
+def test_extractive_mode_splits_urdu_full_stops():
+    sentences = ["لائبریری کھل گئی۔", "عملہ موجود ہے۔"]
+    result = summarizer.summarize(
+        " ".join(sentences), language="ur", length="short", mode="extractive",
+    )
+    assert result.text in sentences
+
+
 @pytest.mark.parametrize(
     ("length", "budget"), [("short", 32), ("medium", 64), ("detailed", 84)]
 )

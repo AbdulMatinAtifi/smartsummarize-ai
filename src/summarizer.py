@@ -18,7 +18,7 @@ MODEL_REVISION = "2437a524effdbadc327ced84595508f1e32025b3"
 MAX_INPUT_TOKENS = 512
 TOKEN_BUDGETS = {"short": 32, "medium": 64, "detailed": 84}
 EXTRACTIVE_SENTENCES = {"short": 1, "medium": 2, "detailed": 3}
-_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?؟])\s+|(?<=[。！？])\s*|\n+")
+_SENTENCE_BOUNDARY = re.compile(r"(?<=[.!?؟۔])\s+|(?<=[。！？])\s*|\n+")
 _TERMS = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]|[^\W_]+(?:[\u200c\u200d][^\W_]+)*")
 _load_lock = Lock()
 

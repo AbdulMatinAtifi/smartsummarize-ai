@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-ui.txt
+      - name: Install test and UI dependencies
+        run: python -m pip install -r requirements-dev.txt -r requirements-ui.txt
+      - name: Run Ruff
+        run: python -m ruff check .
+      - name: Run offline tests
+        env:
+          HF_HUB_OFFLINE: "1"
+          SMARTSUMMARIZE_REAL_MODEL: "0"
+        run: python -m pytest -q

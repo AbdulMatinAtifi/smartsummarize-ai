@@ -2,7 +2,13 @@
 
 A Python 3.12 project for local multilingual summarization. The project includes a
 language registry, Unicode validation, text statistics, UTF-8 export, seven original
-sample passages, and a CPU summarization engine. Dari is experimental.
+sample passages, and a CPU summarization engine. This is a local research preview.
+Dari is experimental.
+
+The release pilot exercised English, Persian, Pashto, Dari, Chinese, Arabic, and
+Urdu. The abstractive model introduced unsupported details in the pilot.
+Extractive mode returns source sentences and can miss the main point.
+See the [pilot results and release decision](docs/evaluation.md).
 
 ## Verify the foundation
 
@@ -59,6 +65,14 @@ Load a sample or paste a passage, choose a length, and select **Generate**.
 Use **Extractive** to run without model dependencies. The output includes the
 generation mode, any language or factuality warnings, statistics, and a UTF-8 TXT
 download. To run the interface tests, also install `requirements-dev.txt`.
+
+[English screenshot](docs/screenshots/english-extractive.png) ·
+[Pashto screenshot](docs/screenshots/pashto-extractive.png)
+
+SmartSummarize downloads the pinned checkpoint from Hugging Face for local use.
+The upstream XL-Sum repository limits its contents to non-commercial research
+under CC BY-NC-SA 4.0. See [XL-Sum terms and attribution](https://github.com/csebuetnlp/xl-sum#license)
+and the [pinned model card](https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum/tree/2437a524effdbadc327ced84595508f1e32025b3).
 
 ## Delivery phases
 
