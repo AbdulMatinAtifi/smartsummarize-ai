@@ -1,0 +1,1 @@
+"""SmartSummarize AI foundation utilities."""

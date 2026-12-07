@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.env*
+models/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+pytorch_model*.bin
