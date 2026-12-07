@@ -35,7 +35,7 @@ outside the Git repository.
 
 ```powershell
 python -m pip install -r requirements-model.txt
-python -c "from src.summarizer import summarize; print(summarize('The library opened a seed exchange on Saturday. Visitors brought labeled envelopes and took seeds for small gardens.', language='en', length='short').text)"
+python -c "from src.summarizer import summarize; print(summarize('The library opened a seed exchange on Saturday. Visitors brought labeled envelopes and took seeds for small gardens.', language='en', length='short', mode='abstractive').text)"
 ```
 
 Pass a registered language code for manual selection or use `language="auto"`.

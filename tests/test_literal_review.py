@@ -93,3 +93,44 @@ def test_dari_to_persian_reports_conflicting_variety_cues():
     check = result(source, translated, "prs")
     assert not check.supported
     assert "variety" in check.reason
+
+
+@pytest.mark.parametrize(
+    ("source", "candidate", "language"),
+    [
+        ("会议在3点开始。", "会议在5点开始。", "zh"),
+        ("The office opens at 10am.", "The office opens at 11am.", "en"),
+        ("The trail is 5km long.", "The trail is 9km long.", "en"),
+        ("۳مسافر رسیدند.", "۹مسافر رسیدند.", "fa"),
+        ("3人到了。", "5人到了。", "zh"),
+    ],
+)
+def test_attached_digit_changes_are_blocked(source, candidate, language):
+    def accept(*args):
+        return '{"supported":true,"evidence":[1]}'
+
+    check = check_summary(source, candidate, accept, language=language)
+    assert not check.supported
+    assert "number" in check.reason
+
+
+@pytest.mark.parametrize(
+    ("source", "candidate", "language"),
+    [
+        ("The museum opens in March.", "The museum opens in April.", "en"),
+        ("گاڑی منگل کو روانہ ہوگی۔", "گاڑی بدھ کو روانہ ہوگی۔", "ur"),
+        ("会议周一开始。", "会议星期二开始。", "zh"),
+    ],
+)
+@pytest.mark.parametrize("manual", [True, False])
+def test_calendar_changes_are_blocked(source, candidate, language, manual):
+    check = result(source, candidate, language if manual else None)
+    assert not check.supported
+    assert "month or weekday" in check.reason
+
+
+def test_calendar_alias_and_noncausal_so_far_are_allowed():
+    assert result("会议周一开始。", "会议星期一开始。", "zh").supported
+    assert result(
+        "The park remains open.", "So far the park remains open.", "en"
+    ).supported

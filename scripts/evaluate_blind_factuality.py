@@ -1,16 +1,18 @@
 """Record the guarded result and candidate without giving the model references."""
 
 import argparse
+import hashlib
 import json
+import re
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.gate_manifest import fingerprint
 from src import qwen
 from src.summarizer import InferenceError, summarize
 
-CORPUS = (
-    Path(__file__).resolve().parents[1] / "examples" / "blind_factuality_passages.json"
-)
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
@@ -25,7 +27,8 @@ def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
     try:
         with patch.object(qwen, "generate_candidate", capture):
             outcome = summarize(
-                item["source"], length="short",
+                item["source"],
+                length="short",
                 language=item["language"] if language_mode == "manual" else "auto",
                 mode="guarded",
             )
@@ -42,24 +45,71 @@ def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
     }
 
 
+def _file_sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _load_freeze(manifest: Path, model: Path, corpus: Path) -> dict:
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("The freeze manifest must be a JSON object.")
+    lengths = {"commit": 40, "gate_sha256": 64, "model_sha256": 64, "corpus_sha256": 64}
+    for key, length in lengths.items():
+        if not re.fullmatch(rf"[0-9a-f]{{{length}}}", str(data.get(key, ""))):
+            raise ValueError(f"Invalid or missing freeze field: {key}.")
+    flags = data.get("server_flags")
+    if (
+        not isinstance(flags, list)
+        or not flags
+        or any(not isinstance(flag, str) or not flag for flag in flags)
+    ):
+        raise ValueError("Record the server flags as a list of nonempty strings.")
+    if data["gate_sha256"] != fingerprint(ROOT)["gate_sha256"]:
+        raise ValueError("The current gate differs from the freeze manifest.")
+    if (ROOT / ".git").exists():
+        head = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=ROOT,
+            text=True,
+        ).strip()
+        if data["commit"] != head:
+            raise ValueError("The current commit differs from the freeze manifest.")
+    if _file_sha256(corpus) != data["corpus_sha256"]:
+        raise ValueError("The current corpus differs from the freeze manifest.")
+    if _file_sha256(model) != data["model_sha256"]:
+        raise ValueError("The supplied model file differs from the freeze manifest.")
+    return {key: data[key] for key in (*lengths, "server_flags")}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--corpus", type=Path, default=CORPUS)
+    parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument(
-        "--language-mode", choices=("manual", "auto", "both"), default="manual",
+        "--language-mode",
+        choices=("manual", "auto", "both"),
+        default="manual",
     )
     parser.add_argument("--output", type=Path, help="Write JSONL in UTF-8.")
+    parser.add_argument("--freeze-manifest", type=Path, required=True)
+    parser.add_argument("--model-file", type=Path, required=True)
     args = parser.parse_args()
+    try:
+        freeze = _load_freeze(args.freeze_manifest, args.model_file, args.corpus)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.error(str(error))
     cases = json.loads(args.corpus.read_text(encoding="utf-8"))
     modes = (args.language_mode,)
     if args.language_mode == "both":
         modes = ("manual", "auto")
+
     def write_results(stream):
         for mode in modes:
             for item in cases:
                 result = capture_case(item, language_mode=mode)
                 result["evaluation_mode"] = mode
                 result["reference_language"] = item["language"]
+                result["freeze"] = freeze
                 print(json.dumps(result, ensure_ascii=False), file=stream, flush=True)
 
     if args.output is None:

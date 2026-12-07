@@ -30,7 +30,7 @@ def cpu_model():
 ])
 def test_cpu_inference(code, script, cpu_model):
     passage = json.loads(SAMPLES.read_text(encoding="utf-8"))[code]
-    result = summarize(passage, language=code, length="short")
+    result = summarize(passage, language=code, length="short", mode="abstractive")
     print(json.dumps({
         "language": code, "summary": result.text,
         "inference_seconds": result.elapsed_seconds,
@@ -48,4 +48,6 @@ def test_cpu_inference(code, script, cpu_model):
 
 def test_real_tokenizer_rejects_long_input(cpu_model):
     with pytest.raises(ValueError, match=r"Input has \d+ tokens. Shorten it to 512"):
-        summarize("The library opened an exchange. " * 180, language="en")
+        summarize(
+            "The library opened an exchange. " * 180, language="en", mode="abstractive",
+        )

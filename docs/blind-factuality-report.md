@@ -51,5 +51,5 @@ measurement remain necessary.
 Reproduce a run with the [local server setup](factuality-gate.md):
 
 ```powershell
-python -m scripts.evaluate_blind_factuality
+python -m scripts.evaluate_blind_factuality --corpus examples/blind_factuality_passages.json --freeze-manifest freeze.json --model-file model.gguf
 ```

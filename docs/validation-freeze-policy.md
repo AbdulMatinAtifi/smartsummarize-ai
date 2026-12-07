@@ -31,4 +31,5 @@ Evaluate again using a new independently authored set. Preserve the previous
 results and avoid reusing them as independent evidence. No generation or
 tier promotion occurs without the independent corpus and reviewer process.
 
-[Paired evaluation and review setup](independent-validation.md)
+[Paired evaluation and review setup](independent-validation.md) ·
+[Known limits and second pre-freeze audit](pre-freeze-review-v2.md)

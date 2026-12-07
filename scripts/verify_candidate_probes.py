@@ -1,10 +1,27 @@
 """Run deterministic review probes with Python alone. No model or network needed."""
 
+import json
+from pathlib import Path
+
 from src.factuality import check_summary
 from src.languages import language_evidence
+from src.preprocessing import split_sentences
 
 # A permissive stub isolates literal guards. No model is consulted.
 PROBES = (
+    ("Han-adjacent digit", "会议在3点开始。", "会议在5点开始。", "zh", False),
+    ("meridiem-adjacent digit", "It opens at 10am.", "It opens at 11am.", "en", False),
+    ("unit-adjacent digit", "The trail is 5km.", "The trail is 9km.", "en", False),
+    ("Persian-adjacent digit", "۳مسافر رسیدند.", "۹مسافر رسیدند.", "fa", False),
+    ("month change", "It opens in March.", "It opens in April.", "en", False),
+    (
+        "Urdu weekday change",
+        "گاڑی منگل کو روانہ ہوگی۔",
+        "گاڑی بدھ کو روانہ ہوگی۔",
+        "ur",
+        False,
+    ),
+    ("Chinese weekday change", "会议周一开始。", "会议星期二开始。", "zh", False),
     ("time shorthand", "It opens at 10:00.", "It opens at 10.", "en", True),
     ("hour reused as count", "It opens at 10:00.", "It sold 10 tickets.", "en", False),
     (
@@ -98,6 +115,39 @@ ABSTENTION_CONTROLS = (
 )
 
 
+def replay_stored_candidates(failures: list[str]) -> tuple[int, int]:
+    root = Path(__file__).resolve().parents[1]
+    cases = {}
+    for name in ("blind", "recovery"):
+        corpus = root / "examples" / f"{name}_factuality_passages.json"
+        cases.update(
+            {item["id"]: item for item in json.loads(corpus.read_text("utf-8"))}
+        )
+    counts = {"supported": 0, "unsupported": 0}
+    for name in ("blind", "recovery"):
+        artifact = root / "docs" / f"{name}-factuality-results.json"
+        for row in json.loads(artifact.read_text("utf-8"))["cases"]:
+            expected = row["review"]["candidate_factuality"]
+            if row["candidate"] is None or expected not in counts:
+                continue
+            counts[expected] += 1
+            case = cases[row["id"]]
+            evidence = list(range(1, len(split_sentences(case["source"])) + 1))
+
+            def review(*args):
+                return json.dumps({"supported": True, "evidence": evidence})
+
+            check = check_summary(
+                case["source"],
+                row["candidate"],
+                review,
+                language=case["language"],
+            )
+            if check.supported != (expected == "supported"):
+                failures.append(f"{name}/{row['id']}: {expected}, {check.reason}")
+    return counts["supported"], counts["unsupported"]
+
+
 def main() -> None:
     failures = []
 
@@ -117,11 +167,15 @@ def main() -> None:
     for example in ABSTENTION_CONTROLS:
         if language_evidence(example) is not None:
             failures.append(f"expected abstention for {example!r}")
+    accepted, rejected = replay_stored_candidates(failures)
     if failures:
         raise SystemExit("\n".join(failures))
     count = len(PROBES) + len(LANGUAGE_CONTROLS) + len(ABSTENTION_CONTROLS)
     print(
         f"{count} offline probes passed. No Qwen or native-speaker validation was run."
+    )
+    print(
+        f"Stored replay: {accepted} supported accepted, {rejected} unsupported blocked."
     )
 
 

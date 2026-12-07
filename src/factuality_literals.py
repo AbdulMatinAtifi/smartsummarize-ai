@@ -12,17 +12,56 @@ _WORD_NUMBERS = dict(enumerate(
 ))
 _WORD_VALUES = {word: str(value) for value, word in _WORD_NUMBERS.items()}
 _TOKEN = re.compile(
-    r"(?<!\w)(?:\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}(?::\d{2})?|"
+    r"(?<!\d)(?:\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}(?::\d{2})?|"
     r"\d{1,3}(?:[,٬ \u202f\u00a0]\d{3})+(?:[.٫]\d+)?|"
-    r"\d+(?:[.٫]\d+)?|"
-    + "|".join(_WORD_VALUES)
-    + r")(?!\w)",
+    r"\d+(?:[.٫]\d+)?)(?!\d)"
+    r"|(?<!\w)(?:" + "|".join(_WORD_VALUES) + r")(?!\w)",
     re.IGNORECASE,
 )
 _WEEKDAYS = (
     "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
 )
 _WEEKDAY = re.compile(r"\b(?:" + "|".join(_WEEKDAYS) + r")\b", re.IGNORECASE)
+_MONTH_NAMES = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+_MONTHS = re.compile(
+    r"\b(?:" + "|".join(_MONTH_NAMES) + r")\b",
+    re.IGNORECASE,
+)
+_MONTH_CONTEXT = re.compile(
+    r"\b(?:in|on|during|before|after|by|since|until|last|next)\s*$",
+    re.IGNORECASE,
+)
+_URDU_DAYS = {
+    "پیر": "mon",
+    "سوموار": "mon",
+    "منگل": "tue",
+    "بدھ": "wed",
+    "جمعرات": "thu",
+    "جمعہ": "fri",
+    "جمعے": "fri",
+    "سنیچر": "sat",
+    "ہفتہ": "sat",
+    "ہفتے": "sat",
+    "اتوار": "sun",
+}
+_URDU_WEEKDAY = re.compile(
+    r"(?<!\w)(ہفتہ(?=\s+کو)|ہفتے(?=\s+کو)|"
+    r"پیر|سوموار|منگل|بدھ|جمعرات|جمعہ|جمعے|سنیچر|اتوار)(?!\w)"
+)
+_CHINESE_WEEKDAY = re.compile(r"(?:周|週|星期|礼拜|禮拜)([一二三四五六日天])")
 _NAME = re.compile(r"\b[A-Z][a-z]{1,}\b")
 _TEMPORAL_PREPOSITION = re.compile(r"\b(?:in|at|on|by|since)\s*$", re.IGNORECASE)
 _YEAR_CONTEXT = re.compile(
@@ -155,14 +194,31 @@ def _changed_negation(source: str, summary: str) -> bool:
     return False
 
 
+def _calendar_cues(text: str, language: str | None) -> set[str]:
+    cues = set()
+    if language in {None, "en"}:
+        cues.update(_WEEKDAY.findall(text.casefold()))
+        cues.update(
+            f"month:{match[0].casefold()}"
+            for match in _MONTHS.finditer(text)
+            if match[0][0].isupper() or _MONTH_CONTEXT.search(text[: match.start()])
+        )
+    if language in {None, "ur"}:
+        cues.update(f"ur:{_URDU_DAYS[word]}" for word in _URDU_WEEKDAY.findall(text))
+    if language in {None, "zh"}:
+        cues.update(
+            f"zh:{day.replace('天', '日')}" for day in _CHINESE_WEEKDAY.findall(text)
+        )
+    return cues
+
+
 def literal_difference(source: str, summary: str, language: str | None) -> str | None:
     """Reject specific conflicts while allowing equivalent formatting."""
     if not _supports_numbers(source, summary):
         return "The generated summary introduced a number absent from the evidence."
+    if _calendar_cues(summary, language) - _calendar_cues(source, language):
+        return "The generated summary introduced an unsupported month or weekday."
     if language in {None, "en"}:
-        source_days = set(_WEEKDAY.findall(source.casefold()))
-        if set(_WEEKDAY.findall(summary.casefold())) - source_days:
-            return "The generated summary introduced an unsupported weekday."
         before = _named_amounts(source)
         after = _named_amounts(summary)
         if any(after[name] - before[name] for name in before.keys() & after.keys()):

@@ -100,7 +100,9 @@ def test_generation_budget_and_no_truncation(monkeypatch, length, budget):
     model = SimpleNamespace(generate=generate)
     torch = SimpleNamespace(inference_mode=nullcontext)
     monkeypatch.setattr(summarizer, "load_model", lambda: (Tokenizer(), model, torch))
-    result = summarizer.summarize("The library opened for the event.", length=length)
+    result = summarizer.summarize(
+        "The library opened for the event.", length=length, mode="abstractive",
+    )
     assert calls[0]["max_new_tokens"] == budget
     assert calls[0]["do_sample"] is False
     assert result.input_tokens == 512
@@ -115,7 +117,7 @@ def test_over_limit_rejected_before_generation(monkeypatch):
 
     monkeypatch.setattr(summarizer, "load_model", lambda: (encode, None, None))
     with pytest.raises(ValueError, match="513 tokens"):
-        summarizer.summarize("A passage")
+        summarizer.summarize("A passage", mode="abstractive")
 
 
 def test_output_script_change_warns(monkeypatch):
@@ -132,6 +134,16 @@ def test_output_script_change_warns(monkeypatch):
     model = SimpleNamespace(generate=lambda **options: [[0, 3, 4, 5, 1]])
     torch = SimpleNamespace(inference_mode=nullcontext)
     monkeypatch.setattr(summarizer, "load_model", lambda: (Tokenizer(), model, torch))
-    result = summarizer.summarize("کتابخانهٔ محله برنامه‌ای برگزار کرد.", language="fa")
+    result = summarizer.summarize(
+        "کتابخانهٔ محله برنامه‌ای برگزار کرد.", language="fa", mode="abstractive",
+    )
     assert result.language == "fa"
     assert any("different script" in warning for warning in result.warnings)
+
+
+def test_default_library_mode_does_not_load_research_mt5(monkeypatch):
+    def unavailable():
+        pytest.fail("The default library call must not load mT5.")
+
+    monkeypatch.setattr(summarizer, "load_model", unavailable)
+    assert summarizer.summarize("The park is open.").mode == "extractive"

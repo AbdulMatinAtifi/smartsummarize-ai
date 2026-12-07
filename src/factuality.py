@@ -107,6 +107,8 @@ def _normalized(text: str) -> str:
 def _find_causal_marker(text: str, marker: str) -> bool:
     if marker in {"因为", "由于", "导致", "所以", "因此"}:
         return marker in text
+    if marker == "so":
+        return bool(re.search(r"\bso\b(?!\s+far\b)", text))
     if marker == "since":
         temporal = (
             r"then|today|yesterday|tomorrow|last|next|early|late|"

@@ -17,11 +17,13 @@ FILES = (
 
 
 def fingerprint(root: Path) -> dict:
-    files = {path: hashlib.sha256((root / path).read_bytes()).hexdigest()
-             for path in sorted(FILES)}
+    files = {}
+    for path in sorted(FILES):
+        data = (root / path).read_bytes().replace(b"\r\n", b"\n")
+        files[path] = hashlib.sha256(data).hexdigest()
     lines = "".join(f"{digest}  {path}\n" for path, digest in files.items())
     return {
-        "algorithm": "SHA-256 of sorted UTF-8 lines: digest, two spaces, path, LF",
+        "algorithm": "SHA-256 of sorted digest/path lines; input normalized to LF",
         "gate_sha256": hashlib.sha256(lines.encode("utf-8")).hexdigest(),
         "files": files,
     }

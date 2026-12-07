@@ -51,9 +51,24 @@ without a multiple-comparison adjustment.
 
 With the pinned local server running and the agreed manifest frozen:
 
+Before generation, the coordinator creates a UTF-8 JSON freeze manifest with
+`commit`, `gate_sha256`, `model_sha256`, `corpus_sha256`, and
+`server_flags`. Record the exact llama.cpp flags as an array of strings,
+including the loopback bind, model alias, context size and reasoning setting.
+Confirm that the running server loaded the same GGUF file supplied to the
+runner. The runner verifies the supplied file digest and records the
+operator-declared flags. It cannot inspect the separate server process's
+launch command.
+
 ```powershell
-python -m scripts.evaluate_blind_factuality --corpus 'C:\path\to\independent.json' --language-mode both --output validation-results.jsonl
+python -m scripts.evaluate_blind_factuality --corpus independent.json --language-mode both --freeze-manifest freeze.json --model-file 'C:\path\model.gguf' --output validation-results.jsonl
 ```
+
+Each result row includes the verified gate, corpus and model hashes, commit,
+and declared server flags. A Git checkout must be at the manifest's commit.
+For an extracted archive, verify its commit and archive hash separately.
+The gate fingerprint normalizes CRLF to LF so checkout line endings do not
+change the hash. A source change still changes the hash.
 
 The runner writes one JSON object per attempt containing the language mode,
 reference language, selected language, draft where available, displayed

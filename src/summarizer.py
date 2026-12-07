@@ -165,7 +165,7 @@ def _summarize_guarded(
 
 def summarize(
     text: str, *, length: str = "medium", language: str = "auto",
-    mode: Literal["abstractive", "extractive", "guarded"] = "abstractive",
+    mode: Literal["abstractive", "extractive", "guarded"] = "extractive",
 ) -> Summary:
     """Summarize text using the selected mode and source language."""
     text = validate_text(text)
