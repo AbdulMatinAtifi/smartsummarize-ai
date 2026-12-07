@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 from datetime import date
-from unicodedata import decimal, normalize
+from unicodedata import category, decimal, normalize
 
 from src.preprocessing import split_sentences
 
@@ -44,6 +44,36 @@ _MONTH_CONTEXT = re.compile(
     r"\b(?:in|on|during|before|after|by|since|until|last|next)\s*$",
     re.IGNORECASE,
 )
+_MAY_DAY_BEFORE = re.compile(r"(?<!\d)(?:[1-9]|[12]\d|3[01])\s+$")
+_MAY_DAY_AFTER = re.compile(r"\s+(?:[1-9]|[12]\d|3[01])(?!\d)")
+_IRANIAN_WEEKDAY = re.compile(
+    r"(?<!\w)(?:(?:(?P<prefix>یک|دو|سه|سې|چهار|چار|پنج)[ \t\u200c]*)?"
+    r"شنب[هې]|(?P<friday>جمع[هې]))(?!\w)"
+)
+_IRANIAN_DAY_BY_PREFIX = {
+    None: "sat",
+    "یک": "sun",
+    "دو": "mon",
+    "سه": "tue",
+    "سې": "tue",
+    "چهار": "wed",
+    "چار": "wed",
+    "پنج": "thu",
+}
+_ARABIC_DAYS = {
+    "احد": "sun",
+    "اثنين": "mon",
+    "ثلاثاء": "tue",
+    "اربعاء": "wed",
+    "خميس": "thu",
+    "جمعة": "fri",
+    "سبت": "sat",
+}
+_ARABIC_WEEKDAY = re.compile(
+    r"(?<!\w)(?:ال|(?:يوم|كل)[ \t]+)(احد|اثنين|ثلاثاء|اربعاء|خميس|جمعة|سبت)(?!\w)"
+)
+_IRANIAN_LETTERS = str.maketrans("يك", "یک")
+_ARABIC_HAMZA = str.maketrans("أإٱ", "ااا")
 _URDU_DAYS = {
     "پیر": "mon",
     "سوموار": "mon",
@@ -194,15 +224,46 @@ def _changed_negation(source: str, summary: str) -> bool:
     return False
 
 
+def _english_months(text: str) -> set[str]:
+    months = set()
+    for match in _MONTHS.finditer(text):
+        word = match[0]
+        before = text[:match.start()]
+        if word.casefold() == "may":
+            after = text[match.end():]
+            if not (
+                _MONTH_CONTEXT.search(before)
+                or _MAY_DAY_BEFORE.search(before)
+                or _MAY_DAY_AFTER.match(after)
+            ):
+                continue
+        elif not (word[0].isupper() or _MONTH_CONTEXT.search(before)):
+            continue
+        months.add(f"month:{word.casefold()}")
+    return months
+
+
 def _calendar_cues(text: str, language: str | None) -> set[str]:
     cues = set()
     if language in {None, "en"}:
         cues.update(_WEEKDAY.findall(text.casefold()))
-        cues.update(
-            f"month:{match[0].casefold()}"
-            for match in _MONTHS.finditer(text)
-            if match[0][0].isupper() or _MONTH_CONTEXT.search(text[: match.start()])
+        cues.update(_english_months(text))
+    if language in {None, "fa", "prs", "ps", "ar"}:
+        unmarked = "".join(
+            char for char in normalize("NFC", text)
+            if not category(char).startswith("M")
         )
+        if language != "ar":
+            iranian_text = unmarked.translate(_IRANIAN_LETTERS)
+            for match in _IRANIAN_WEEKDAY.finditer(iranian_text):
+                day = (
+                    "fri" if match["friday"]
+                    else _IRANIAN_DAY_BY_PREFIX[match["prefix"]]
+                )
+                cues.add(f"regional:{day}")
+        if language in {None, "ar"}:
+            arabic_days = _ARABIC_WEEKDAY.findall(unmarked.translate(_ARABIC_HAMZA))
+            cues.update(f"regional:{_ARABIC_DAYS[day]}" for day in arabic_days)
     if language in {None, "ur"}:
         cues.update(f"ur:{_URDU_DAYS[word]}" for word in _URDU_WEEKDAY.findall(text))
     if language in {None, "zh"}:

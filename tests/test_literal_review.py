@@ -118,6 +118,11 @@ def test_attached_digit_changes_are_blocked(source, candidate, language):
     ("source", "candidate", "language"),
     [
         ("The museum opens in March.", "The museum opens in April.", "en"),
+        ("پرواز سه‌شنبه انجام می‌شود.", "پرواز جمعه انجام می‌شود.", "fa"),
+        ("مکتب روز سه شنبه باز می‌شود.", "مکتب روز چهارشنبه باز می‌شود.", "prs"),
+        ("غونډه د سې شنبې په ورځ ده.", "غونډه د جمعې په ورځ ده.", "ps"),
+        ("يفتح السوق يوم الثُّلَاثَاء.", "يفتح السوق يوم الجمعة.", "ar"),
+        ("The museum opens 7 April.", "The museum opens 7 May.", "en"),
         ("گاڑی منگل کو روانہ ہوگی۔", "گاڑی بدھ کو روانہ ہوگی۔", "ur"),
         ("会议周一开始。", "会议星期二开始。", "zh"),
     ],
@@ -134,3 +139,20 @@ def test_calendar_alias_and_noncausal_so_far_are_allowed():
     assert result(
         "The park remains open.", "So far the park remains open.", "en"
     ).supported
+
+
+@pytest.mark.parametrize(
+    ("source", "summary", "language"),
+    [
+        ("پرواز سه‌شنبه انجام می‌شود.", "پرواز سه شنبه انجام می‌شود.", "fa"),
+        ("غونډه د چارشنبې په ورځ ده.", "غونډه د چهارشنبې په ورځ ده.", "ps"),
+        ("يفتح السوق يوم الإثنين.", "يفتح السوق الاثنين.", "ar"),
+        ("يفتح السوق يوم الجمعة.", "يفتح السوق كل جمعة.", None),
+        ("لا أحد في السوق.", "لا أحد في السوق.", "ar"),
+        ("The park might reopen.", "May the park reopen?", "en"),
+        ("The museum could open.", "It may open.", "en"),
+        ("The museum opens in May.", "In May the museum opens.", "en"),
+    ],
+)
+def test_weekday_aliases_and_modal_may_are_allowed(source, summary, language):
+    assert result(source, summary, language).supported
