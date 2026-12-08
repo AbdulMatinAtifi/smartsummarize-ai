@@ -5,6 +5,9 @@ language registry, Unicode validation, text statistics, UTF-8 export, seven orig
 sample passages, and a CPU summarization engine. This is a local research preview.
 Dari is experimental.
 
+**Status:** Guarded mode is experimental and development-tested, not validated.
+See [docs/status-and-release-gate.md](docs/status-and-release-gate.md).
+
 The release pilot exercised English, Persian, Pashto, Dari, Chinese, Arabic, and
 Urdu. The abstractive model introduced unsupported details in the pilot.
 Extractive mode returns source sentences and can miss the main point.
