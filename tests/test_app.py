@@ -219,3 +219,36 @@ def test_live_persian_manual_and_auto_agree(monkeypatch):
     ]
     assert all(s.mode == "guarded" for s in summaries)
     assert summaries[0].text == summaries[1].text
+
+
+
+@pytest.mark.parametrize("language", ["ps", "auto"])
+@pytest.mark.parametrize(("source", "candidate", "accepted"), [
+    ("ملا جمعه ته راغی.", "ملا د جمعې په ورځ راغی.", False),
+    ("د جمعې په ورځ راشه.", "جمعې ته راشه.", True),
+])
+def test_pashto_friday_context_in_guarded_app(
+    language, source, candidate, accepted, monkeypatch
+):
+    reviewed = []
+
+    def review(_prompt, payload):
+        reviewed.append(json.loads(payload)["candidate"])
+        return '{"supported":true,"evidence":[1]}'
+
+    monkeypatch.setattr(qwen, "count_tokens", lambda *_args, **_kwargs: 12)
+    monkeypatch.setattr(qwen, "generate_candidate", lambda *_args: candidate)
+    monkeypatch.setattr(qwen, "review_candidate", review)
+    app = app_testing.AppTest.from_file(APP).run()
+    app.text_area(key="passage").set_value(source)
+    app.selectbox(key="language").select(language)
+    app.selectbox(key="mode").select("guarded")
+    app.button[1].click().run()
+
+    assert not app.exception and not app.error
+    summary = app.session_state["result"][0]
+    assert summary.text == (candidate if accepted else source)
+    assert reviewed == ([candidate] if accepted else [])
+    if not accepted:
+        assert "month or weekday" in summary.fallback_reason
+        assert any(c.value.startswith("Extractive fallback") for c in app.caption)
