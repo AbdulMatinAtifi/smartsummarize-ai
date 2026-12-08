@@ -75,6 +75,12 @@ _ARABIC_WEEKDAY = re.compile(
 )
 _IRANIAN_LETTERS = str.maketrans("يك", "یک")
 _ARABIC_HAMZA = str.maketrans("أإٱ", "ااا")
+_PASHTO_MEANS = re.compile(
+    r"(?<!\w)د\s+((?:(?!د\s)[^\W\d_]+\s+)+?)"
+    r"(?:له\s+لارې|په\s+(?:وسیله|واسطه))(?!\w)"
+)
+_PASHTO_WORD = re.compile(r"[^\W\d_]+")
+_PASHTO_REFERENCES = {"دې", "هغه", "هغې", "همدې", "هماغه", "دغې", "دغه"}
 _URDU_DAYS = {
     "پیر": "mon",
     "سوموار": "mon",
@@ -274,12 +280,56 @@ def _calendar_cues(text: str, language: str | None) -> set[str]:
     return cues
 
 
+def _pashto_words(text: str) -> tuple[str, ...]:
+    return tuple(
+        word[:-1] + "ه" if len(word) > 3 and word.endswith("ې") else word
+        for word in _PASHTO_WORD.findall(text)
+    )
+
+
+def _pashto_means(text: str) -> set[tuple[str, ...]]:
+    return {
+        _pashto_words(match[1]) for match in _PASHTO_MEANS.finditer(text)
+        if match[1].strip() not in _PASHTO_REFERENCES
+    }
+
+
+def _reassigned_pashto_means(source: str, summary: str) -> bool:
+    source, summary = (
+        normalize("NFC", text).translate(_IRANIAN_LETTERS).replace("\u200c", " ")
+        for text in (source, summary)
+    )
+    source_means = [set(anchor) for anchor in _pashto_means(source)]
+    if not source_means:
+        return False
+    source_words = _pashto_words(source)
+    for anchor in _pashto_means(summary):
+        terms = set(anchor)
+        if any(terms <= known or known <= terms for known in source_means):
+            continue
+        # Require an identifiable source phrase before inferring reassignment.
+        # Leave novel wording or implicit source means to the semantic review.
+        positions = [
+            index for index in range(len(source_words) - len(anchor) + 1)
+            if source_words[index:index + len(anchor)] == anchor
+        ]
+        # A simpler prepositional phrase can itself express means.
+        if positions and all(
+            index == 0 or source_words[index - 1] not in {"په", "پر", "له"}
+            for index in positions
+        ):
+            return True
+    return False
+
+
 def literal_difference(source: str, summary: str, language: str | None) -> str | None:
     """Reject specific conflicts while allowing equivalent formatting."""
     if not _supports_numbers(source, summary):
         return "The generated summary introduced a number absent from the evidence."
     if _calendar_cues(summary, language) - _calendar_cues(source, language):
         return "The generated summary introduced an unsupported month or weekday."
+    if language in {None, "ps"} and _reassigned_pashto_means(source, summary):
+        return "The generated summary reassigned a Pashto means or causal link."
     if language in {None, "en"}:
         before = _named_amounts(source)
         after = _named_amounts(summary)

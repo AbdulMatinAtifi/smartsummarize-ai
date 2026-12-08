@@ -22,6 +22,8 @@ TOKEN_BUDGETS = {"short": 32, "medium": 64, "detailed": 84}
 EXTRACTIVE_SENTENCES = {"short": 1, "medium": 2, "detailed": 3}
 
 _TERMS = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]|[^\W_]+(?:[\u200c\u200d][^\W_]+)*")
+_PASHTO_CONDITIONAL = re.compile(r"^که\s+[^،,]+[،,]\s*نو\s+\S")
+_PASHTO_DEMONSTRATIVES = {"دغه", "دغې", "دغو"}
 _load_lock = Lock()
 
 
@@ -76,7 +78,10 @@ def load_model() -> tuple[Any, Any, Any]:
         return _load_model()
 
 
-def _extract(text: str, length: str, *, broaden_short: bool = False) -> str:
+def _extract(
+    text: str, length: str, *,
+    broaden_short: bool = False, language: str | None = None,
+) -> str:
     sentences = split_sentences(text)
 
     def terms(sentence: str) -> set[str]:
@@ -105,6 +110,19 @@ def _extract(text: str, length: str, *, broaden_short: bool = False) -> str:
                 return len(novel_terms), scores[index]
 
             chosen.append(max(alternatives, key=extra_score))
+        if language == "ps":
+            for index in chosen:
+                following = index + 1
+                if (
+                    following < len(sentences)
+                    and following not in chosen
+                    and _PASHTO_CONDITIONAL.match(sentences[following])
+                    and sentence_terms[index] & sentence_terms[following]
+                    & _PASHTO_DEMONSTRATIVES
+                ):
+                    # Preserve the complete condition with its referent.
+                    chosen = [index, following]
+                    break
     chosen.sort()
     return " ".join(sentences[index] for index in chosen)
 
@@ -117,7 +135,9 @@ def _extractive_result(
     text: str, length: str, language: str | None, warnings: list[str],
     start: float, fallback_reason: str | None = None,
 ) -> Summary:
-    summary = _extract(text, length, broaden_short=fallback_reason is not None)
+    summary = _extract(
+        text, length, broaden_short=fallback_reason is not None, language=language,
+    )
     return Summary(
         summary, "extractive", language, None, None, perf_counter() - start,
         tuple(warnings), fallback_reason,

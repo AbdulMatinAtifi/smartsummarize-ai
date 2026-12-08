@@ -110,3 +110,57 @@ def test_language_rules_reject_wrong_tense_or_actor(language, source, claim, mes
     result = check_summary(source, claim, unused, language=language)
     assert not result.supported
     assert message in result.reason
+
+
+@pytest.mark.parametrize("language", ["ps", None])
+@pytest.mark.parametrize(("source", "claim"), [
+    (
+        "د خبرو اترو له لارې موافقه وشوه. له دې وروسته کرکه او نفرت کم شول. "
+        "د لیک له لارې خبر خپور شو.",
+        "د کرکې او نفرت له لارې موافقه وشوه، او د لیک له لارې خبر خپور شو.",
+    ),
+    (
+        "ترمیم د یوې وسیلې په واسطه وشو. اوبه بېرته راغلې او تنده کمه شوه.",
+        "د تندې په وسیله اوبه بېرته راغلې.",
+    ),
+    (
+        "مرستې د پله له لارې ورسېدې. په سیمه کې اندېښنه زیاته وه.",
+        "مرستې د اندېښنې له لارې ورسېدې.",
+    ),
+])
+def test_pashto_means_cannot_be_reassigned(language, source, claim):
+    def unused(*args):
+        pytest.fail("A reassigned means should be rejected before model review.")
+
+    result = check_summary(source, claim, unused, language=language)
+    assert not result.supported
+    assert "causal link" in result.reason
+
+
+@pytest.mark.parametrize(("source", "claim"), [
+    (
+        "د خبرو اترو له لارې موافقه وشوه. له دې وروسته کرکه او نفرت کم شول.",
+        "موافقه د خبرو اترو په وسیله وشوه.",
+    ),
+    (
+        "مرستې د زاړه پله له لارې ورسېدې. په سیمه کې اندېښنه زیاته وه.",
+        "مرستې د پله له لارې ورسېدې.",
+    ),
+    (
+        "د خبرو اترو له لارې موافقه وشوه. یو کس وویل چې په دې کې یې برخه اخیستې.",
+        "د مصالحې له لارې موافقه وشوه.",
+    ),
+    (
+        "د خبرو اترو له لارې موافقه وشوه. دا د منځګړیتوب هڅه وه.",
+        "د دې له لارې موافقه وشوه.",
+    ),
+    (
+        "خبر د لیک له لارې خپور شو. مرستې په بس ورسېدې.",
+        "مرستې د بس له لارې ورسېدې.",
+    ),
+])
+def test_pashto_means_allows_equivalent_or_implicit_wording(source, claim):
+    result = check_summary(
+        source, claim, lambda *_: '{"supported":true,"evidence":[1,2]}', language="ps"
+    )
+    assert result.supported
