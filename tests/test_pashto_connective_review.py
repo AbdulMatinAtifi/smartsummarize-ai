@@ -46,9 +46,7 @@ def test_unsupported_frame_is_blocked_before_qwen(row, language):
         row["source"], row["candidate"], unexpected_review, language=language
     )
     assert not outcome.supported
-    assert outcome.reason == (
-        "The summary introduced an unsupported Pashto when/if link."
-    )
+    assert outcome.reason == row["expected_reason"]
 
 
 @pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
@@ -71,6 +69,25 @@ def test_comma_is_optional_in_a_source_when_frame():
     assert _pashto_connective_note(
         split_sentences(source), candidate
     ) == _PASHTO_CONNECTIVE_NOTE
+
+
+def test_note_source_match_folds_arabic_yeh_and_kaf():
+    source = "چې ښوونځي ته راغی، احمد کتاب واخیست."
+    candidate = "چې ښوونځي ته راغی نو احمد کتاب واخیست."
+    for original, summary in (
+        (source.translate(str.maketrans("یک", "يك")), candidate),
+        (source, candidate.translate(str.maketrans("یک", "يك"))),
+    ):
+        assert _pashto_connective_note(
+            split_sentences(original), summary
+        ) == _PASHTO_CONNECTIVE_NOTE
+
+
+def test_reworded_claim_does_not_get_the_exact_match_note():
+    row = next(row for row in _ROWS if row["id"] == "R01")
+    assert _pashto_connective_note(
+        split_sentences(row["source"]), row["candidate"]
+    ) is None
 
 
 def test_reported_speech_does_not_license_a_when_frame():

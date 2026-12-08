@@ -107,6 +107,7 @@ _CHECKER_PROMPT = (
     "cause or a shared actor. For a supported summary give the numbers of all "
     "supporting source sentences. Return supported=false if any claim is uncertain."
 )
+_PASHTO_SOURCE_MATCH_FOLD = str.maketrans("يك", "یک")
 _PASHTO_CONNECTIVE_NOTE = (
     "this «نو» introduces the main clause of a when/if sentence; "
     "it is not a causal claim."
@@ -215,7 +216,10 @@ def _pashto_connective_note(sentences: list[str], summary: str) -> str | None:
     """Annotate a linker only when the source already states the same clause join."""
     if len(_PASHTO_NO.findall(summary)) != 1:
         return None
-    source_sentences = {_normalized(sentence) for sentence in sentences}
+    source_sentences = {
+        _normalized(sentence).translate(_PASHTO_SOURCE_MATCH_FOLD)
+        for sentence in sentences
+    }
     for candidate in split_sentences(summary):
         candidate = _normalized(candidate)
         link = _PASHTO_NO.search(candidate)
@@ -227,7 +231,8 @@ def _pashto_connective_note(sentences: list[str], summary: str) -> str | None:
             continue
         # Require a matching source clause, with or without its original comma.
         if any(
-            f"{left}{separator}{right}" in source_sentences
+            f"{left}{separator}{right}".translate(_PASHTO_SOURCE_MATCH_FOLD)
+            in source_sentences
             for separator in (" ", "، ", ", ")
         ):
             return _PASHTO_CONNECTIVE_NOTE
@@ -312,7 +317,7 @@ def check_summary(
         {"id": index, "text": text} for index, text in enumerate(sentences, 1)
     ]
     review_input = {"source": source_items, "candidate": summary}
-    if language == "ps":
+    if language in {"ps", None}:
         note = _pashto_connective_note(sentences, summary)
         if note:
             review_input["note"] = note

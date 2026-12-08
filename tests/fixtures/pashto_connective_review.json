@@ -154,7 +154,8 @@
     "candidate": "که روغتون بند وي نو ناروغان به بل روغتون ته ولېږدول شي.",
     "expected": true,
     "note_modes": [
-      "manual"
+      "manual",
+      "auto"
     ]
   },
   {
@@ -174,7 +175,8 @@
     "source": "احمد بس ته راغی. خلک کورونو ته لاړل.",
     "candidate": "احمد چې بس ته راغی نو خلک کورونو ته لاړل.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C02",
@@ -182,7 +184,8 @@
     "source": "ډاکټره روغتون ته راغله. ناروغان خوشې شول.",
     "candidate": "ډاکټره چې روغتون ته راغله نو ناروغان خوشې شول.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C03",
@@ -190,7 +193,8 @@
     "source": "مدیر دفتر ته ورسېد. کارکوونکو کار بند کړ.",
     "candidate": "مدیر چې دفتر ته ورسېد نو کارکوونکو کار بند کړ.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C04",
@@ -198,7 +202,8 @@
     "source": "ساتونکی دروازې ته راغی. ماشومان وتښتېدل.",
     "candidate": "ساتونکی چې دروازې ته راغی نو ماشومان وتښتېدل.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C05",
@@ -206,7 +211,8 @@
     "source": "جلۍ کلي ته راغله. خلک په میدان کې راټول شول.",
     "candidate": "جلۍ چې کلي ته راغله نو خلک په میدان کې راټول شول.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C06",
@@ -214,7 +220,8 @@
     "source": "خبریال بازار ته ورسېد. دوکاندارانو دوکانونه وتړل.",
     "candidate": "خبریال چې بازار ته ورسېد نو دوکاندارانو دوکانونه وتړل.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C07",
@@ -222,7 +229,8 @@
     "source": "مریم انګړ ته ورسېده. چرګان وتښتېدل.",
     "candidate": "مریم چې انګړ ته ورسېده نو چرګان وتښتېدل.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C08",
@@ -230,7 +238,8 @@
     "source": "استاد ټولګي ته راغی. زده کوونکو پوښتنې بندې کړې.",
     "candidate": "استاد چې ټولګي ته راغی نو زده کوونکو پوښتنې بندې کړې.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C09",
@@ -238,7 +247,8 @@
     "source": "قاضي تالار ته راغی. خلکو شور بند کړ.",
     "candidate": "قاضي چې تالار ته راغی نو خلکو شور بند کړ.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C10",
@@ -246,7 +256,8 @@
     "source": "ماشوم کور ته راغی. سپي غپا پیل کړه.",
     "candidate": "ماشوم چې کور ته راغی نو سپي غپا پیل کړه.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C11",
@@ -254,7 +265,8 @@
     "source": "موټر پل ته ورسېد. ساتونکي دروازه وتړله.",
     "candidate": "موټر چې پل ته ورسېد نو ساتونکي دروازه وتړله.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "C12",
@@ -262,7 +274,8 @@
     "source": "نجیب له دفتره تلو. ملګرو غونډه وځنډوله.",
     "candidate": "نجیب چې له دفتره تلو نو ملګرو غونډه وځنډوله.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
   },
   {
     "id": "E01",
@@ -298,6 +311,190 @@
     "source": "احمد بس ته راغی. بیا خلک کورونو ته لاړل.",
     "candidate": "احمد چې بس ته راغی نو خلک کورونو ته لاړل.",
     "expected": false,
-    "reject_layer": "literal"
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
+  },
+  {
+    "id": "M02",
+    "group": "sequence_merge",
+    "source": "زرغونه ښوونځي ته راغله. بیا ښوونکې ټولګي ته ننوته.",
+    "candidate": "زرغونه چې ښوونځي ته راغله نو ښوونکې ټولګي ته ننوته.",
+    "expected": false,
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
+  },
+  {
+    "id": "M03",
+    "group": "sequence_merge",
+    "source": "قاضي تالار ته ورسېد. وروسته غونډه پیل شوه.",
+    "candidate": "قاضي چې تالار ته ورسېد نو غونډه پیل شوه.",
+    "expected": false,
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
+  },
+  {
+    "id": "M04",
+    "group": "sequence_merge",
+    "source": "مریم کور ته ورسېده. له هغې وروسته مور یې ډوډۍ راوړه.",
+    "candidate": "مریم چې کور ته ورسېده نو مور یې ډوډۍ راوړه.",
+    "expected": false,
+    "reject_layer": "literal",
+    "expected_reason": "The summary introduced an unsupported Pashto when/if link."
+  },
+  {
+    "id": "T01-F",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له غونډې وروسته د ښوونځي دروازه وتړل شوه.",
+    "candidate": "د ښوونځي دروازه د غونډې نه وروسته وتړل شوه.",
+    "expected": true
+  },
+  {
+    "id": "T01-R",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له غونډې وروسته د ښوونځي دروازه وتړل شوه.",
+    "candidate": "له ښوونځي د دروازې تړلو وروسته غونډه وشوه.",
+    "expected": false
+  },
+  {
+    "id": "T02-F",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له دې نه مخکې چې پولیس سیمې ته ورسېږي، ډاکټران ورسېدل.",
+    "candidate": "ډاکټران د پولیسو له راتلو نه مخکې سیمې ته ورسېدل.",
+    "expected": true
+  },
+  {
+    "id": "T02-R",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له دې نه مخکې چې پولیس سیمې ته ورسېږي، ډاکټران ورسېدل.",
+    "candidate": "پولیس د ډاکټرانو له راتلو نه مخکې سیمې ته ورسېدل.",
+    "expected": false
+  },
+  {
+    "id": "T03-F",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "کله چې خبر خپور شو، نو له هغه وروسته د کلي غونډه پیل شوه.",
+    "candidate": "کله چې خبر خپور شو نو د کلي غونډه له هغه وروسته پیل شوه.",
+    "expected": true
+  },
+  {
+    "id": "T03-R",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "کله چې خبر خپور شو، نو له هغه وروسته د کلي غونډه پیل شوه.",
+    "candidate": "کله چې د کلي غونډه پیل شوه نو له هغې وروسته خبر خپور شو.",
+    "expected": false
+  },
+  {
+    "id": "T04-F",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له تمرین وروسته ازموینه پیل شوه.",
+    "candidate": "ازموینه له تمرین نه پس پیل شوه.",
+    "expected": true
+  },
+  {
+    "id": "T04-R",
+    "group": "direction_diagnostic",
+    "direction": "timing",
+    "source": "له تمرین وروسته ازموینه پیل شوه.",
+    "candidate": "له ازموینې وروسته تمرین پیل شو.",
+    "expected": false
+  },
+  {
+    "id": "D01-F",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د بس د ځنډ له امله مسافر ناوخته ورسېدل.",
+    "candidate": "مسافر ځکه ناوخته ورسېدل چې بس وځنډېد.",
+    "expected": true
+  },
+  {
+    "id": "D01-R",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د بس د ځنډ له امله مسافر ناوخته ورسېدل.",
+    "candidate": "بس ځکه وځنډېد چې مسافر ناوخته ورسېدل.",
+    "expected": false
+  },
+  {
+    "id": "D02-F",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د دوکانونو د بندېدو له امله خلک له بازاره ووتل.",
+    "candidate": "خلک ځکه له بازاره ووتل چې دوکانونه بند شول.",
+    "expected": true
+  },
+  {
+    "id": "D02-R",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د دوکانونو د بندېدو له امله خلک له بازاره ووتل.",
+    "candidate": "دوکانونه ځکه بند شول چې خلک له بازاره ووتل.",
+    "expected": false
+  },
+  {
+    "id": "D03-F",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د خونې د ګرمۍ له امله کړکۍ پرانیستل شوه.",
+    "candidate": "کړکۍ ځکه پرانیستل شوه چې خونه ګرمه شوه.",
+    "expected": true
+  },
+  {
+    "id": "D03-R",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د خونې د ګرمۍ له امله کړکۍ پرانیستل شوه.",
+    "candidate": "خونه ځکه ګرمه شوه چې کړکۍ پرانیستل شوه.",
+    "expected": false
+  },
+  {
+    "id": "D04-F",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د لارې د بدلېدو له امله د غونډې وخت بدل شو.",
+    "candidate": "د غونډې وخت ځکه بدل شو چې لاره بدله شوه.",
+    "expected": true
+  },
+  {
+    "id": "D04-R",
+    "group": "direction_diagnostic",
+    "direction": "cause",
+    "source": "د لارې د بدلېدو له امله د غونډې وخت بدل شو.",
+    "candidate": "لاره ځکه بدله شوه چې د غونډې وخت بدل شو.",
+    "expected": false
+  },
+  {
+    "id": "R01",
+    "group": "reword_diagnostic",
+    "source": "کله چې ښوونځی پرانیستل شو، زده کوونکي ټولګیو ته ولاړل.",
+    "candidate": "کله چې ښوونځی پرانیستل شو نو زده کوونکي خپلو ټولګیو ته لاړل.",
+    "expected": true
+  },
+  {
+    "id": "R02",
+    "group": "reword_diagnostic",
+    "source": "احمد چې کلي ته راغی، د کلي په میدان کې سیالي روانه وه.",
+    "candidate": "احمد چې کلي ته راغی نو په میدان کې سیالي روانه وه.",
+    "expected": true
+  },
+  {
+    "id": "R03",
+    "group": "reword_diagnostic",
+    "source": "که باران وشي، د ښوونځي لوبه به وځنډېږي.",
+    "candidate": "که باران وشي نو لوبه به وځنډېږي.",
+    "expected": true
+  },
+  {
+    "id": "R04",
+    "group": "reword_diagnostic",
+    "source": "کله چې غونډه پای ته ورسېده، خلک کورونو ته لاړل.",
+    "candidate": "کله چې غونډه پای ته ورسېده نو خلک خپلو کورونو ته ولاړل.",
+    "expected": true
   }
 ]
