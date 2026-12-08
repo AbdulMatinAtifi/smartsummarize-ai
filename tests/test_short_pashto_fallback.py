@@ -1,6 +1,7 @@
 import pytest
 
 from src import qwen
+from src.preprocessing import split_sentences
 from src.summarizer import _split_pashto_fallback, summarize
 
 _LEAD = "د هوا پېژندنې ادارې د سیمې د هوا په اړه راپور خپور کړ."
@@ -77,3 +78,41 @@ def test_short_guarded_pashto_keeps_existing_paragraph_boundaries(monkeypatch):
     result = summarize(source, mode="guarded", length="short", language="ps")
 
     assert result.text == f"{title} {paragraph}"
+
+
+@pytest.mark.parametrize("language", ["ps", "auto"])
+def test_short_guarded_pashto_keeps_complete_attributed_dialogue(monkeypatch, language):
+    monkeypatch.delenv(qwen.PORT_ENV, raising=False)
+    dialogue = (
+        "ښوونکې وویل: «واورئ! سبا ښوونځی پرانیستی دی.» "
+        "یوه زده کوونکي وویل: «کتابتون هم خلاص دی؟» "
+        "ښوونکې وویل: «هو! تر غرمې پورې خلاص دی.»"
+    )
+
+    result = summarize(dialogue, mode="guarded", length="short", language=language)
+
+    assert result.language == "ps"
+    assert result.mode == "extractive"
+    assert result.text == dialogue
+
+
+def test_short_fallback_keeps_attribution_after_a_closing_quote():
+    sentence = "«سبا دلته راشه! کتاب درکوم.» هغې وویل."
+    next_sentence = "ښوونځی سبا خلاص دی."
+    assert split_sentences(f"{sentence} {next_sentence}", keep_quoted=True) == [
+        sentence, next_sentence,
+    ]
+
+
+def test_pashto_fallback_does_not_split_dashes_inside_dialogue():
+    sentence = "ښوونکې وویل: «کتابتون خلاص دی- کتابونه واخلئ- ور بېرته راشئ-»"
+    assert _split_pashto_fallback(sentence) == [sentence]
+
+
+def test_quote_protection_keeps_default_evidence_segments():
+    source = "هغې وویل: “واورئ! غونډه پای ته ورسېده.”"
+    assert split_sentences(source) == [
+        "هغې وویل: “واورئ!",
+        "غونډه پای ته ورسېده.”",
+    ]
+    assert split_sentences(source, keep_quoted=True) == [source]
