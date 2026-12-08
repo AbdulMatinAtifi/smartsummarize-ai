@@ -285,6 +285,16 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
     return None
 
 
+def out_of_range_evidence_ids(evidence: object, source_count: int) -> list[int]:
+    """Return numeric evidence IDs outside the numbered source."""
+    if not isinstance(evidence, list):
+        return []
+    return [
+        index for index in evidence
+        if type(index) is int and not 1 <= index <= source_count
+    ]
+
+
 def check_summary(
     source: str,
     summary: str,
@@ -331,17 +341,13 @@ def check_summary(
 
     if not isinstance(verdict, dict) or verdict.get("supported") is not True:
         evidence = verdict.get("evidence") if isinstance(verdict, dict) else None
-        if isinstance(evidence, list):
-            invalid_ids = [
-                index for index in evidence
-                if type(index) is int and not 1 <= index <= len(sentences)
-            ]
-            if invalid_ids:
-                _LOG.warning(
-                    "Rejected verifier verdict cited out-of-range evidence IDs %s "
-                    "for %d source sentences.",
-                    invalid_ids, len(sentences),
-                )
+        invalid_ids = out_of_range_evidence_ids(evidence, len(sentences))
+        if invalid_ids:
+            _LOG.warning(
+                "Rejected verifier verdict cited out-of-range evidence IDs %s "
+                "for %d source sentences (count=%d).",
+                invalid_ids, len(sentences), len(invalid_ids),
+            )
         return FactualityCheck(
             False, "The factuality check found an unsupported claim."
         )

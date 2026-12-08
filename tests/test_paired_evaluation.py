@@ -80,6 +80,36 @@ def test_paired_runner_uses_only_source_and_labels_each_attempt(monkeypatch, tmp
     assert all(row["freeze"] == freeze for row in rows)
 
 
+@pytest.mark.parametrize(
+    ("verdict", "invalid", "rejected_count"),
+    [
+        ('{"supported":false,"evidence":[1,2,0]}', [2, 0], 2),
+        ('{"supported":true,"evidence":[1,2]}', [2], 0),
+        ('{"supported":true,"evidence":[1]}', [], 0),
+        ("malformed", [], 0),
+    ],
+)
+def test_capture_counts_out_of_range_ids_without_changing_review(
+    monkeypatch, verdict, invalid, rejected_count
+):
+    monkeypatch.setattr(evaluation.qwen, "review_candidate", lambda *_: verdict)
+
+    def fake_summary(source, **_options):
+        payload = json.dumps({"source": [{"id": 1, "text": source}]})
+        assert evaluation.qwen.review_candidate("prompt", payload) == verdict
+        return SimpleNamespace(
+            text=source, mode="extractive", language="ps",
+            fallback_reason="fixture fallback", elapsed_seconds=0,
+        )
+
+    monkeypatch.setattr(evaluation, "summarize", fake_summary)
+    row = evaluation.capture_case({"id": "P", "source": "fixture", "language": "ps"})
+    assert row["verifier_calls"] == 1
+    assert row["out_of_range_evidence_ids"] == invalid
+    assert row["out_of_range_evidence_count"] == len(invalid)
+    assert row["rejected_out_of_range_evidence_count"] == rejected_count
+
+
 def test_freeze_manifest_rejects_the_wrong_gate_before_inference(monkeypatch, tmp_path):
     manifest = tmp_path / "freeze.json"
     manifest.write_text(

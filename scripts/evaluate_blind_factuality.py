@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from scripts.gate_manifest import fingerprint
 from src import qwen
+from src.factuality import out_of_range_evidence_ids
 from src.languages import language_evidence
 from src.summarizer import InferenceError, summarize
 
@@ -19,14 +20,40 @@ ROOT = Path(__file__).resolve().parents[1]
 def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
     candidate = None
     generate = qwen.generate_candidate
+    review = qwen.review_candidate
+    evidence_signals = {
+        "verifier_calls": 0,
+        "out_of_range_evidence_ids": [],
+        "out_of_range_evidence_count": 0,
+        "rejected_out_of_range_evidence_count": 0,
+    }
 
     def capture(*args, **kwargs):
         nonlocal candidate
         candidate = generate(*args, **kwargs)
         return candidate
 
+    def capture_review(prompt, payload):
+        evidence_signals["verifier_calls"] += 1
+        raw = review(prompt, payload)
+        try:
+            verdict = json.loads(raw)
+        except ValueError:
+            return raw
+        if isinstance(verdict, dict):
+            source_count = len(json.loads(payload)["source"])
+            invalid = out_of_range_evidence_ids(verdict.get("evidence"), source_count)
+            evidence_signals["out_of_range_evidence_ids"].extend(invalid)
+            evidence_signals["out_of_range_evidence_count"] += len(invalid)
+            if verdict.get("supported") is False:
+                evidence_signals["rejected_out_of_range_evidence_count"] += len(invalid)
+        return raw
+
     try:
-        with patch.object(qwen, "generate_candidate", capture):
+        with (
+            patch.object(qwen, "generate_candidate", capture),
+            patch.object(qwen, "review_candidate", capture_review),
+        ):
             outcome = summarize(
                 item["source"],
                 length="short",
@@ -34,7 +61,10 @@ def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
                 mode="guarded",
             )
     except (InferenceError, ValueError) as error:
-        return {"id": item["id"], "candidate": candidate, "error": str(error)}
+        return {
+            "id": item["id"], "candidate": candidate, "error": str(error),
+            **evidence_signals,
+        }
     return {
         "id": item["id"],
         "candidate": candidate,
@@ -43,6 +73,7 @@ def capture_case(item: dict, *, language_mode: str = "manual") -> dict:
         "detected_language": outcome.language,
         "fallback_reason": outcome.fallback_reason,
         "seconds": round(outcome.elapsed_seconds, 3),
+        **evidence_signals,
     }
 
 
