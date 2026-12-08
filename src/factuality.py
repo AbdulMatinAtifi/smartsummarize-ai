@@ -28,9 +28,6 @@ _CAUSAL_MARKERS = (
     "به علت",
     "در نتیجه",
     "چون",
-    "له امله",
-    "په سبب",
-    "نو",
     "کی وجہ سے",
     "کے باعث",
     "کیونکہ",
@@ -70,7 +67,15 @@ _IRANIAN_EVENT = re.compile(
     r"(کرد(?:ند)?|شد(?:ند)?|داد(?:ند)?|"
     r"می[\u200c ]?(?:کند|کنند|شود|شوند|دهد|دهند))(?!\w)"
 )
-_PASHTO_AFTER = re.compile(r"(?<!\w)وروسته(?!\w)")
+_PASHTO_EXPLICIT_CAUSE = re.compile(
+    r"(?<!\w)(?:له (?:امله|کبله|همدې امله)|په سبب|ځکه چې)(?!\w)"
+)
+_PASHTO_NO = re.compile(r"(?<!\w)نو(?!\w)")
+_PASHTO_IF = re.compile(r'^[«“"]?\s*که\s')
+_PASHTO_AFTER = re.compile(
+    r"(?<!\w)وروسته(?!\w)|"
+    r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+(?:وروستو|نه\s+پس)(?!\w)"
+)
 _HAN_ATTRIBUTION = re.compile(
     r"([\u3400-\u9fff]{2})(决定|宣布|批准|拒绝|決定|拒絕)"
 )
@@ -118,13 +123,30 @@ def _find_causal_marker(text: str, marker: str) -> bool:
     return bool(re.search(rf"(?<!\w){re.escape(marker)}(?!\w)", text))
 
 
-def _causal_markers(text: str) -> set[str]:
-    text = _normalized(text)
-    return {
+def _has_pashto_cause(text: str) -> bool:
+    for sentence in split_sentences(text):
+        sentence = _normalized(sentence)
+        if _PASHTO_EXPLICIT_CAUSE.search(sentence):
+            return True
+        uses_no = _PASHTO_NO.finditer(sentence)
+        if _PASHTO_IF.match(sentence):
+            # The first نو is the "then" in a leading if-clause.
+            next(uses_no, None)
+        if next(uses_no, None) is not None:
+            return True
+    return False
+
+
+def _causal_markers(text: str, language: str | None) -> set[str]:
+    normalized = _normalized(text)
+    markers = {
         _CAUSE_EQUIVALENTS.get(marker, marker)
         for marker in _CAUSAL_MARKERS
-        if _find_causal_marker(text, marker)
+        if _find_causal_marker(normalized, marker)
     }
+    if language in {None, "ps"} and _has_pashto_cause(text):
+        markers.add("pashto-cause")
+    return markers
 
 
 def _iranian_events(text: str) -> set[tuple[str, str]]:
@@ -138,7 +160,7 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
     literal_error = literal_difference(source, summary, language)
     if literal_error:
         return literal_error
-    if _causal_markers(summary) - _causal_markers(source):
+    if _causal_markers(summary, language) - _causal_markers(source, language):
         return (
             "The generated summary introduced a causal link absent from the evidence."
         )
