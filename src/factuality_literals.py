@@ -53,7 +53,7 @@ _IRANIAN_WEEKDAY = re.compile(
 _FRIDAY_NAME_HEAD = re.compile(
     r"^[ \t\u200c]+(?:خان|ګل|جان|شاه|محمد|بازار|مارکیټ)(?!\w)"
 )
-_FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی)[ \t\u200c]+$")
+_FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی|حاجي)[ \t\u200c]+$")
 _FRIDAY_LEFT_CUE = re.compile(r"(?<!\w)(?:تر|روز)[ \t]+$")
 _FRIDAY_NEAR_DAY = re.compile(r"(?<!\w)(?:نن|سبا|پرون)[ \t]+$")
 _FRIDAY_RIGHT_CUE = re.compile(
