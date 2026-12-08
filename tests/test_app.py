@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -119,6 +120,16 @@ def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
 
     monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
     def generate(_text, _length, language_name):
+        recorded = next(
+            (
+                item for item in case.get("guarded_generation", [])
+                if item["selection"] == selected
+            ),
+            None,
+        )
+        if recorded:
+            assert language_name == recorded["instruction"]
+            return recorded["summary"]
         if expected == "fa-prs":
             assert language_name == "the same language as the source"
         return source
@@ -180,3 +191,31 @@ def test_shared_script_auto_keeps_label_on_model_fallback(case, monkeypatch):
     assert qwen.PORT_ENV in result.fallback_reason
     assert any(c.value.startswith("Extractive fallback") for c in app.caption)
     assert app.get("download_button")
+
+
+
+@pytest.mark.skipif(
+    not os.environ.get(qwen.PORT_ENV), reason="Requires a local Qwen server"
+)
+def test_live_persian_manual_and_auto_agree(monkeypatch):
+    case = next(case for case in MULTILINGUAL_SMOKE_CASES if case["language"] == "fa")
+    generate = qwen.generate_candidate
+    instructions = []
+
+    def record_language(text, length, language_name):
+        instructions.append(language_name)
+        return generate(text, length, language_name)
+
+    monkeypatch.setattr(qwen, "generate_candidate", record_language)
+    summaries = [
+        summarizer.summarize(
+            case["source"], length="short", language=row["selection"], mode="guarded"
+        )
+        for row in case["guarded_generation"]
+    ]
+    assert instructions == [row["instruction"] for row in case["guarded_generation"]]
+    assert [s.language for s in summaries] == [
+        row["displayed_language"] for row in case["guarded_generation"]
+    ]
+    assert all(s.mode == "guarded" for s in summaries)
+    assert summaries[0].text == summaries[1].text
