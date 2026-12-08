@@ -145,3 +145,20 @@ def test_frozen_review_payload(row, language):
 @pytest.mark.parametrize("row", _FROZEN, ids=lambda row: row["id"])
 def test_frozen_live_qwen_verdict(row, language):
     _assert_frozen_outcome(row, language, qwen.review_candidate)
+
+
+@pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
+@pytest.mark.parametrize(
+    "row", [row for row in _ROWS if row["group"] == "timing_normalization"],
+    ids=lambda row: row["id"],
+)
+def test_timing_normalization_keeps_expected_review_payload(row, language):
+    calls = []
+
+    def review(_prompt, payload):
+        calls.append(json.loads(payload))
+        return json.dumps({"supported": row["expected"], "evidence": [1]})
+
+    outcome = check_summary(row["source"], row["candidate"], review, language=language)
+    assert calls == [row["review_payload"]]
+    assert outcome.supported is row["expected"]

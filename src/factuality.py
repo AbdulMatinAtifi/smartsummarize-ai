@@ -93,6 +93,9 @@ _PASHTO_AFTER = re.compile(
     r"(?<!\w)وروسته(?!\w)|(?<!\w)(?:نه|څخه)\s+پس(?!\w)|"
     r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+وروستو(?!\w)"
 )
+_PASHTO_REVIEW_AFTER = re.compile(
+    r"(?<!\w)(له[ \t]+[^.!?؟۔،؛,\n]+?)[ \t]+(?:نه|څخه)[ \t]+پس(?!\w)"
+)
 _PASHTO_AFTER_SOURCE = re.compile(_PASHTO_AFTER.pattern + r"|(?<!\w)وروستو(?!\w)")
 _PASHTO_BEFORE = re.compile(r"(?<!\w)(?:نه|څخه)\s+مخک(?:ې|ښې)(?!\w)")
 _HAN_ATTRIBUTION = re.compile(
@@ -328,6 +331,11 @@ def check_summary(
     ]
     review_input = {"source": source_items, "candidate": summary}
     if language in {"ps", None}:
+        # Only the reviewer sees the normalized marker. Evidence IDs and
+        # the original text used by both literal checks stay intact.
+        for item in source_items:
+            item["text"] = _PASHTO_REVIEW_AFTER.sub(r"\1 وروسته", item["text"])
+        review_input["candidate"] = _PASHTO_REVIEW_AFTER.sub(r"\1 وروسته", summary)
         note = _pashto_connective_note(sentences, summary)
         if note:
             review_input["note"] = note
