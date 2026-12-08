@@ -79,11 +79,16 @@ _PASHTO_DISCOURSE_NO = re.compile(
     r'^[«“"]?\s*نو\s+(?:اوس|بیا|بيا|غور|ګورئ|وګورئ)(?!\w)'
 )
 _PASHTO_IF = re.compile(r'^[«“"]?\s*که\s')
-_PASHTO_WHEN = re.compile(
-    r'^[«“"]?\s*(?:(?:کله\s+)?چې\s+.+|'
-    r'(?:(?!(?:وویل|ويل|وییل|وايي|وايی|ویلي)\s)[^\W\d_]+\s+){1,3}'
-    r'چې\s+.+\s+(?:تلو|تللو|راغی|راغله|ورسېد|ورسېده))$'
+_PASHTO_WHEN_SUBJECT = (
+    r"(?:(?!(?:وویل|ويل|وییل|وايي|وايی|ویلي)\s)[^\W\d_]+\s+){1,3}"
+    r"چې\s+[^،,]+\s+(?:تلو|تللو|راغی|راغله|ورسېد|ورسېده)"
 )
+_PASHTO_WHEN = re.compile(
+    rf'^[«“"]?\s*(?:(?:کله\s+)?چې\s+.+|{_PASHTO_WHEN_SUBJECT})$'
+)
+_PASHTO_WHEN_SUBJECT_LEAD = re.compile(rf'^[«“"]?\s*{_PASHTO_WHEN_SUBJECT}\s+\S')
+_PASHTO_FRAME_BOUNDARY = re.compile(r"[,،]|" + _PASHTO_NO.pattern)
+_PASHTO_WHEN_LEAD = re.compile(r'^[«“"]?\s*(?:کله\s+)?چې\s')
 _PASHTO_AFTER = re.compile(
     r"(?<!\w)وروسته(?!\w)|(?<!\w)(?:نه|څخه)\s+پس(?!\w)|"
     r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+وروستو(?!\w)"
@@ -141,6 +146,47 @@ def _find_causal_marker(text: str, marker: str) -> bool:
     return bool(re.search(rf"(?<!\w){re.escape(marker)}(?!\w)", text))
 
 
+def _pashto_frame_kind(clause: str) -> str | None:
+    clause = clause.rstrip(" ،,")
+    if _PASHTO_IF.match(clause):
+        return "if"
+    if _PASHTO_WHEN.fullmatch(clause):
+        return "when"
+    return None
+
+
+def _pashto_source_frames(source: str) -> set[str]:
+    frames = set()
+    for sentence in split_sentences(source):
+        sentence = _normalized(sentence)
+        # Leading if/when clauses can omit an internal comma.
+        if _PASHTO_IF.match(sentence):
+            frames.add("if")
+        if (
+            _PASHTO_WHEN_LEAD.match(sentence)
+            or _PASHTO_WHEN_SUBJECT_LEAD.match(sentence)
+        ):
+            frames.add("when")
+        for boundary in _PASHTO_FRAME_BOUNDARY.finditer(sentence):
+            if sentence[boundary.end():].strip():
+                frame = _pashto_frame_kind(sentence[:boundary.start()])
+                if frame:
+                    frames.add(frame)
+    return frames
+
+
+def _pashto_summary_frames(summary: str) -> set[str]:
+    frames = set()
+    for sentence in split_sentences(summary):
+        sentence = _normalized(sentence)
+        first = _PASHTO_NO.search(sentence)
+        if first and sentence[first.end():].strip():
+            frame = _pashto_frame_kind(sentence[:first.start()])
+            if frame:
+                frames.add(frame)
+    return frames
+
+
 def _has_pashto_cause(text: str) -> bool:
     for sentence in split_sentences(text):
         sentence = _normalized(sentence)
@@ -158,7 +204,7 @@ def _has_pashto_cause(text: str) -> bool:
                 continue
             return True
         # Exempt only the first linker in a recognized if/when construction.
-        if not (_PASHTO_IF.match(sentence) or _PASHTO_WHEN.fullmatch(preceding_clause)):
+        if not _pashto_frame_kind(preceding_clause):
             return True
         if next(uses_no, None) is not None:
             return True
@@ -177,9 +223,7 @@ def _pashto_connective_note(sentences: list[str], summary: str) -> str | None:
             continue
         left = candidate[:link.start()].rstrip(" ،,")
         right = candidate[link.end():].lstrip()
-        if not right or not (
-            _PASHTO_IF.match(candidate) or _PASHTO_WHEN.fullmatch(left)
-        ):
+        if not right or not _pashto_frame_kind(left):
             continue
         # Require a matching source clause, with or without its original comma.
         if any(
@@ -213,6 +257,10 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
     literal_error = literal_difference(source, summary, language)
     if literal_error:
         return literal_error
+    if language in {None, "ps"} and (
+        _pashto_summary_frames(summary) - _pashto_source_frames(source)
+    ):
+        return "The summary introduced an unsupported Pashto when/if link."
     if _causal_markers(summary, language) - _causal_markers(source, language):
         return (
             "The generated summary introduced a causal link absent from the evidence."

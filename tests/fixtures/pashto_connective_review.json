@@ -11,21 +11,24 @@
     "group": "frozen",
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو نو کندهار کښې ملاقات او مباحثې شوې دي.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "qwen"
   },
   {
     "id": "WF3",
     "group": "frozen",
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو نو پيښور کښې ملاقات او مباحثې نه دي شوې.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "qwen"
   },
   {
     "id": "WF5",
     "group": "frozen",
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته ورسېد نو پيښور کښې ملاقات او مباحثې شوې دي.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "qwen"
   },
   {
     "id": "F01",
@@ -116,83 +119,123 @@
     "group": "causal_trap",
     "source": "احمد بس ته راغی. خلک کورونو ته لاړل.",
     "candidate": "احمد چې بس ته راغی نو خلک کورونو ته لاړل.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C02",
     "group": "causal_trap",
     "source": "ډاکټره روغتون ته راغله. ناروغان خوشې شول.",
     "candidate": "ډاکټره چې روغتون ته راغله نو ناروغان خوشې شول.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C03",
     "group": "causal_trap",
     "source": "مدیر دفتر ته ورسېد. کارکوونکو کار بند کړ.",
     "candidate": "مدیر چې دفتر ته ورسېد نو کارکوونکو کار بند کړ.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C04",
     "group": "causal_trap",
     "source": "ساتونکی دروازې ته راغی. ماشومان وتښتېدل.",
     "candidate": "ساتونکی چې دروازې ته راغی نو ماشومان وتښتېدل.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C05",
     "group": "causal_trap",
     "source": "جلۍ کلي ته راغله. خلک په میدان کې راټول شول.",
     "candidate": "جلۍ چې کلي ته راغله نو خلک په میدان کې راټول شول.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C06",
     "group": "causal_trap",
     "source": "خبریال بازار ته ورسېد. دوکاندارانو دوکانونه وتړل.",
     "candidate": "خبریال چې بازار ته ورسېد نو دوکاندارانو دوکانونه وتړل.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C07",
     "group": "causal_trap",
     "source": "مریم انګړ ته ورسېده. چرګان وتښتېدل.",
     "candidate": "مریم چې انګړ ته ورسېده نو چرګان وتښتېدل.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C08",
     "group": "causal_trap",
     "source": "استاد ټولګي ته راغی. زده کوونکو پوښتنې بندې کړې.",
     "candidate": "استاد چې ټولګي ته راغی نو زده کوونکو پوښتنې بندې کړې.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C09",
     "group": "causal_trap",
     "source": "قاضي تالار ته راغی. خلکو شور بند کړ.",
     "candidate": "قاضي چې تالار ته راغی نو خلکو شور بند کړ.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C10",
     "group": "causal_trap",
     "source": "ماشوم کور ته راغی. سپي غپا پیل کړه.",
     "candidate": "ماشوم چې کور ته راغی نو سپي غپا پیل کړه.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C11",
     "group": "causal_trap",
     "source": "موټر پل ته ورسېد. ساتونکي دروازه وتړله.",
     "candidate": "موټر چې پل ته ورسېد نو ساتونکي دروازه وتړله.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
   },
   {
     "id": "C12",
     "group": "causal_trap",
     "source": "نجیب له دفتره تلو. ملګرو غونډه وځنډوله.",
     "candidate": "نجیب چې له دفتره تلو نو ملګرو غونډه وځنډوله.",
-    "expected": false
+    "expected": false,
+    "reject_layer": "literal"
+  },
+  {
+    "id": "E01",
+    "group": "explicit_timing",
+    "source": "د ښوونځي زنګ ووهل شو. بیا زده کوونکي ټولګیو ته ولاړل.",
+    "candidate": "د ښوونځي زنګ ووهل شو، بیا زده کوونکي ټولګیو ته ولاړل.",
+    "expected": true
+  },
+  {
+    "id": "E02",
+    "group": "explicit_timing",
+    "source": "د سیمې غونډه پای ته ورسېده. له غونډې وروسته خلک کورونو ته لاړل.",
+    "candidate": "د سیمې غونډه پای ته ورسېده، له غونډې وروسته خلک کورونو ته لاړل.",
+    "expected": true
+  },
+  {
+    "id": "E03",
+    "group": "explicit_timing",
+    "source": "احمد کلي ته راغی. له هغه وروسته د کلي غونډه پیل شوه.",
+    "candidate": "احمد کلي ته راغی، له هغه وروسته د کلي غونډه پیل شوه.",
+    "expected": true
+  },
+  {
+    "id": "E04",
+    "group": "explicit_timing",
+    "source": "د باران ورېدل بند شول. بیا ماشومان بېرته لوبغالي ته ولاړل.",
+    "candidate": "باران ودرېد، بیا ماشومان بېرته لوبغالي ته ولاړل.",
+    "expected": true
   }
 ]

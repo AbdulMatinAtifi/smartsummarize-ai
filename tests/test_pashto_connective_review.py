@@ -12,6 +12,7 @@ from src.factuality import (
     _PASHTO_NO,
     _PASHTO_WHEN,
     _pashto_connective_note,
+    _pashto_source_frames,
     check_summary,
 )
 from src.preprocessing import split_sentences
@@ -21,17 +22,71 @@ _ROWS = json.loads(
     .read_text(encoding="utf-8")
 )
 _FROZEN = [row for row in _ROWS if row["group"] == "frozen"]
-_TRAPS = [row for row in _ROWS if row["group"] == "causal_trap"]
+_LITERAL_BLOCKS = [row for row in _ROWS if row.get("reject_layer") == "literal"]
+_FAITHFUL = [row for row in _ROWS if row["group"] in {"faithful", "explicit_timing"}]
 
 
-@pytest.mark.parametrize("row", _TRAPS, ids=lambda row: row["id"])
-def test_temporal_pattern_alone_cannot_add_a_note(row):
+@pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
+@pytest.mark.parametrize("row", _LITERAL_BLOCKS, ids=lambda row: row["id"])
+def test_unsupported_frame_is_blocked_before_qwen(row, language):
     match = _PASHTO_NO.search(row["candidate"])
     assert match is not None
     assert _PASHTO_WHEN.fullmatch(row["candidate"][:match.start()].rstrip())
     assert _pashto_connective_note(
         split_sentences(row["source"]), row["candidate"]
     ) is None
+
+    def unexpected_review(_prompt, _payload):
+        pytest.fail("The literal check must reject the unsupported clause join.")
+
+    outcome = check_summary(
+        row["source"], row["candidate"], unexpected_review, language=language
+    )
+    assert not outcome.supported
+    assert outcome.reason == (
+        "The summary introduced an unsupported Pashto when/if link."
+    )
+
+
+@pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
+@pytest.mark.parametrize("row", _FAITHFUL, ids=lambda row: row["id"])
+def test_supported_timing_reaches_qwen(row, language):
+    def review(_prompt, payload):
+        source = json.loads(payload)["source"]
+        return json.dumps(
+            {"supported": True, "evidence": [item["id"] for item in source]}
+        )
+
+    outcome = check_summary(row["source"], row["candidate"], review, language=language)
+    assert outcome.supported
+
+
+def test_comma_is_optional_in_a_source_when_frame():
+    source = "احمد چې بس ته راغی خلک کورونو ته لاړل."
+    candidate = "احمد چې بس ته راغی نو خلک کورونو ته لاړل."
+    assert _pashto_source_frames(source) == {"when"}
+    assert _pashto_connective_note(
+        split_sentences(source), candidate
+    ) == _PASHTO_CONNECTIVE_NOTE
+
+
+def test_reported_speech_does_not_license_a_when_frame():
+    source = "احمد وویل چې هغه بس ته راغی. خلک کورونو ته لاړل."
+    assert _pashto_source_frames(source) == set()
+
+
+def test_explicit_sequence_does_not_license_a_when_frame():
+    source = "احمد بس ته راغی. بیا خلک کورونو ته لاړل."
+    candidate = "احمد چې بس ته راغی نو خلک کورونو ته لاړل."
+
+    def unexpected_review(_prompt, _payload):
+        pytest.fail("Sequence alone does not establish the candidate's when-clause.")
+
+    outcome = check_summary(source, candidate, unexpected_review, language="ps")
+    assert not outcome.supported
+    assert outcome.reason == (
+        "The summary introduced an unsupported Pashto when/if link."
+    )
 
 
 def test_note_is_omitted_when_the_candidate_has_two_linkers():
