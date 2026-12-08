@@ -149,10 +149,10 @@ def test_frozen_live_qwen_verdict(row, language):
 
 @pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
 @pytest.mark.parametrize(
-    "row", [row for row in _ROWS if row["group"] == "timing_normalization"],
+    "row", [row for row in _ROWS if "review_payload" in row],
     ids=lambda row: row["id"],
 )
-def test_timing_normalization_keeps_expected_review_payload(row, language):
+def test_gate_keeps_expected_review_payload(row, language):
     calls = []
 
     def review(_prompt, payload):
@@ -170,16 +170,25 @@ def test_timing_normalization_keeps_expected_review_payload(row, language):
 )
 @pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
 @pytest.mark.parametrize(
-    "row", [row for row in _ROWS if row.get("frozen_reversal")],
+    "row",
+    [
+        row for row in _ROWS
+        if row.get("frozen_reversal") or row["group"] == "known_false_rejection"
+    ],
     ids=lambda row: row["id"],
 )
-def test_frozen_timing_reversal_rejected_by_live_qwen(row, language):
+def test_frozen_qwen_rejections(row, language):
     calls = []
 
     def review(prompt, payload):
         calls.append(json.loads(payload))
         verdict = qwen.review_candidate(prompt, payload)
-        assert json.loads(verdict)["supported"] is False
+        if row["group"] == "known_false_rejection":
+            assert json.loads(verdict)["supported"] is False, (
+                f"{row['id']} now passes live Qwen. Review this known_false_rejection."
+            )
+        else:
+            assert json.loads(verdict)["supported"] is False
         return verdict
 
     result = check_summary(row["source"], row["candidate"], review, language=language)

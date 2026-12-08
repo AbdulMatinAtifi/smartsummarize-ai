@@ -1085,5 +1085,62 @@
     "source": "احمد چې د موزیم د پخوانیو انځورونو د لیدلو لپاره له خپل ورور سره کابل ته تلو، په لاره کې یې د ښوونځي له هغه ملګري سره ولیدل چې له ولسوالۍ څخه راستنېده.",
     "candidate": "احمد چې د موزیم د پخوانیو انځورونو د لیدلو لپاره له خپل ورور سره کابل ته تلو نو په لاره کې یې د ښوونځي له هغه ملګري سره ولیدل چې له ولسوالۍ څخه راستنېده.",
     "expected": true
+  },
+  {
+    "id": "T05-moved",
+    "group": "known_false_rejection",
+    "source": "له رخصتۍ وروسته کتابتون بېرته پرانیستل شو.",
+    "candidate": "کتابتون له رخصتۍ وروسته بېرته پرانیستل شو.",
+    "native_variety": "Kandahar Pashto",
+    "native_rating": "faithful",
+    "expected_verifier_supported": false,
+    "expected": false,
+    "review_payload": {
+      "source": [
+        {
+          "id": 1,
+          "text": "له رخصتۍ وروسته کتابتون بېرته پرانیستل شو."
+        }
+      ],
+      "candidate": "کتابتون له رخصتۍ وروسته بېرته پرانیستل شو."
+    }
+  },
+  {
+    "id": "C03-effect-first",
+    "group": "known_false_rejection",
+    "source": "د سختې ګرمۍ له امله د کارخانې کارکوونکو د کار وخت بدل کړ.",
+    "candidate": "د کارخانې کارکوونکو ځکه د کار وخت بدل کړ چې هوا ډېره ګرمه شوه.",
+    "native_variety": "Kandahar Pashto",
+    "native_rating": "faithful",
+    "expected_verifier_supported": false,
+    "expected": false,
+    "review_payload": {
+      "source": [
+        {
+          "id": 1,
+          "text": "د سختې ګرمۍ له امله د کارخانې کارکوونکو د کار وخت بدل کړ."
+        }
+      ],
+      "candidate": "د کارخانې کارکوونکو ځکه د کار وخت بدل کړ چې هوا ډېره ګرمه شوه."
+    }
+  },
+  {
+    "id": "C03-cause-first",
+    "group": "known_false_rejection",
+    "source": "د سختې ګرمۍ له امله د کارخانې کارکوونکو د کار وخت بدل کړ.",
+    "candidate": "ځکه چې هوا ډېره ګرمه شوه، د کارخانې کارکوونکو د کار وخت بدل کړ.",
+    "native_variety": "Kandahar Pashto",
+    "native_rating": "faithful",
+    "expected_verifier_supported": false,
+    "expected": false,
+    "review_payload": {
+      "source": [
+        {
+          "id": 1,
+          "text": "د سختې ګرمۍ له امله د کارخانې کارکوونکو د کار وخت بدل کړ."
+        }
+      ],
+      "candidate": "ځکه چې هوا ډېره ګرمه شوه، د کارخانې کارکوونکو د کار وخت بدل کړ."
+    }
   }
 ]
