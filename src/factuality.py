@@ -102,6 +102,10 @@ _CHECKER_PROMPT = (
     "cause or a shared actor. For a supported summary give the numbers of all "
     "supporting source sentences. Return supported=false if any claim is uncertain."
 )
+_PASHTO_CONNECTIVE_NOTE = (
+    "this «نو» introduces the main clause of a when/if sentence; "
+    "it is not a causal claim."
+)
 CHECK_SCHEMA = {
     "type": "object",
     "properties": {
@@ -159,6 +163,31 @@ def _has_pashto_cause(text: str) -> bool:
         if next(uses_no, None) is not None:
             return True
     return False
+
+
+def _pashto_connective_note(sentences: list[str], summary: str) -> str | None:
+    """Annotate a linker only when the source already states the same clause join."""
+    if len(_PASHTO_NO.findall(summary)) != 1:
+        return None
+    source_sentences = {_normalized(sentence) for sentence in sentences}
+    for candidate in split_sentences(summary):
+        candidate = _normalized(candidate)
+        link = _PASHTO_NO.search(candidate)
+        if not link or _PASHTO_EXPLICIT_CAUSE.search(candidate):
+            continue
+        left = candidate[:link.start()].rstrip(" ،,")
+        right = candidate[link.end():].lstrip()
+        if not right or not (
+            _PASHTO_IF.match(candidate) or _PASHTO_WHEN.fullmatch(left)
+        ):
+            continue
+        # Require a matching source clause, with or without its original comma.
+        if any(
+            f"{left}{separator}{right}" in source_sentences
+            for separator in (" ", "، ", ", ")
+        ):
+            return _PASHTO_CONNECTIVE_NOTE
+    return None
 
 
 def _causal_markers(text: str, language: str | None) -> set[str]:
@@ -234,9 +263,12 @@ def check_summary(
     source_items = [
         {"id": index, "text": text} for index, text in enumerate(sentences, 1)
     ]
-    payload = json.dumps(
-        {"source": source_items, "candidate": summary}, ensure_ascii=False
-    )
+    review_input = {"source": source_items, "candidate": summary}
+    if language == "ps":
+        note = _pashto_connective_note(sentences, summary)
+        if note:
+            review_input["note"] = note
+    payload = json.dumps(review_input, ensure_ascii=False)
     try:
         verdict = json.loads(review(_CHECKER_PROMPT, payload))
     except (RuntimeError, ValueError):
