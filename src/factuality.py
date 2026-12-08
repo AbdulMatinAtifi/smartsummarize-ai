@@ -72,6 +72,11 @@ _PASHTO_EXPLICIT_CAUSE = re.compile(
 )
 _PASHTO_NO = re.compile(r"(?<!\w)نو(?!\w)")
 _PASHTO_IF = re.compile(r'^[«“"]?\s*که\s')
+_PASHTO_WHEN = re.compile(
+    r'^[«“"]?\s*(?:(?:کله\s+)?چې\s+.+|'
+    r'(?:(?!(?:وویل|ويل|وییل|وايي|وايی|ویلي)\s)[^\W\d_]+\s+){1,3}'
+    r'چې\s+.+\s+(?:تلو|تللو|راغی|راغله|ورسېد|ورسېده))$'
+)
 _PASHTO_AFTER = re.compile(
     r"(?<!\w)وروسته(?!\w)|"
     r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+(?:وروستو|نه\s+پس)(?!\w)"
@@ -129,9 +134,13 @@ def _has_pashto_cause(text: str) -> bool:
         if _PASHTO_EXPLICIT_CAUSE.search(sentence):
             return True
         uses_no = _PASHTO_NO.finditer(sentence)
-        if _PASHTO_IF.match(sentence):
-            # The first نو is the "then" in a leading if-clause.
-            next(uses_no, None)
+        first = next(uses_no, None)
+        if first is None:
+            continue
+        preceding_clause = sentence[:first.start()].rstrip(" ،,")
+        # Exempt only the first linker in a recognized if/when construction.
+        if not (_PASHTO_IF.match(sentence) or _PASHTO_WHEN.fullmatch(preceding_clause)):
+            return True
         if next(uses_no, None) is not None:
             return True
     return False
