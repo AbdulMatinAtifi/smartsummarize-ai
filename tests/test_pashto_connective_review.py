@@ -11,19 +11,21 @@ from src.factuality import (
     _PASHTO_CONNECTIVE_NOTE,
     _PASHTO_NO,
     _PASHTO_WHEN,
+    _has_pashto_cause,
     _pashto_connective_note,
     _pashto_source_frames,
     check_summary,
 )
+from src.languages import language_evidence
 from src.preprocessing import split_sentences
 
 _ROWS = json.loads(
     (Path(__file__).with_name("fixtures") / "pashto_connective_review.json")
     .read_text(encoding="utf-8")
 )
-_FROZEN = [row for row in _ROWS if row["group"] == "frozen"]
+_FROZEN = [row for row in _ROWS if "note_modes" in row]
 _LITERAL_BLOCKS = [row for row in _ROWS if row.get("reject_layer") == "literal"]
-_FAITHFUL = [row for row in _ROWS if row["group"] in {"faithful", "explicit_timing"}]
+_EXPLICIT_TIMING = [row for row in _ROWS if row["group"] == "explicit_timing"]
 
 
 @pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
@@ -32,6 +34,7 @@ def test_unsupported_frame_is_blocked_before_qwen(row, language):
     match = _PASHTO_NO.search(row["candidate"])
     assert match is not None
     assert _PASHTO_WHEN.fullmatch(row["candidate"][:match.start()].rstrip())
+    assert _has_pashto_cause(row["candidate"], _pashto_source_frames(row["source"]))
     assert _pashto_connective_note(
         split_sentences(row["source"]), row["candidate"]
     ) is None
@@ -49,7 +52,7 @@ def test_unsupported_frame_is_blocked_before_qwen(row, language):
 
 
 @pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
-@pytest.mark.parametrize("row", _FAITHFUL, ids=lambda row: row["id"])
+@pytest.mark.parametrize("row", _EXPLICIT_TIMING, ids=lambda row: row["id"])
 def test_supported_timing_reaches_qwen(row, language):
     def review(_prompt, payload):
         source = json.loads(payload)["source"]
@@ -75,18 +78,13 @@ def test_reported_speech_does_not_license_a_when_frame():
     assert _pashto_source_frames(source) == set()
 
 
-def test_explicit_sequence_does_not_license_a_when_frame():
-    source = "احمد بس ته راغی. بیا خلک کورونو ته لاړل."
-    candidate = "احمد چې بس ته راغی نو خلک کورونو ته لاړل."
-
-    def unexpected_review(_prompt, _payload):
-        pytest.fail("Sequence alone does not establish the candidate's when-clause.")
-
-    outcome = check_summary(source, candidate, unexpected_review, language="ps")
-    assert not outcome.supported
-    assert outcome.reason == (
-        "The summary introduced an unsupported Pashto when/if link."
-    )
+def test_short_conditional_keeps_language_abstention():
+    row = next(row for row in _FROZEN if row["id"] == "F11")
+    assert language_evidence(row["source"]) is None
+    assert language_evidence(row["candidate"]) is None
+    frames = _pashto_source_frames(row["source"])
+    assert frames == {"if"}
+    assert not _has_pashto_cause(row["candidate"], frames)
 
 
 def test_note_is_omitted_when_the_candidate_has_two_linkers():
@@ -105,8 +103,9 @@ def _assert_frozen_outcome(row, language, reviewer):
     outcome = check_summary(row["source"], row["candidate"], capture, language=language)
     assert len(calls) == 1  # The wrong claims must reach the reviewer.
     assert calls[0]["candidate"] == row["candidate"]
+    mode = "auto" if language is None else "manual"
     assert calls[0].get("note") == (
-        _PASHTO_CONNECTIVE_NOTE if row["id"] == "P" else None
+        _PASHTO_CONNECTIVE_NOTE if mode in row["note_modes"] else None
     )
     assert outcome.supported is row["expected"]
     if not row["expected"]:

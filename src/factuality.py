@@ -187,7 +187,7 @@ def _pashto_summary_frames(summary: str) -> set[str]:
     return frames
 
 
-def _has_pashto_cause(text: str) -> bool:
+def _has_pashto_cause(text: str, source_frames: set[str]) -> bool:
     for sentence in split_sentences(text):
         sentence = _normalized(sentence)
         if _PASHTO_EXPLICIT_CAUSE.search(sentence):
@@ -203,8 +203,8 @@ def _has_pashto_cause(text: str) -> bool:
             if next(uses_no, None) is None:
                 continue
             return True
-        # Exempt only the first linker in a recognized if/when construction.
-        if not _pashto_frame_kind(preceding_clause):
+        # Exempt the first linker only if the source licenses this frame.
+        if _pashto_frame_kind(preceding_clause) not in source_frames:
             return True
         if next(uses_no, None) is not None:
             return True
@@ -234,16 +234,13 @@ def _pashto_connective_note(sentences: list[str], summary: str) -> str | None:
     return None
 
 
-def _causal_markers(text: str, language: str | None) -> set[str]:
+def _causal_markers(text: str) -> set[str]:
     normalized = _normalized(text)
-    markers = {
+    return {
         _CAUSE_EQUIVALENTS.get(marker, marker)
         for marker in _CAUSAL_MARKERS
         if _find_causal_marker(normalized, marker)
     }
-    if language in {None, "ps"} and _has_pashto_cause(text):
-        markers.add("pashto-cause")
-    return markers
 
 
 def _iranian_events(text: str) -> set[tuple[str, str]]:
@@ -257,11 +254,14 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
     literal_error = literal_difference(source, summary, language)
     if literal_error:
         return literal_error
-    if language in {None, "ps"} and (
-        _pashto_summary_frames(summary) - _pashto_source_frames(source)
-    ):
-        return "The summary introduced an unsupported Pashto when/if link."
-    if _causal_markers(summary, language) - _causal_markers(source, language):
+    introduced_pashto_cause = False
+    if language in {None, "ps"}:
+        source_frames = _pashto_source_frames(source)
+        if _has_pashto_cause(summary, source_frames):
+            if _pashto_summary_frames(summary) - source_frames:
+                return "The summary introduced an unsupported Pashto when/if link."
+            introduced_pashto_cause = not _has_pashto_cause(source, source_frames)
+    if introduced_pashto_cause or _causal_markers(summary) - _causal_markers(source):
         return (
             "The generated summary introduced a causal link absent from the evidence."
         )

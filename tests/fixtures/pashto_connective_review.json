@@ -4,7 +4,11 @@
     "group": "frozen",
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو نو پيښور کښې ملاقات او مباحثې شوې دي.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "WF2",
@@ -12,7 +16,8 @@
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو نو کندهار کښې ملاقات او مباحثې شوې دي.",
     "expected": false,
-    "reject_layer": "qwen"
+    "reject_layer": "qwen",
+    "note_modes": []
   },
   {
     "id": "WF3",
@@ -20,7 +25,8 @@
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو نو پيښور کښې ملاقات او مباحثې نه دي شوې.",
     "expected": false,
-    "reject_layer": "qwen"
+    "reject_layer": "qwen",
+    "note_modes": []
   },
   {
     "id": "WF5",
@@ -28,91 +34,139 @@
     "source": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته تلو، پيښور کښې ملاقات او مباحثې شوې دي.",
     "candidate": "اقبال چې په 1933 کښې د نادرشاه افغان په بلنه کابل ته ورسېد نو پيښور کښې ملاقات او مباحثې شوې دي.",
     "expected": false,
-    "reject_layer": "qwen"
+    "reject_layer": "qwen",
+    "note_modes": []
   },
   {
     "id": "F01",
     "group": "faithful",
     "source": "کله چې غونډه پای ته ورسېده، خلک کورونو ته لاړل.",
     "candidate": "کله چې غونډه پای ته ورسېده نو خلک کورونو ته لاړل.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F02",
     "group": "faithful",
     "source": "که باران وشي، لوبه به وځنډېږي.",
     "candidate": "که باران وشي نو لوبه به وځنډېږي.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F03",
     "group": "faithful",
     "source": "حمید چې کابل ته تلو، په لاره کې یې له انجنیر سره ولیدل.",
     "candidate": "حمید چې کابل ته تلو نو په لاره کې یې له انجنیر سره ولیدل.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F04",
     "group": "faithful",
     "source": "زرغونه چې ښوونځي ته راغله، ښوونکې په ټولګي کې وه.",
     "candidate": "زرغونه چې ښوونځي ته راغله نو ښوونکې په ټولګي کې وه.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F05",
     "group": "faithful",
     "source": "که کتاب پیدا کړې، کتابتون ته یې راوړه.",
     "candidate": "که کتاب پیدا کړې نو کتابتون ته یې راوړه.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F06",
     "group": "faithful",
     "source": "کله چې لمر ولوېد، په کلي کې څراغونه بل شول.",
     "candidate": "کله چې لمر ولوېد نو په کلي کې څراغونه بل شول.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F07",
     "group": "faithful",
     "source": "هلک چې کلي ته راغی، د کلي په میدان کې سیالي روانه وه.",
     "candidate": "هلک چې کلي ته راغی نو د کلي په میدان کې سیالي روانه وه.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F08",
     "group": "faithful",
     "source": "چې استاد ټولګي ته راغی، ماشومان پر خپلو ځایونو ناست وو.",
     "candidate": "چې استاد ټولګي ته راغی نو ماشومان پر خپلو ځایونو ناست وو.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F09",
     "group": "faithful",
     "source": "که اوبه کمې شي، بڼوال به له څاه اوبه راوباسي.",
     "candidate": "که اوبه کمې شي نو بڼوال به له څاه اوبه راوباسي.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F10",
     "group": "faithful",
     "source": "کله چې دوکان پرانیستل شو، یو سړی دباندې ولاړ و.",
     "candidate": "کله چې دوکان پرانیستل شو نو یو سړی دباندې ولاړ و.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "F11",
     "group": "faithful",
     "source": "که روغتون بند وي، ناروغان به بل روغتون ته ولېږدول شي.",
     "candidate": "که روغتون بند وي نو ناروغان به بل روغتون ته ولېږدول شي.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual"
+    ]
   },
   {
     "id": "F12",
     "group": "faithful",
     "source": "مریم چې کور ته ورسېده، مور یې په انګړ کې ناسته وه.",
     "candidate": "مریم چې کور ته ورسېده نو مور یې په انګړ کې ناسته وه.",
-    "expected": true
+    "expected": true,
+    "note_modes": [
+      "manual",
+      "auto"
+    ]
   },
   {
     "id": "C01",
@@ -237,5 +291,13 @@
     "source": "د باران ورېدل بند شول. بیا ماشومان بېرته لوبغالي ته ولاړل.",
     "candidate": "باران ودرېد، بیا ماشومان بېرته لوبغالي ته ولاړل.",
     "expected": true
+  },
+  {
+    "id": "M01",
+    "group": "sequence_merge",
+    "source": "احمد بس ته راغی. بیا خلک کورونو ته لاړل.",
+    "candidate": "احمد چې بس ته راغی نو خلک کورونو ته لاړل.",
+    "expected": false,
+    "reject_layer": "literal"
   }
 ]
