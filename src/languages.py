@@ -20,6 +20,11 @@ _NON_ARABIC_LETTERS = "پچژگ"
 _URDU_LETTERS = "ےںہھ"
 _ARABIC_ARTICLE_MIN_COUNT = 3
 _ARABIC_ARTICLE_MIN_SHARE = 0.20
+_PERSIAN_GRAMMAR_CUES = {
+    "این", "اینکه", "را", "باید", "نباید", "نیست", "باشد", "بود",
+    "خواهد", "چنین", "کسی",
+}
+_QUOTED_SPAN = re.compile(r"«[^»]*»|“[^”]*”")
 
 LANGUAGES = MappingProxyType({
     "en": Language("English", "primary"),
@@ -113,9 +118,19 @@ def detect_language(text: str) -> str | None:
     """Suggest a language from script, structural cues, and shared-family evidence."""
     labels = _script_labels(text)
     detected = _script_language(text, labels)
-    if detected or labels != {"ARABIC"}:
+    if detected:
         return detected
+    if "ARABIC" not in labels or labels - {"ARABIC", "LATIN"}:
+        return None
+    if "LATIN" in labels:
+        letters = [char for char in text if char.isalpha()]
+        if sum(name(char).startswith("LATIN ") for char in letters) > len(letters) / 10:
+            return None
 
+    # Prefer the surrounding prose when it contains enough unquoted text.
+    unquoted = _QUOTED_SPAN.sub(" ", text)
+    if len(unquoted.split()) >= 8:
+        text = unquoted
     tokens = _language_tokens(text)
     scores = _language_scores(tokens)
     scored = _scored_language(scores)
@@ -129,7 +144,10 @@ def detect_language(text: str) -> str | None:
         return "ur"
 
     articles, share, arabic_form = _arabic_forms(text)
-    non_arabic_letters = any(char in _NON_ARABIC_LETTERS for char in text)
+    persian_letter_words = sum(
+        any(char in _NON_ARABIC_LETTERS for char in word) for word in tokens
+    )
+    persian_grammar = len(tokens & _PERSIAN_GRAMMAR_CUES) >= 3
     contrary_family = bool(
         tokens & (_LANGUAGE_CUES["ur"] | {"چې", "غونډه", "ورځ", "لپاره"})
         or pashto_letters
@@ -139,15 +157,18 @@ def detect_language(text: str) -> str | None:
         and share >= _ARABIC_ARTICLE_MIN_SHARE
         and arabic_form
         and not contrary_family
-        and not non_arabic_letters
-        and not (scores["fa"] or tokens & _VARIETY_CUES["prs"])
+        and (
+            persian_letter_words == 0
+            or (persian_letter_words == 1 and scores["ar"] >= 2)
+        )
+        and not (persian_grammar or scores["fa"] or tokens & _VARIETY_CUES["prs"])
     ):
         return "ar"
     if (
-        scored == "fa"
+        (scored == "fa" or persian_grammar)
         and not tokens & _VARIETY_CUES["prs"]
         and not contrary_family
-        and not (articles and arabic_form and not non_arabic_letters)
+        and not (articles and arabic_form and not persian_letter_words)
         and scores["ar"] < 2
     ):
         return PERSIAN_DARI

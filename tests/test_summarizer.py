@@ -64,6 +64,19 @@ def test_auto_detects_urdu_app_sample():
     assert detect_language(urdu) == language_evidence(urdu) == "ur"
 
 
+DEVELOPMENT_LANGUAGE_CASES = json.loads(
+    (Path(__file__).with_name("fixtures") / "development_language_detection.json")
+    .read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize(
+    "case", DEVELOPMENT_LANGUAGE_CASES, ids=lambda case: case["id"]
+)
+def test_supplied_shared_script_cases(case):
+    assert detect_language(case["source"]) == case["expected"]
+
+
 def test_extract_is_explicit_and_keeps_source_order(monkeypatch):
     def fail_if_loaded():
         pytest.fail("extractive mode tried to load the model")
