@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Literal
-from unicodedata import name
+from unicodedata import category, name
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,6 +13,11 @@ class Language:
     tier: Literal["primary", "additional", "experimental"]
     direction: Literal["ltr", "rtl"] = "ltr"
 
+
+PERSIAN_DARI = "fa-prs"
+_PASHTO_LETTERS = "ټډړږښڅځڼ"
+_ARABIC_ARTICLE_MIN_COUNT = 3
+_ARABIC_ARTICLE_MIN_SHARE = 0.20
 
 LANGUAGES = MappingProxyType({
     "en": Language("English", "primary"),
@@ -32,10 +37,18 @@ LANGUAGES = MappingProxyType({
 })
 
 
-def detect_language(text: str) -> str | None:
-    """Suggest a language from distinctive script cues, or abstain."""
-    labels = {name(char, "").partition(" ")[0] for char in text if char.isalpha()}
-    if labels == {"ARABIC"} and sum(char in "ټډړږښڅځڼ" for char in text) >= 2:
+def language_info(code: str) -> Language:
+    if code == PERSIAN_DARI:
+        return Language("Persian / Dari", "experimental", "rtl")
+    return LANGUAGES[code]
+
+
+def _script_labels(text: str) -> set[str]:
+    return {name(char, "").partition(" ")[0] for char in text if char.isalpha()}
+
+
+def _script_language(text: str, labels: set[str]) -> str | None:
+    if labels == {"ARABIC"} and sum(char in _PASHTO_LETTERS for char in text) >= 2:
         return "ps"
     if labels == {"HANGUL"}:
         return "ko"
@@ -48,7 +61,6 @@ def detect_language(text: str) -> str | None:
         indicators = {"the", "this", "that", "with", "from", "of", "and", "for"}
         if len(words & indicators) >= 2:
             return "en"
-    # A shared Arabic script is insufficient to distinguish Persian and Dari.
     return None
 
 
@@ -67,19 +79,73 @@ _LANGUAGE_CUES = {
 }
 
 
-def language_evidence(text: str) -> str | None:
-    """Return a distinctive language signal, with abstention on close matches."""
-    detected = detect_language(text)
-    if detected in {"ps", "zh", "ja", "ko"}:
-        return detected
-    tokens = set(re.findall(r"[^\W\d_]+", text.casefold()))
-    scores = {code: len(tokens & cues) for code, cues in _LANGUAGE_CUES.items()}
-    best, second, third = sorted(scores, key=scores.get, reverse=True)[:3]
+def _language_tokens(text: str) -> set[str]:
+    return set(re.findall(r"[^\W\d_]+", text.casefold()))
+
+
+def _language_scores(tokens: set[str]) -> dict[str, int]:
+    return {code: len(tokens & cues) for code, cues in _LANGUAGE_CUES.items()}
+
+
+def _scored_language(scores: dict[str, int]) -> str | None:
+    best, second, third = sorted(scores, key=scores.__getitem__, reverse=True)[:3]
     if {best, second} == {"fa", "prs"} and scores[best] - scores[third] >= 2:
         return best
     if scores[best] >= 2 and scores[best] - scores[second] >= 2:
         return best
     return None
+
+
+def _arabic_forms(text: str) -> tuple[int, float, bool]:
+    unmarked = "".join(char for char in text if not category(char).startswith("M"))
+    words = re.findall(r"[^\W\d_]+", unmarked)
+    articles = sum(word.startswith("ال") and len(word) > 3 for word in words)
+    return (
+        articles,
+        articles / len(words) if words else 0.0,
+        any(char in text for char in "ةًٌٍ"),
+    )
+
+
+def detect_language(text: str) -> str | None:
+    """Suggest a language from script, structural cues, and shared-family evidence."""
+    labels = _script_labels(text)
+    detected = _script_language(text, labels)
+    if detected or labels != {"ARABIC"}:
+        return detected
+
+    tokens = _language_tokens(text)
+    scores = _language_scores(tokens)
+    articles, share, arabic_form = _arabic_forms(text)
+    contrary_family = bool(
+        tokens & (_LANGUAGE_CUES["ur"] | {"چې", "غونډه", "ورځ", "لپاره"})
+        or any(char in _PASHTO_LETTERS for char in text)
+    )
+    if (
+        articles >= _ARABIC_ARTICLE_MIN_COUNT
+        and share >= _ARABIC_ARTICLE_MIN_SHARE
+        and arabic_form
+        and not contrary_family
+        and not (scores["fa"] or tokens & _VARIETY_CUES["prs"])
+    ):
+        return "ar"
+    if (
+        _scored_language(scores) == "fa"
+        and not tokens & _VARIETY_CUES["prs"]
+        and not contrary_family
+        and not (articles and arabic_form)
+        and scores["ar"] < 2
+    ):
+        return PERSIAN_DARI
+    return None
+
+
+def language_evidence(text: str) -> str | None:
+    """Return a distinctive language signal, with abstention on close matches."""
+    detected = detect_language(text)
+    if detected in {"ps", "zh", "ja", "ko", "ar"}:
+        return detected
+    return _scored_language(_language_scores(_language_tokens(text)))
 
 
 _VARIETY_CUES = {

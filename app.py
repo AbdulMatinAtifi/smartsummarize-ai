@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.languages import LANGUAGES, detect_language
+from src.languages import LANGUAGES, detect_language, language_info
 from src.metrics import character_reduction, count_text
 from src.preprocessing import encode_text_export, validate_text
 from src.summarizer import InferenceError, ModelUnavailableError, summarize
@@ -27,7 +27,7 @@ def language_label(code: str) -> str:
         return "Auto"
     if code == "prs":
         return "Dari (experimental)"
-    return LANGUAGES[code].name
+    return language_info(code).name
 
 
 def clear_result() -> None:
@@ -61,7 +61,7 @@ def generate_summary(passage: str, length: str, language: str, mode: str) -> Non
 def show_result() -> None:
     result, source = st.session_state.result
     output = count_text(result.text, result.language)
-    direction = LANGUAGES[result.language].direction if result.language else "auto"
+    direction = language_info(result.language).direction if result.language else "auto"
     reduction = character_reduction(source.characters, output.characters)
 
     st.header("Summary", anchor=False)

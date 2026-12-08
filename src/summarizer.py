@@ -13,7 +13,7 @@ from unicodedata import category, name
 
 from src import qwen
 from src.factuality import check_summary
-from src.languages import LANGUAGES, detect_language
+from src.languages import LANGUAGES, PERSIAN_DARI, detect_language
 from src.preprocessing import split_sentences, validate_text
 
 MODEL_ID = "csebuetnlp/mT5_multilingual_XLSum"
@@ -179,7 +179,9 @@ def _summarize_guarded(
         )
 
     try:
-        language_name = LANGUAGES[language].name if language else None
+        language_name = (
+            LANGUAGES[language].name if language and language != PERSIAN_DARI else None
+        )
         candidate = validate_text(qwen.generate_candidate(text, length, language_name))
         source_scripts = _script_profile(text)
         candidate_scripts = _script_profile(candidate)
@@ -188,7 +190,10 @@ def _summarize_guarded(
                 text, length, language, warnings, start,
                 "The generated summary did not preserve the source script.",
             )
-        check = check_summary(text, candidate, qwen.review_candidate, language=language)
+        review_language = "fa" if language == PERSIAN_DARI else language
+        check = check_summary(
+            text, candidate, qwen.review_candidate, language=review_language
+        )
         if not check.supported:
             return _extractive_result(
                 text, length, language, warnings, start, check.reason,
@@ -220,6 +225,10 @@ def summarize(
     warnings = []
     if selected is None:
         warnings.append("Source language is uncertain. Select it manually if known.")
+    elif selected == PERSIAN_DARI:
+        warnings.append(
+            "Auto could not distinguish Persian from Dari. Select either manually."
+        )
     elif selected == "prs":
         warnings.append("Dari is experimental. Review the summary before using it.")
 

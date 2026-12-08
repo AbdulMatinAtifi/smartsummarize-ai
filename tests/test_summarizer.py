@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from src import summarizer
-from src.languages import detect_language
+from src.languages import detect_language, language_evidence
 
 
 @pytest.mark.parametrize(("text", "expected"), [
@@ -18,6 +18,22 @@ from src.languages import detect_language
 ])
 def test_automatic_language_is_conservative(text, expected):
     assert detect_language(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "الكتاب البيت الولد.",  # An article pattern without a second signal.
+    "قرأت رسالة قصيرة.",  # Ta marbuta alone does not establish Arabic.
+    "امروز هوا خوب است و جلسه شروع شد. افتتحت المكتبةُ معرضًا.",
+    "امروز هوا خوب است و جلسه شروع کرد. افتتحت المكتبةُ المعرضَ.",
+])
+def test_shared_script_does_not_force_a_language(text):
+    assert detect_language(text) is None
+
+
+def test_pashto_sample_preserves_existing_language_signals():
+    path = Path(__file__).with_name("fixtures") / "cpu_smoke_passages.json"
+    text = json.loads(path.read_text(encoding="utf-8"))["ps"]
+    assert detect_language(text) == language_evidence(text) == "ps"
 
 
 def test_extract_is_explicit_and_keeps_source_order(monkeypatch):

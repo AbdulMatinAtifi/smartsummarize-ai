@@ -118,7 +118,12 @@ def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
         return json.dumps({"supported": True, "evidence": refs})
 
     monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
-    monkeypatch.setattr(qwen, "generate_candidate", lambda *_a: source)
+    def generate(_text, _length, language_name):
+        if expected == "fa-prs":
+            assert language_name is None
+        return source
+
+    monkeypatch.setattr(qwen, "generate_candidate", generate)
     monkeypatch.setattr(qwen, "review_candidate", review)
 
     app = app_testing.AppTest.from_file(APP).run()
@@ -134,6 +139,19 @@ def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
     assert not result.fallback_reason
     assert bool(refs) is (mode == "guarded")
     assert app.get("download_button")
-    if auto and expected is None:
-        assert any("Auto is uncertain." in caption.value for caption in app.caption)
-        assert any(caption.value.endswith("Uncertain") for caption in app.caption)
+    if expected == "fa-prs":
+        assert any("Auto suggests Persian / Dari." in c.value for c in app.caption)
+        assert any(c.value.endswith("Persian / Dari") for c in app.caption)
+
+
+def test_mixed_script_family_abstention_still_produces_output():
+    source = "امروز هوا خوب است و جلسه شروع کرد. افتتحت المكتبةُ المعرضَ."
+    app = app_testing.AppTest.from_file(APP).run()
+    app.text_area(key="passage").set_value(source)
+    app.button[1].click().run()
+
+    assert not app.exception and not app.error
+    assert app.session_state["result"][0].language is None
+    assert any("Auto is uncertain." in caption.value for caption in app.caption)
+    assert any(caption.value.endswith("Uncertain") for caption in app.caption)
+    assert app.get("download_button")
