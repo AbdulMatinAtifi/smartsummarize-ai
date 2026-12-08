@@ -217,8 +217,9 @@ def test_pashto_review_timing_is_private_and_literals_keep_original(
     assert literal_checks == [(source, candidate), (source, candidate)]
 
 
-def test_pashto_review_timing_leaves_before_untouched():
-    source = "له ازموینې نه مخکې تمرین وشو."
+@pytest.mark.parametrize("marker", ["مخکې", "مخکښې"])
+def test_pashto_review_timing_leaves_before_untouched(marker):
+    source = f"له ازموینې نه {marker} تمرین وشو."
 
     def review(_prompt, payload):
         assert json.loads(payload) == {

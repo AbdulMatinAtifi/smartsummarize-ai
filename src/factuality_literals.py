@@ -50,8 +50,10 @@ _IRANIAN_WEEKDAY = re.compile(
     r"(?<!\w)(?:(?:(?P<prefix>یک|دو|سه|سې|درې|چهار|چار|څلور|پنج)[ \t\u200c]*)?"
     r"شنب[هې]|(?P<friday>جمع[هې])|(?P<atwar>اتوار))(?!\w)"
 )
-_FRIDAY_NAME_HEAD = re.compile(r"^[ \t\u200c]+(?:خان|ګل|بازار)(?!\w)")
-_FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی)[ \t]+$")
+_FRIDAY_NAME_HEAD = re.compile(
+    r"^[ \t\u200c]+(?:خان|ګل|جان|شاه|محمد|بازار|مارکیټ)(?!\w)"
+)
+_FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی)[ \t\u200c]+$")
 _FRIDAY_LEFT_CUE = re.compile(r"(?<!\w)(?:تر|روز)[ \t]+$")
 _FRIDAY_NEAR_DAY = re.compile(r"(?<!\w)(?:نن|سبا|پرون)[ \t]+$")
 _FRIDAY_RIGHT_CUE = re.compile(
@@ -271,8 +273,8 @@ def _pashto_friday(
 ) -> bool:
     match = matches[index]
     before, after = text[:match.start()], text[match.end():]
-    if match["friday"] == "جمعه" and (
-        _FRIDAY_NAME_HEAD.match(after) or _FRIDAY_TITLE.search(before)
+    if _FRIDAY_TITLE.search(before) or (
+        match["friday"] == "جمعه" and _FRIDAY_NAME_HEAD.match(after)
     ):
         return False
     if (
@@ -289,7 +291,7 @@ def _pashto_friday(
             between = text[matches[first].end():matches[second].start()]
             if _WEEKDAY_LIST_JOIN.fullmatch(between):
                 return True
-    return allow_unresolved and _FRIDAY_TITLE.search(before) is None
+    return allow_unresolved
 
 
 def _calendar_cues(

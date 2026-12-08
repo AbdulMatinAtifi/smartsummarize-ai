@@ -162,3 +162,26 @@ def test_timing_normalization_keeps_expected_review_payload(row, language):
     outcome = check_summary(row["source"], row["candidate"], review, language=language)
     assert calls == [row["review_payload"]]
     assert outcome.supported is row["expected"]
+
+
+
+@pytest.mark.skipif(
+    not os.environ.get(qwen.PORT_ENV), reason="Requires a local Qwen server"
+)
+@pytest.mark.parametrize("language", ["ps", None], ids=["manual", "auto"])
+@pytest.mark.parametrize(
+    "row", [row for row in _ROWS if row.get("frozen_reversal")],
+    ids=lambda row: row["id"],
+)
+def test_frozen_timing_reversal_rejected_by_live_qwen(row, language):
+    calls = []
+
+    def review(prompt, payload):
+        calls.append(json.loads(payload))
+        verdict = qwen.review_candidate(prompt, payload)
+        assert json.loads(verdict)["supported"] is False
+        return verdict
+
+    result = check_summary(row["source"], row["candidate"], review, language=language)
+    assert calls == [row["review_payload"]]
+    assert not result.supported
