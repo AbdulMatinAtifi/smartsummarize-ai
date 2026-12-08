@@ -4,6 +4,7 @@ import pytest
 
 from src.factuality import check_summary
 from src.factuality_literals import _IRANIAN_WEEKDAY, _calendar_cues, _pashto_friday
+from src.languages import language_evidence
 from src.preprocessing import split_sentences
 
 
@@ -18,6 +19,12 @@ from src.preprocessing import split_sentences
         ("جمعه خان د جمعې په ورځ د جمعه بازار ته لاړ.", True),
         ("نن جمعه ده.", True),
         ("جمعه راغی.", False),
+        ("ملا جمعه ته راغی.", False),
+        ("جمعه نه راغی.", False),
+        ("جمعه‌خان راغی.", False),
+        ("د جمعې کور دی.", False),
+        ("جمعې ته راشم.", True),
+        ("جمعې نه مخکې راشه.", True),
         ("تر جمعې کار بشپړ شي.", True),
         ("د پنجشنبې او جمعې غونډې دي.", True),
         ("جمعه، شنبه او یکشنبه رخصتي ده.", True),
@@ -37,6 +44,12 @@ def test_pashto_friday_context(text, expected, language):
             False,
         ),
         ("هغه د جمعه بازار ته لاړ.", "هغه د جمعې په ورځ بازار ته لاړ.", False),
+        ("جمعه‌خان راغی.", "خان د جمعې په ورځ راغی.", False),
+        ("جمعه خان راغی.", "خان د جمعې په ورځ راغی.", False),
+        ("غونډه د شنبې په ورځ ده.", "غونډه د څلورشنبې په ورځ ده.", False),
+        ("غونډه د شنبې په ورځ ده.", "غونډه د درې شنبې په ورځ ده.", False),
+        ("غونډه یکشنبه ده.", "غونډه اتوار ده.", True),
+        ("هغه د جمعې کور ته لاړ.", "هغه د جمعې په ورځ لاړ.", True),
         ("حاجي جمعه راغی.", "هغه د جمعې په ورځ راغی.", False),
         (
             "جمعه خان د جمعې په ورځ د جمعه بازار ته لاړ.",
@@ -48,6 +61,7 @@ def test_pashto_friday_context(text, expected, language):
     ],
 )
 def test_pashto_friday_gate(source, candidate, expected, language):
+    assert language_evidence(source) in {None, "ps"}
     called = False
 
     def reviewed(*args):

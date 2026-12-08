@@ -3,6 +3,7 @@ import json
 import pytest
 
 from src.factuality import check_summary
+from src.languages import language_evidence
 from src.preprocessing import split_sentences
 
 
@@ -86,6 +87,81 @@ from src.preprocessing import split_sentences
             "timing link",
         ),
         (
+            "بيا وروستو نور کار هم وشو.",
+            "وروسته نور کار هم وشو.",
+            None,
+        ),
+        (
+            "غونډه وشوه. اوبه بندې شوې.",
+            "د غونډې نه پس اوبه بندې شوې.",
+            "timing link",
+        ),
+        (
+            "غونډه وشوه. اوبه بندې شوې.",
+            "د غونډې نه مخکښې اوبه بندې شوې.",
+            "timing link",
+        ),
+        (
+            "له وفات نه پس کابل ته راوړل شو.",
+            "د کابل ته راوړلو نه مخکې مړ شوی و.",
+            None,
+        ),
+        (
+            "دا یې وروستی ځل دی.",
+            "دا یې وروستی ځل و.",
+            None,
+        ),
+        (
+            "دا یې وروستی ځل دی.",
+            "دا یې له دې وروسته شو.",
+            "timing link",
+        ),
+        (
+            "وروستۍ ورځ کې غونډه وه.",
+            "وروسته غونډه وه.",
+            "timing link",
+        ),
+        (
+            "انسان ازاد دی. ځکه خو پیغمبران راغلي دي.",
+            "د انسان د ازادۍ له امله پیغمبران راغلي دي.",
+            None,
+        ),
+        (
+            "باران وورېد. لوبه وځنډېده.",
+            "لوبه ځکه وځنډېده چې باران وورېد.",
+            "causal link",
+        ),
+        (
+            "نو اوس د تقدیر نتيجه څه ده؟",
+            "د تقدیر له امله نتيجه ښکاره شوه.",
+            "causal link",
+        ),
+        (
+            "د تقدیر نتيجه څه ده؟",
+            "نو اوس د تقدیر نتيجه څه ده؟",
+            None,
+        ),
+        (
+            "باران وورېد. لوبه وځنډېده.",
+            "باران وورېد. نو لوبه وځنډېده.",
+            "causal link",
+        ),
+        (
+            "باران وورېد. لوبه وځنډېده.",
+            "باران وورېد، له دې امله لوبه وځنډېده.",
+            "causal link",
+        ),
+        (
+            "باران وورېد. لوبه وځنډېده.",
+            "د باران په نتيجه کښې لوبه وځنډېده.",
+            "causal link",
+        ),
+        (
+            "باران وورېد. لوبه وځنډېده.",
+            "د باران په وجه لوبه وځنډېده.",
+            "causal link",
+        ),
+        (
             "وروستۍ غونډه وشوه.",
             "وروستۍ غونډه وشوه.",
             None,
@@ -93,6 +169,7 @@ from src.preprocessing import split_sentences
     ],
 )
 def test_pashto_causal_and_timing_links(source, candidate, reason, language):
+    assert language_evidence(source) in {None, "ps"}
     called = False
 
     def supported(*args):
@@ -119,3 +196,12 @@ def test_pashto_cause_must_also_be_in_the_cited_evidence():
     )
     assert not result.supported
     assert "causal link" in result.reason
+
+
+@pytest.mark.parametrize("source", [
+    "غونډه د سې شنبې په ورځ وشوه.",
+    "احمد چې کابل ته تلو، په پېښور کې یې له لیکوالو سره ولیدل.",
+    "کله چې غونډه پای ته ورسېده، خلک کورونو ته لاړل.",
+])
+def test_unambiguous_pashto_controls_are_detected(source):
+    assert language_evidence(source) == "ps"

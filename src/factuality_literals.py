@@ -47,16 +47,17 @@ _MONTH_CONTEXT = re.compile(
 _MAY_DAY_BEFORE = re.compile(r"(?<!\d)(?:[1-9]|[12]\d|3[01])\s+$")
 _MAY_DAY_AFTER = re.compile(r"\s+(?:[1-9]|[12]\d|3[01])(?!\d)")
 _IRANIAN_WEEKDAY = re.compile(
-    r"(?<!\w)(?:(?:(?P<prefix>یک|دو|سه|سې|چهار|چار|پنج)[ \t\u200c]*)?"
-    r"شنب[هې]|(?P<friday>جمع[هې]))(?!\w)"
+    r"(?<!\w)(?:(?:(?P<prefix>یک|دو|سه|سې|درې|چهار|چار|څلور|پنج)[ \t\u200c]*)?"
+    r"شنب[هې]|(?P<friday>جمع[هې])|(?P<atwar>اتوار))(?!\w)"
 )
-_FRIDAY_NAME_HEAD = re.compile(r"^[ \t]+(?:خان|ګل|بازار)(?!\w)")
+_FRIDAY_NAME_HEAD = re.compile(r"^[ \t\u200c]+(?:خان|ګل|بازار)(?!\w)")
 _FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی)[ \t]+$")
 _FRIDAY_LEFT_CUE = re.compile(r"(?<!\w)(?:تر|روز)[ \t]+$")
 _FRIDAY_NEAR_DAY = re.compile(r"(?<!\w)(?:نن|سبا|پرون)[ \t]+$")
 _FRIDAY_RIGHT_CUE = re.compile(
-    r"^[ \t]+(?:په[ \t]+ورځ|لمونځ|خطبه|ته|نه)(?!\w)"
+    r"^[ \t]+(?:په[ \t]+ورځ|لمونځ|خطبه)(?!\w)"
 )
+_FRIDAY_RIGHT_OBLIQUE = re.compile(r"^[ \t]+(?:ته|نه)(?!\w)")
 _FRIDAY_COPULA = re.compile(r"^[ \t]+(?:ده|وه|دي)(?!\w)")
 _WEEKDAY_LIST_JOIN = re.compile(r"[ \t]*(?:[،,][ \t]*(?:او[ \t]+)?|او[ \t]+|یا[ \t]+)")
 _IRANIAN_FRIDAY_VERB = re.compile(
@@ -68,8 +69,10 @@ _IRANIAN_DAY_BY_PREFIX = {
     "دو": "mon",
     "سه": "tue",
     "سې": "tue",
+    "درې": "tue",
     "چهار": "wed",
     "چار": "wed",
+    "څلور": "wed",
     "پنج": "thu",
 }
 _ARABIC_DAYS = {
@@ -268,11 +271,14 @@ def _pashto_friday(
 ) -> bool:
     match = matches[index]
     before, after = text[:match.start()], text[match.end():]
-    if match["friday"] == "جمعه" and _FRIDAY_NAME_HEAD.match(after):
+    if match["friday"] == "جمعه" and (
+        _FRIDAY_NAME_HEAD.match(after) or _FRIDAY_TITLE.search(before)
+    ):
         return False
     if (
         _FRIDAY_LEFT_CUE.search(before)
         or _FRIDAY_RIGHT_CUE.match(after)
+        or (match["friday"] == "جمعې" and _FRIDAY_RIGHT_OBLIQUE.match(after))
         or (_FRIDAY_NEAR_DAY.search(before) and _FRIDAY_COPULA.match(after))
         or (auto and _IRANIAN_FRIDAY_VERB.match(after))
     ):
@@ -302,6 +308,9 @@ def _calendar_cues(
             iranian_text = unmarked.translate(_IRANIAN_LETTERS)
             matches = list(_IRANIAN_WEEKDAY.finditer(iranian_text))
             for index, match in enumerate(matches):
+                if match["atwar"] or match["prefix"] in {"درې", "څلور"}:
+                    if language not in {None, "ps"}:
+                        continue
                 if match["friday"] and language in {None, "ps"} and not _pashto_friday(
                     iranian_text, matches, index,
                     allow_unresolved=allow_unresolved_friday, auto=language is None,
@@ -309,6 +318,7 @@ def _calendar_cues(
                     continue
                 day = (
                     "fri" if match["friday"]
+                    else "sun" if match["atwar"]
                     else _IRANIAN_DAY_BY_PREFIX[match["prefix"]]
                 )
                 cues.add(f"regional:{day}")
@@ -316,7 +326,10 @@ def _calendar_cues(
             arabic_days = _ARABIC_WEEKDAY.findall(unmarked.translate(_ARABIC_HAMZA))
             cues.update(f"regional:{_ARABIC_DAYS[day]}" for day in arabic_days)
     if language in {None, "ur"}:
-        cues.update(f"ur:{_URDU_DAYS[word]}" for word in _URDU_WEEKDAY.findall(text))
+        cues.update(
+            f"ur:{_URDU_DAYS[word]}" for word in _URDU_WEEKDAY.findall(text)
+            if word != "اتوار" or language == "ur"
+        )
     if language in {None, "zh"}:
         cues.update(
             f"zh:{day.replace('天', '日')}" for day in _CHINESE_WEEKDAY.findall(text)

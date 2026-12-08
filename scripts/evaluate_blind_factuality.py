@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from scripts.gate_manifest import fingerprint
 from src import qwen
+from src.languages import language_evidence
 from src.summarizer import InferenceError, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +110,10 @@ def main() -> None:
                 result = capture_case(item, language_mode=mode)
                 result["evaluation_mode"] = mode
                 result["reference_language"] = item["language"]
+                result["source_language_evidence"] = language_evidence(item["source"])
+                result["candidate_language_evidence"] = language_evidence(
+                    result["candidate"] or ""
+                )
                 result["freeze"] = freeze
                 print(json.dumps(result, ensure_ascii=False), file=stream, flush=True)
 

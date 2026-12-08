@@ -68,9 +68,13 @@ _IRANIAN_EVENT = re.compile(
     r"می[\u200c ]?(?:کند|کنند|شود|شوند|دهد|دهند))(?!\w)"
 )
 _PASHTO_EXPLICIT_CAUSE = re.compile(
-    r"(?<!\w)(?:له (?:امله|کبله|همدې امله)|په سبب|ځکه چې)(?!\w)"
+    r"(?<!\w)(?:له (?:دې |همدې )?(?:امله|کبله)|په (?:سبب|وجه)|"
+    r"په نت[يی]جه (?:کې|کښې)|ځکه)(?!\w)"
 )
 _PASHTO_NO = re.compile(r"(?<!\w)نو(?!\w)")
+_PASHTO_DISCOURSE_NO = re.compile(
+    r'^[«“"]?\s*نو\s+(?:اوس|بیا|بيا|غور|ګورئ|وګورئ)(?!\w)'
+)
 _PASHTO_IF = re.compile(r'^[«“"]?\s*که\s')
 _PASHTO_WHEN = re.compile(
     r'^[«“"]?\s*(?:(?:کله\s+)?چې\s+.+|'
@@ -78,9 +82,11 @@ _PASHTO_WHEN = re.compile(
     r'چې\s+.+\s+(?:تلو|تللو|راغی|راغله|ورسېد|ورسېده))$'
 )
 _PASHTO_AFTER = re.compile(
-    r"(?<!\w)وروسته(?!\w)|"
-    r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+(?:وروستو|نه\s+پس)(?!\w)"
+    r"(?<!\w)وروسته(?!\w)|(?<!\w)(?:نه|څخه)\s+پس(?!\w)|"
+    r"(?<!\w)له\s+[^.!?؟۔،؛,\n]+?\s+وروستو(?!\w)"
 )
+_PASHTO_AFTER_SOURCE = re.compile(_PASHTO_AFTER.pattern + r"|(?<!\w)وروستو(?!\w)")
+_PASHTO_BEFORE = re.compile(r"(?<!\w)(?:نه|څخه)\s+مخک(?:ې|ښې)(?!\w)")
 _HAN_ATTRIBUTION = re.compile(
     r"([\u3400-\u9fff]{2})(决定|宣布|批准|拒绝|決定|拒絕)"
 )
@@ -138,6 +144,12 @@ def _has_pashto_cause(text: str) -> bool:
         if first is None:
             continue
         preceding_clause = sentence[:first.start()].rstrip(" ،,")
+        if not preceding_clause.strip('«“"') and (
+            _PASHTO_DISCOURSE_NO.match(sentence) or sentence.endswith(("؟", "?"))
+        ):
+            if next(uses_no, None) is None:
+                continue
+            return True
         # Exempt only the first linker in a recognized if/when construction.
         if not (_PASHTO_IF.match(sentence) or _PASHTO_WHEN.fullmatch(preceding_clause)):
             return True
@@ -174,7 +186,9 @@ def _unsupported_literal(source: str, summary: str, language: str | None) -> str
             "The generated summary introduced a causal link absent from the evidence."
         )
     if language in {None, "ps"}:
-        if _PASHTO_AFTER.search(summary) and not _PASHTO_AFTER.search(source):
+        if (_PASHTO_AFTER.search(summary) or _PASHTO_BEFORE.search(summary)) and not (
+            _PASHTO_AFTER_SOURCE.search(source) or _PASHTO_BEFORE.search(source)
+        ):
             return "The summary introduced an unsupported Pashto timing link."
     if language in {None, "fa", "prs"}:
         if _iranian_events(summary) - _iranian_events(source):
