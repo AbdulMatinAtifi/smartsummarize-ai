@@ -1,0 +1,32 @@
+[
+  {
+    "language": "en",
+    "source": "The library started a seed exchange on Saturday. Visitors brought labeled envelopes and picked seeds for small gardens. Next week the library will hold a free bean-planting workshop.",
+    "auto_detection": "en",
+    "language_evidence": "en"
+  },
+  {
+    "language": "fa",
+    "source": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد. بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند. هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود.",
+    "auto_detection": null,
+    "language_evidence": "fa"
+  },
+  {
+    "language": "prs",
+    "source": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد. باشندگان برای باغچه‌های کوچک خود تخم برداشتند. هفتۀ آینده یک کارگاه رایگان دربارۀ کشت لوبیا برگزار می‌شود.",
+    "auto_detection": null,
+    "language_evidence": "fa"
+  },
+  {
+    "language": "zh",
+    "source": "社区图书馆周六启动了种子交换活动。居民带来标好名称的种子，也可以挑选适合小花园的种子。图书馆下周会开设免费的豆类种植课。",
+    "auto_detection": "zh",
+    "language_evidence": "zh"
+  },
+  {
+    "language": "ar",
+    "source": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور. اختار الزوار بذورًا تناسب الحدائق الصغيرة. وتنظم المكتبة الأسبوع المقبل ورشة مجانية عن زراعة الفاصوليا.",
+    "auto_detection": null,
+    "language_evidence": null
+  }
+]

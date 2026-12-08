@@ -1,8 +1,10 @@
+import json
 from pathlib import Path
 
 import pytest
 
-from src import summarizer
+from src import qwen, summarizer
+from src.languages import detect_language, language_evidence
 
 app_testing = pytest.importorskip("streamlit.testing.v1")
 APP = Path(__file__).resolve().parents[1] / "app.py"
@@ -74,8 +76,6 @@ def test_length_control_regenerates_extractive_summary():
 
 
 def test_qwen_rejection_is_labeled_and_only_the_source_text_is_shown(monkeypatch):
-    from src import qwen
-
     text = "The park will close on Monday."
     monkeypatch.setattr(qwen, "count_tokens", lambda *args, **kwargs: 10)
     monkeypatch.setattr(qwen, "generate_candidate", lambda *args: "The park closed.")
@@ -90,3 +90,50 @@ def test_qwen_rejection_is_labeled_and_only_the_source_text_is_shown(monkeypatch
     assert any("Extractive fallback" in caption.value for caption in app.caption)
     assert app.session_state["result"][0].text == text
     assert app.get("download_button")
+
+
+
+MULTILINGUAL_SMOKE_CASES = json.loads(
+    (Path(__file__).parent / "fixtures" / "multilingual_app_smoke.json")
+    .read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize("case", MULTILINGUAL_SMOKE_CASES, ids=lambda c: c["language"])
+@pytest.mark.parametrize("mode", ["extractive", "guarded"])
+@pytest.mark.parametrize("auto", [False, True], ids=["manual", "auto"])
+def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
+    """Pin Auto abstentions and exercise the app without a model dependency."""
+    source = case["source"]
+    selected = "auto" if auto else case["language"]
+    expected = case["auto_detection"] if auto else selected
+    assert detect_language(source) == case["auto_detection"]
+    assert language_evidence(source) == case["language_evidence"]
+
+    refs = []
+
+    def review(_prompt, payload):
+        numbered = json.loads(payload)["source"]
+        refs.extend(item["id"] for item in numbered)
+        return json.dumps({"supported": True, "evidence": refs})
+
+    monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
+    monkeypatch.setattr(qwen, "generate_candidate", lambda *_a: source)
+    monkeypatch.setattr(qwen, "review_candidate", review)
+
+    app = app_testing.AppTest.from_file(APP).run()
+    app.text_area(key="passage").set_value(source)
+    app.selectbox(key="language").select(selected)
+    app.selectbox(key="mode").select(mode)
+    app.button[1].click().run()
+
+    assert not app.exception and not app.error
+    result = app.session_state["result"][0]
+    assert result.language == expected
+    assert result.mode == mode
+    assert not result.fallback_reason
+    assert bool(refs) is (mode == "guarded")
+    assert app.get("download_button")
+    if auto and expected is None:
+        assert any("Auto is uncertain." in caption.value for caption in app.caption)
+        assert any(caption.value.endswith("Uncertain") for caption in app.caption)
