@@ -120,7 +120,7 @@ def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
     monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
     def generate(_text, _length, language_name):
         if expected == "fa-prs":
-            assert language_name is None
+            assert language_name == "the same language as the source"
         return source
 
     monkeypatch.setattr(qwen, "generate_candidate", generate)
@@ -154,4 +154,29 @@ def test_mixed_script_family_abstention_still_produces_output():
     assert app.session_state["result"][0].language is None
     assert any("Auto is uncertain." in caption.value for caption in app.caption)
     assert any(caption.value.endswith("Uncertain") for caption in app.caption)
+    assert app.get("download_button")
+
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        case for case in MULTILINGUAL_SMOKE_CASES
+        if case["language"] in {"fa", "prs", "ar"}
+    ],
+    ids=lambda case: case["language"],
+)
+def test_shared_script_auto_keeps_label_on_model_fallback(case, monkeypatch):
+    monkeypatch.delenv(qwen.PORT_ENV, raising=False)
+    app = app_testing.AppTest.from_file(APP).run()
+    app.text_area(key="passage").set_value(case["source"])
+    app.selectbox(key="mode").select("guarded")
+    app.button[1].click().run()
+
+    assert not app.exception and not app.error
+    result = app.session_state["result"][0]
+    assert result.language == case["auto_detection"]
+    assert result.mode == "extractive"
+    assert qwen.PORT_ENV in result.fallback_reason
+    assert any(c.value.startswith("Extractive fallback") for c in app.caption)
     assert app.get("download_button")

@@ -179,9 +179,9 @@ def _summarize_guarded(
         )
 
     try:
-        language_name = (
-            LANGUAGES[language].name if language and language != PERSIAN_DARI else None
-        )
+        language_name = LANGUAGES[language].name if language in LANGUAGES else None
+        if language == PERSIAN_DARI:
+            language_name = "the same language as the source"
         candidate = validate_text(qwen.generate_candidate(text, length, language_name))
         source_scripts = _script_profile(text)
         candidate_scripts = _script_profile(candidate)
