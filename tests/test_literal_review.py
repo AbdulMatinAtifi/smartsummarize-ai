@@ -1,5 +1,7 @@
 """Regression probes from the deterministic-layer review."""
 
+import json
+
 import pytest
 
 from src.factuality import check_summary
@@ -87,12 +89,47 @@ def test_auto_applies_persian_dari_event_checks_even_without_a_language_guess():
     assert "event verb" in check.reason
 
 
-def test_dari_to_persian_reports_conflicting_variety_cues():
+@pytest.mark.parametrize("language", ["prs", "fa-prs"])
+def test_dari_to_persian_reports_conflicting_variety_cues(language):
     source = "شاروالی گفت سرک کنار دواخانه برای بس بسته می‌شود."
     translated = "شهرداری گفت خیابان کنار داروخانه برای اتوبوس بسته می‌شود."
-    check = result(source, translated, "prs")
+    check = result(source, translated, language)
     assert not check.supported
     assert "variety" in check.reason
+
+
+@pytest.mark.parametrize(("source", "candidate", "expected_reason"), [
+    ("کتابخانه شنبه باز شد.", "کتابخانه یکشنبه باز شد.", "month or weekday"),
+    ("مکتب روز شنبه باز شد.", "مکتب روز یکشنبه باز شد.", "month or weekday"),
+    ("باران بارید. پارک بسته شد.", "پارک بسته شد چون باران بارید.", "causal link"),
+    ("آب قطع می‌شود.", "آب قطع شد.", "event verb"),
+])
+def test_combined_label_preserves_literal_rules(source, candidate, expected_reason):
+    def unexpected_review(*_args):
+        pytest.fail("Combined language must run the same Persian and Dari checks.")
+
+    check = check_summary(source, candidate, unexpected_review, language="fa-prs")
+    assert not check.supported
+    assert expected_reason in check.reason
+
+
+def test_combined_label_accepts_fa_evidence():
+    source = "شهرداری گفت خیابان باز خواهد شد."
+    assert result(source, source, "fa-prs").supported
+
+
+def test_combined_label_sends_order_to_reviewer():
+    source = "پیش از باران، در بسته شد."
+    candidate = "بعد از باران، در بسته شد."
+    calls = []
+
+    def reject(_prompt, payload):
+        calls.append(json.loads(payload))
+        return '{"supported":false,"evidence":[1]}'
+
+    check = check_summary(source, candidate, reject, language="fa-prs")
+    assert not check.supported
+    assert calls == [{"source": [{"id": 1, "text": source}], "candidate": candidate}]
 
 
 @pytest.mark.parametrize(

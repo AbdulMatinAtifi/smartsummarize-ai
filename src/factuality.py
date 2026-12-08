@@ -9,6 +9,7 @@ from unicodedata import normalize
 
 from src.factuality_literals import literal_difference
 from src.languages import (
+    PERSIAN_DARI,
     incompatible_languages,
     iranian_variety_evidence,
     language_evidence,
@@ -311,7 +312,9 @@ def check_summary(
         return FactualityCheck(False, "The factuality check received no usable text.")
     inferred_source = language_evidence(source)
     candidate_language = language_evidence(summary)
-    expected = language or inferred_source
+    # Persian and Dari share the same literal checks. Keep the separate
+    # source/candidate variety evidence below to catch real variety changes.
+    expected = "fa" if language == PERSIAN_DARI else language or inferred_source
     if (
         expected and candidate_language
         and incompatible_languages(expected, candidate_language)

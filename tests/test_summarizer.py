@@ -6,7 +6,12 @@ from types import SimpleNamespace
 import pytest
 
 from src import summarizer
-from src.languages import detect_language, language_evidence
+from src.languages import (
+    PERSIAN_DARI,
+    _arabic_forms,
+    detect_language,
+    language_evidence,
+)
 
 
 @pytest.mark.parametrize(("text", "expected"), [
@@ -25,6 +30,7 @@ def test_automatic_language_is_conservative(text, expected):
     "قرأت رسالة قصيرة.",  # Ta marbuta alone does not establish Arabic.
     "امروز هوا خوب است و جلسه شروع شد. افتتحت المكتبةُ معرضًا.",
     "امروز هوا خوب است و جلسه شروع کرد. افتتحت المكتبةُ المعرضَ.",
+    "پژوهشگر گفت هوا خوب است و کار کرد. في المعرض الذي افتتحته المكتبة.",
 ])
 def test_shared_script_does_not_force_a_language(text):
     assert detect_language(text) is None
@@ -34,6 +40,28 @@ def test_pashto_sample_preserves_existing_language_signals():
     path = Path(__file__).with_name("fixtures") / "cpu_smoke_passages.json"
     text = json.loads(path.read_text(encoding="utf-8"))["ps"]
     assert detect_language(text) == language_evidence(text) == "ps"
+
+
+def test_loan_heavy_persian_does_not_trigger_arabic():
+    loans = "البلاغة الفصاحة العدالة الحكمة المعرفة."
+    text = f"پژوهشگر چاپ تازه را بررسی کرد و گفت منتشر خواهد شد: {loans}"
+    for sample, expected in (
+        (text, PERSIAN_DARI),
+        (f"پژوهشگر چاپ گفت: {loans}", None),
+    ):
+        articles, share, form = _arabic_forms(sample)
+        assert articles >= 3 and share >= 0.20 and form
+        assert detect_language(sample) == expected
+
+
+def test_short_arabic_abstains_without_enough_article_tokens():
+    assert detect_language("افتتحت المكتبةُ معرضًا.") is None
+
+
+def test_auto_detects_urdu_app_sample():
+    samples = Path(__file__).resolve().parents[1] / "examples" / "sample_texts.json"
+    urdu = json.loads(samples.read_text(encoding="utf-8"))["ur"]
+    assert detect_language(urdu) == language_evidence(urdu) == "ur"
 
 
 def test_extract_is_explicit_and_keeps_source_order(monkeypatch):

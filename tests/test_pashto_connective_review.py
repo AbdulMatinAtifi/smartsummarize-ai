@@ -16,7 +16,7 @@ from src.factuality import (
     _pashto_source_frames,
     check_summary,
 )
-from src.languages import language_evidence
+from src.languages import detect_language, language_evidence
 from src.preprocessing import split_sentences
 
 _ROWS = json.loads(
@@ -95,13 +95,12 @@ def test_reported_speech_does_not_license_a_when_frame():
     assert _pashto_source_frames(source) == set()
 
 
-def test_short_conditional_keeps_language_abstention():
-    row = next(row for row in _FROZEN if row["id"] == "F11")
-    assert language_evidence(row["source"]) is None
-    assert language_evidence(row["candidate"]) is None
-    frames = _pashto_source_frames(row["source"])
-    assert frames == {"if"}
-    assert not _has_pashto_cause(row["candidate"], frames)
+@pytest.mark.parametrize(
+    "row", [row for row in _FROZEN if row["expected"]], ids=lambda row: row["id"]
+)
+def test_faithful_pashto_rows_keep_pashto_detection(row):
+    for text in (row["source"], row["candidate"]):
+        assert detect_language(text) == language_evidence(text) == "ps"
 
 
 def test_note_is_omitted_when_the_candidate_has_two_linkers():

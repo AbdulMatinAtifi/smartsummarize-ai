@@ -16,6 +16,8 @@ class Language:
 
 PERSIAN_DARI = "fa-prs"
 _PASHTO_LETTERS = "ټډړږښڅځڼ"
+_NON_ARABIC_LETTERS = "پچژگ"
+_URDU_LETTERS = "ےںہھ"
 _ARABIC_ARTICLE_MIN_COUNT = 3
 _ARABIC_ARTICLE_MIN_SHARE = 0.20
 
@@ -116,24 +118,36 @@ def detect_language(text: str) -> str | None:
 
     tokens = _language_tokens(text)
     scores = _language_scores(tokens)
+    scored = _scored_language(scores)
+    pashto_letters = any(char in _PASHTO_LETTERS for char in text)
+    if max(scores["fa"], scores["ar"], scores["ur"]) < 2 and (
+        ("چې" in tokens and scores["ps"] >= 2)
+        or (pashto_letters and {"به", "شي"} <= tokens)
+    ):
+        return "ps"
+    if scored == "ur" and any(char in _URDU_LETTERS for char in text):
+        return "ur"
+
     articles, share, arabic_form = _arabic_forms(text)
+    non_arabic_letters = any(char in _NON_ARABIC_LETTERS for char in text)
     contrary_family = bool(
         tokens & (_LANGUAGE_CUES["ur"] | {"چې", "غونډه", "ورځ", "لپاره"})
-        or any(char in _PASHTO_LETTERS for char in text)
+        or pashto_letters
     )
     if (
         articles >= _ARABIC_ARTICLE_MIN_COUNT
         and share >= _ARABIC_ARTICLE_MIN_SHARE
         and arabic_form
         and not contrary_family
+        and not non_arabic_letters
         and not (scores["fa"] or tokens & _VARIETY_CUES["prs"])
     ):
         return "ar"
     if (
-        _scored_language(scores) == "fa"
+        scored == "fa"
         and not tokens & _VARIETY_CUES["prs"]
         and not contrary_family
-        and not (articles and arabic_form)
+        and not (articles and arabic_form and not non_arabic_letters)
         and scores["ar"] < 2
     ):
         return PERSIAN_DARI
@@ -143,7 +157,7 @@ def detect_language(text: str) -> str | None:
 def language_evidence(text: str) -> str | None:
     """Return a distinctive language signal, with abstention on close matches."""
     detected = detect_language(text)
-    if detected in {"ps", "zh", "ja", "ko", "ar"}:
+    if detected in {"ps", "zh", "ja", "ko", "ar", "ur"}:
         return detected
     return _scored_language(_language_scores(_language_tokens(text)))
 

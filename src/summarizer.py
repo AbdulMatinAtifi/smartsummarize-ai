@@ -190,10 +190,7 @@ def _summarize_guarded(
                 text, length, language, warnings, start,
                 "The generated summary did not preserve the source script.",
             )
-        review_language = "fa" if language == PERSIAN_DARI else language
-        check = check_summary(
-            text, candidate, qwen.review_candidate, language=review_language
-        )
+        check = check_summary(text, candidate, qwen.review_candidate, language=language)
         if not check.supported:
             return _extractive_result(
                 text, length, language, warnings, start, check.reason,
