@@ -50,6 +50,18 @@ _IRANIAN_WEEKDAY = re.compile(
     r"(?<!\w)(?:(?:(?P<prefix>یک|دو|سه|سې|چهار|چار|پنج)[ \t\u200c]*)?"
     r"شنب[هې]|(?P<friday>جمع[هې]))(?!\w)"
 )
+_FRIDAY_NAME_HEAD = re.compile(r"^[ \t]+(?:خان|ګل|بازار)(?!\w)")
+_FRIDAY_TITLE = re.compile(r"(?<!\w)(?:ښاغلی|ملا|حاجی)[ \t]+$")
+_FRIDAY_LEFT_CUE = re.compile(r"(?<!\w)(?:تر|روز)[ \t]+$")
+_FRIDAY_NEAR_DAY = re.compile(r"(?<!\w)(?:نن|سبا|پرون)[ \t]+$")
+_FRIDAY_RIGHT_CUE = re.compile(
+    r"^[ \t]+(?:په[ \t]+ورځ|لمونځ|خطبه|ته|نه)(?!\w)"
+)
+_FRIDAY_COPULA = re.compile(r"^[ \t]+(?:ده|وه|دي)(?!\w)")
+_WEEKDAY_LIST_JOIN = re.compile(r"[ \t]*(?:[،,][ \t]*(?:او[ \t]+)?|او[ \t]+|یا[ \t]+)")
+_IRANIAN_FRIDAY_VERB = re.compile(
+    r"^[^.!?؟۔\n]*(?<!\w)می[\u200c ](?:شود|شوند|کند|کنند)(?!\w)"
+)
 _IRANIAN_DAY_BY_PREFIX = {
     None: "sat",
     "یک": "sun",
@@ -250,7 +262,33 @@ def _english_months(text: str) -> set[str]:
     return months
 
 
-def _calendar_cues(text: str, language: str | None) -> set[str]:
+def _pashto_friday(
+    text: str, matches: list[re.Match[str]], index: int,
+    *, allow_unresolved: bool, auto: bool,
+) -> bool:
+    match = matches[index]
+    before, after = text[:match.start()], text[match.end():]
+    if match["friday"] == "جمعه" and _FRIDAY_NAME_HEAD.match(after):
+        return False
+    if (
+        _FRIDAY_LEFT_CUE.search(before)
+        or _FRIDAY_RIGHT_CUE.match(after)
+        or (_FRIDAY_NEAR_DAY.search(before) and _FRIDAY_COPULA.match(after))
+        or (auto and _IRANIAN_FRIDAY_VERB.match(after))
+    ):
+        return True
+    for neighbor in (index - 1, index + 1):
+        if 0 <= neighbor < len(matches) and not matches[neighbor]["friday"]:
+            first, second = sorted((neighbor, index))
+            between = text[matches[first].end():matches[second].start()]
+            if _WEEKDAY_LIST_JOIN.fullmatch(between):
+                return True
+    return allow_unresolved and _FRIDAY_TITLE.search(before) is None
+
+
+def _calendar_cues(
+    text: str, language: str | None, *, allow_unresolved_friday: bool = False,
+) -> set[str]:
     cues = set()
     if language in {None, "en"}:
         cues.update(_WEEKDAY.findall(text.casefold()))
@@ -262,7 +300,13 @@ def _calendar_cues(text: str, language: str | None) -> set[str]:
         )
         if language != "ar":
             iranian_text = unmarked.translate(_IRANIAN_LETTERS)
-            for match in _IRANIAN_WEEKDAY.finditer(iranian_text):
+            matches = list(_IRANIAN_WEEKDAY.finditer(iranian_text))
+            for index, match in enumerate(matches):
+                if match["friday"] and language in {None, "ps"} and not _pashto_friday(
+                    iranian_text, matches, index,
+                    allow_unresolved=allow_unresolved_friday, auto=language is None,
+                ):
+                    continue
                 day = (
                     "fri" if match["friday"]
                     else _IRANIAN_DAY_BY_PREFIX[match["prefix"]]
@@ -326,7 +370,8 @@ def literal_difference(source: str, summary: str, language: str | None) -> str |
     """Reject specific conflicts while allowing equivalent formatting."""
     if not _supports_numbers(source, summary):
         return "The generated summary introduced a number absent from the evidence."
-    if _calendar_cues(summary, language) - _calendar_cues(source, language):
+    source_calendar = _calendar_cues(source, language, allow_unresolved_friday=True)
+    if _calendar_cues(summary, language) - source_calendar:
         return "The generated summary introduced an unsupported month or weekday."
     if language in {None, "ps"} and _reassigned_pashto_means(source, summary):
         return "The generated summary reassigned a Pashto means or causal link."
