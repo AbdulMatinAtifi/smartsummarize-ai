@@ -74,7 +74,16 @@ DEVELOPMENT_LANGUAGE_CASES = json.loads(
     "case", DEVELOPMENT_LANGUAGE_CASES, ids=lambda case: case["id"]
 )
 def test_supplied_shared_script_cases(case):
-    assert detect_language(case["source"]) == case["expected"]
+    text = case["source"]
+    assert detect_language(text) == case["expected"]
+    if "printout" in case:
+        articles, share, form = _arabic_forms(text)
+        assert case["printout"] == {
+            "article_count": articles,
+            "article_percent": round(share * 100, 1),
+            "form": form,
+            "persian_letters": sum(char in "پچژگ" for char in text),
+        }
 
 
 def test_extract_is_explicit_and_keeps_source_order(monkeypatch):
