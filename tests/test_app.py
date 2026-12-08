@@ -102,7 +102,7 @@ MULTILINGUAL_SMOKE_CASES = json.loads(
 
 def _smoke_rows():
     for case in MULTILINGUAL_SMOKE_CASES:
-        for run in case.get("runs", case.get("reference_runs", [])):
+        for run in case["runs"]:
             setting = run["setting"] if run["online"] else "offline"
             yield pytest.param(
                 case, run,

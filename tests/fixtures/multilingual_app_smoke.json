@@ -106,7 +106,7 @@
         "summary": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود."
       }
     ],
-    "reference_runs": [
+    "runs": [
       {
         "selection": "fa",
         "setting": "extractive",
@@ -164,6 +164,17 @@
             3
           ]
         }
+      },
+      {
+        "selection": "fa",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "fa",
+        "result_mode": "extractive",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد. بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
       },
       {
         "selection": "auto",
