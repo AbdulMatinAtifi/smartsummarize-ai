@@ -3,7 +3,89 @@
     "language": "en",
     "source": "The library started a seed exchange on Saturday. Visitors brought labeled envelopes and picked seeds for small gardens. Next week the library will hold a free bean-planting workshop.",
     "auto_detection": "en",
-    "language_evidence": "en"
+    "language_evidence": "en",
+    "runs": [
+      {
+        "selection": "en",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "en",
+        "result_mode": "extractive",
+        "displayed": "The library started a seed exchange on Saturday.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "en",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "en",
+        "result_mode": "guarded",
+        "displayed": "The library started a seed exchange on Saturday where visitors brought labeled envelopes to pick seeds for small gardens, and next week it will hold a free bean-planting workshop.",
+        "fallback_reason": null,
+        "generation_instruction": "English",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "en",
+        "result_mode": "extractive",
+        "displayed": "The library started a seed exchange on Saturday.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "en",
+        "result_mode": "guarded",
+        "displayed": "The library started a seed exchange on Saturday where visitors brought labeled envelopes to pick seeds for small gardens, and next week it will hold a free bean-planting workshop.",
+        "fallback_reason": null,
+        "generation_instruction": "English",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "en",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "en",
+        "result_mode": "extractive",
+        "displayed": "The library started a seed exchange on Saturday. Visitors brought labeled envelopes and picked seeds for small gardens.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "en",
+        "result_mode": "extractive",
+        "displayed": "The library started a seed exchange on Saturday. Visitors brought labeled envelopes and picked seeds for small gardens.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
   },
   {
     "language": "fa",
@@ -23,24 +105,515 @@
         "displayed_language": "fa-prs",
         "summary": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود."
       }
+    ],
+    "reference_runs": [
+      {
+        "selection": "fa",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "fa",
+        "result_mode": "extractive",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "fa",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "fa",
+        "result_mode": "guarded",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود.",
+        "fallback_reason": null,
+        "generation_instruction": "Persian",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "fa-prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "fa-prs",
+        "result_mode": "guarded",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود.",
+        "fallback_reason": null,
+        "generation_instruction": "the same language as the source",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "fa-prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد. بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
     ]
   },
   {
     "language": "prs",
     "source": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد. باشندگان برای باغچه‌های کوچک خود تخم برداشتند. هفتۀ آینده یک کارگاه رایگان دربارۀ کشت لوبیا برگزار می‌شود.",
     "auto_detection": "fa-prs",
-    "language_evidence": "fa"
+    "language_evidence": "fa",
+    "runs": [
+      {
+        "selection": "prs",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "prs",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "prs",
+        "result_mode": "guarded",
+        "displayed": "کتابخانه محل روز شنبه برنامه تبادل تخم را آغاز کرد و ساکنان برای باغچه‌های خود تخم برداشتند و هفته آینده یک کارگاه رایگان در مورد کشت لوبیا برگزار می‌شود.",
+        "fallback_reason": null,
+        "generation_instruction": "Dari",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "fa-prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "fa-prs",
+        "result_mode": "guarded",
+        "displayed": "کتابخانه محل روز شنبه برنامه تبادل تخم را آغاز کرد و ساکنان برای باغچه‌های خود تخم برداشتند و هفته آینده یک کارگاه رایگان در مورد کشت لوبیا برگزار می‌شود.",
+        "fallback_reason": null,
+        "generation_instruction": "the same language as the source",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "prs",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد. هفتۀ آینده یک کارگاه رایگان دربارۀ کشت لوبیا برگزار می‌شود.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "fa-prs",
+        "result_mode": "extractive",
+        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد. هفتۀ آینده یک کارگاه رایگان دربارۀ کشت لوبیا برگزار می‌شود.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
   },
   {
     "language": "zh",
     "source": "社区图书馆周六启动了种子交换活动。居民带来标好名称的种子，也可以挑选适合小花园的种子。图书馆下周会开设免费的豆类种植课。",
     "auto_detection": "zh",
-    "language_evidence": "zh"
+    "language_evidence": "zh",
+    "runs": [
+      {
+        "selection": "zh",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "zh",
+        "result_mode": "extractive",
+        "displayed": "社区图书馆周六启动了种子交换活动。",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "zh",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "zh",
+        "result_mode": "guarded",
+        "displayed": "社区图书馆于周六启动了种子交换活动，居民可带来标好名称的种子或挑选适合小花园的种子，且图书馆下周将开设免费的豆类种植课。",
+        "fallback_reason": null,
+        "generation_instruction": "Chinese",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "zh",
+        "result_mode": "extractive",
+        "displayed": "社区图书馆周六启动了种子交换活动。",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "zh",
+        "result_mode": "guarded",
+        "displayed": "社区图书馆于周六启动了种子交换活动，居民可带来标好名称的种子或挑选适合小花园的种子，且图书馆下周将开设免费的豆类种植课。",
+        "fallback_reason": null,
+        "generation_instruction": "Chinese",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "zh",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "zh",
+        "result_mode": "extractive",
+        "displayed": "社区图书馆周六启动了种子交换活动。 居民带来标好名称的种子，也可以挑选适合小花园的种子。",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "zh",
+        "result_mode": "extractive",
+        "displayed": "社区图书馆周六启动了种子交换活动。 居民带来标好名称的种子，也可以挑选适合小花园的种子。",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
   },
   {
     "language": "ar",
     "source": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور. اختار الزوار بذورًا تناسب الحدائق الصغيرة. وتنظم المكتبة الأسبوع المقبل ورشة مجانية عن زراعة الفاصوليا.",
     "auto_detection": "ar",
-    "language_evidence": "ar"
+    "language_evidence": "ar",
+    "runs": [
+      {
+        "selection": "ar",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ar",
+        "result_mode": "extractive",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "ar",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ar",
+        "result_mode": "guarded",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامج تبادل البذور واختار الزوار بذورًا للحدائق الصغيرة، وتنظم المكتبة ورشة مجانية عن زراعة الفاصوليا الأسبوع المقبل.",
+        "fallback_reason": null,
+        "generation_instruction": "Arabic",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ar",
+        "result_mode": "extractive",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ar",
+        "result_mode": "guarded",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامج تبادل البذور واختار الزوار بذورًا للحدائق الصغيرة، وتنظم المكتبة ورشة مجانية عن زراعة الفاصوليا الأسبوع المقبل.",
+        "fallback_reason": null,
+        "generation_instruction": "Arabic",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "ar",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ar",
+        "result_mode": "extractive",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور. وتنظم المكتبة الأسبوع المقبل ورشة مجانية عن زراعة الفاصوليا.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ar",
+        "result_mode": "extractive",
+        "displayed": "افتتحت مكتبة الحي يوم السبت برنامجًا لتبادل البذور. وتنظم المكتبة الأسبوع المقبل ورشة مجانية عن زراعة الفاصوليا.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
+  },
+  {
+    "language": "ps",
+    "source": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ. خلکو د وړو باغچو لپاره تخمونه واخیستل. راتلونکې اوونۍ به د لوبیا د کرلو وړیا روزنیزه غونډه وي.",
+    "auto_detection": "ps",
+    "language_evidence": "ps",
+    "runs": [
+      {
+        "selection": "ps",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ps",
+        "result_mode": "extractive",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "ps",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ps",
+        "result_mode": "guarded",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ او راتلونکې اوونۍ به د لوبیا د کرلو وړیا روزنیزه غونډه وي.",
+        "fallback_reason": null,
+        "generation_instruction": "Pashto",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ps",
+        "result_mode": "extractive",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ.",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ps",
+        "result_mode": "guarded",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ او راتلونکې اوونۍ به د لوبیا د کرلو وړیا روزنیزه غونډه وي.",
+        "fallback_reason": null,
+        "generation_instruction": "Pashto",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "ps",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ps",
+        "result_mode": "extractive",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ. راتلونکې اوونۍ به د لوبیا د کرلو وړیا روزنیزه غونډه وي.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ps",
+        "result_mode": "extractive",
+        "displayed": "د کلي کتابتون د شنبې په ورځ د تخمونو د تبادلې پروګرام پیل کړ. راتلونکې اوونۍ به د لوبیا د کرلو وړیا روزنیزه غونډه وي.",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
+  },
+  {
+    "language": "ur",
+    "source": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا۔ لوگ اپنے چھوٹے باغیچوں کے لیے بیج لے گئے۔ اگلے ہفتے لوبیا اگانے کی مفت کلاس ہوگی۔",
+    "auto_detection": "ur",
+    "language_evidence": "ur",
+    "runs": [
+      {
+        "selection": "ur",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ur",
+        "result_mode": "extractive",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا۔",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "ur",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ur",
+        "result_mode": "guarded",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا اور لوگ اپنے چھوٹے باغیچوں کے لیے بیج لے گئے، جبکہ اگلے ہفتے لوبیا اگانے کی مفت کلاس ہوگی۔",
+        "fallback_reason": null,
+        "generation_instruction": "Urdu",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "auto",
+        "setting": "extractive",
+        "online": true,
+        "displayed_language": "ur",
+        "result_mode": "extractive",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا۔",
+        "fallback_reason": null,
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": true,
+        "displayed_language": "ur",
+        "result_mode": "guarded",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا اور لوگ اپنے چھوٹے باغیچوں کے لیے بیج لے گئے، جبکہ اگلے ہفتے لوبیا اگانے کی مفت کلاس ہوگی۔",
+        "fallback_reason": null,
+        "generation_instruction": "Urdu",
+        "verdict": {
+          "supported": true,
+          "evidence": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "selection": "ur",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ur",
+        "result_mode": "extractive",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا۔ لوگ اپنے چھوٹے باغیچوں کے لیے بیج لے گئے۔",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      },
+      {
+        "selection": "auto",
+        "setting": "guarded",
+        "online": false,
+        "displayed_language": "ur",
+        "result_mode": "extractive",
+        "displayed": "محلے کی لائبریری نے ہفتے کے روز بیجوں کے تبادلے کا آغاز کیا۔ لوگ اپنے چھوٹے باغیچوں کے لیے بیج لے گئے۔",
+        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
+        "generation_instruction": null,
+        "verdict": null
+      }
+    ]
   }
 ]

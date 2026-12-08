@@ -100,59 +100,67 @@ MULTILINGUAL_SMOKE_CASES = json.loads(
 )
 
 
-@pytest.mark.parametrize("case", MULTILINGUAL_SMOKE_CASES, ids=lambda c: c["language"])
-@pytest.mark.parametrize("mode", ["extractive", "guarded"])
-@pytest.mark.parametrize("auto", [False, True], ids=["manual", "auto"])
-def test_multilingual_app_smoke(case, mode, auto, monkeypatch):
-    """Pin Auto abstentions and exercise the app without a model dependency."""
+def _smoke_rows():
+    for case in MULTILINGUAL_SMOKE_CASES:
+        for run in case.get("runs", case.get("reference_runs", [])):
+            setting = run["setting"] if run["online"] else "offline"
+            yield pytest.param(
+                case, run,
+                id=f"{case['language']}-{run['selection']}-{setting}",
+            )
+
+
+@pytest.mark.parametrize(("case", "run"), list(_smoke_rows()))
+def test_multilingual_app_smoke(case, run, monkeypatch):
+    """Replay a captured live-model verdict and check the app's full routing."""
     source = case["source"]
-    selected = "auto" if auto else case["language"]
-    expected = case["auto_detection"] if auto else selected
     assert detect_language(source) == case["auto_detection"]
     assert language_evidence(source) == case["language_evidence"]
 
-    refs = []
+    instructions = []
+    reviews = []
+
+    def generate(text, length, language_name):
+        assert text == source
+        assert length == "short"
+        instructions.append(language_name)
+        return run["displayed"]
 
     def review(_prompt, payload):
-        numbered = json.loads(payload)["source"]
-        refs.extend(item["id"] for item in numbered)
-        return json.dumps({"supported": True, "evidence": refs})
+        reviews.append(json.loads(payload)["candidate"])
+        return json.dumps(run["verdict"])
 
-    monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
-    def generate(_text, _length, language_name):
-        recorded = next(
-            (
-                item for item in case.get("guarded_generation", [])
-                if item["selection"] == selected
-            ),
-            None,
-        )
-        if recorded:
-            assert language_name == recorded["instruction"]
-            return recorded["summary"]
-        if expected == "fa-prs":
-            assert language_name == "the same language as the source"
-        return source
-
+    if run["online"]:
+        monkeypatch.setattr(qwen, "count_tokens", lambda *_a, **_k: 40)
+    else:
+        monkeypatch.delenv(qwen.PORT_ENV, raising=False)
     monkeypatch.setattr(qwen, "generate_candidate", generate)
     monkeypatch.setattr(qwen, "review_candidate", review)
 
     app = app_testing.AppTest.from_file(APP).run()
     app.text_area(key="passage").set_value(source)
-    app.selectbox(key="language").select(selected)
-    app.selectbox(key="mode").select(mode)
+    app.selectbox(key="language").select(run["selection"])
+    app.selectbox(key="mode").select(run["setting"])
+    app.selectbox(key="length").select("short")
     app.button[1].click().run()
 
     assert not app.exception and not app.error
     result = app.session_state["result"][0]
-    assert result.language == expected
-    assert result.mode == mode
-    assert not result.fallback_reason
-    assert bool(refs) is (mode == "guarded")
+    assert result.language == run["displayed_language"]
+    assert result.mode == run["result_mode"]
+    assert result.text == run["displayed"]
+    assert result.fallback_reason == run["fallback_reason"]
     assert app.get("download_button")
-    if expected == "fa-prs":
+    if run["verdict"] is not None:
+        assert instructions == [run["generation_instruction"]]
+        assert reviews == [run["displayed"]]
+    else:
+        assert not instructions and not reviews
+    if result.language == "fa-prs":
         assert any("Auto suggests Persian / Dari." in c.value for c in app.caption)
         assert any(c.value.endswith("Persian / Dari") for c in app.caption)
+    if result.fallback_reason:
+        assert any(c.value.startswith("Extractive fallback") for c in app.caption)
 
 
 def test_mixed_script_family_abstention_still_produces_output():
@@ -165,31 +173,6 @@ def test_mixed_script_family_abstention_still_produces_output():
     assert app.session_state["result"][0].language is None
     assert any("Auto is uncertain." in caption.value for caption in app.caption)
     assert any(caption.value.endswith("Uncertain") for caption in app.caption)
-    assert app.get("download_button")
-
-
-
-@pytest.mark.parametrize(
-    "case",
-    [
-        case for case in MULTILINGUAL_SMOKE_CASES
-        if case["language"] in {"fa", "prs", "ar"}
-    ],
-    ids=lambda case: case["language"],
-)
-def test_shared_script_auto_keeps_label_on_model_fallback(case, monkeypatch):
-    monkeypatch.delenv(qwen.PORT_ENV, raising=False)
-    app = app_testing.AppTest.from_file(APP).run()
-    app.text_area(key="passage").set_value(case["source"])
-    app.selectbox(key="mode").select("guarded")
-    app.button[1].click().run()
-
-    assert not app.exception and not app.error
-    result = app.session_state["result"][0]
-    assert result.language == case["auto_detection"]
-    assert result.mode == "extractive"
-    assert qwen.PORT_ENV in result.fallback_reason
-    assert any(c.value.startswith("Extractive fallback") for c in app.caption)
     assert app.get("download_button")
 
 
