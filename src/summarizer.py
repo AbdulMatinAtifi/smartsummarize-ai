@@ -5,6 +5,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import pairwise
 from threading import Lock
 from time import perf_counter
 from typing import Any, Literal
@@ -22,6 +23,10 @@ TOKEN_BUDGETS = {"short": 32, "medium": 64, "detailed": 84}
 EXTRACTIVE_SENTENCES = {"short": 1, "medium": 2, "detailed": 3}
 
 _TERMS = re.compile(r"[\u3400-\u9fff\u3040-\u30ff]|[^\W_]+(?:[\u200c\u200d][^\W_]+)*")
+_ARABIC_LETTER = r"[\u0620-\u064a\u066e-\u06d3]"
+_PASHTO_DASH_END = re.compile(
+    rf"(?<={_ARABIC_LETTER})-{{1,2}}(?=[ \t]+{_ARABIC_LETTER}|$)"
+)
 _PASHTO_CONDITIONAL = re.compile(r"^که\s+[^،,]+[،,]\s*نو\s+\S")
 _PASHTO_DEMONSTRATIVES = {"دغه", "دغې", "دغو"}
 _load_lock = Lock()
@@ -78,11 +83,24 @@ def load_model() -> tuple[Any, Any, Any]:
         return _load_model()
 
 
+def _split_pashto_fallback(sentence: str) -> list[str]:
+    endings = [match.end() for match in _PASHTO_DASH_END.finditer(sentence)]
+    # Repeated attached dashes can serve as prose punctuation.
+    if len(endings) < 2:
+        return [sentence]
+    boundaries = [0, *endings]
+    if boundaries[-1] < len(sentence):
+        boundaries.append(len(sentence))
+    return [sentence[start:end].strip() for start, end in pairwise(boundaries)]
+
+
 def _extract(
     text: str, length: str, *,
     broaden_short: bool = False, language: str | None = None,
 ) -> str:
     sentences = split_sentences(text)
+    if broaden_short and length == "short" and language == "ps" and len(sentences) == 1:
+        sentences = _split_pashto_fallback(sentences[0])
 
     def terms(sentence: str) -> set[str]:
         unmarked = "".join(
