@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from src import qwen
+from src import factuality, qwen
 from src.factuality import check_summary
 from src.summarizer import summarize
 
@@ -177,3 +177,66 @@ def test_pashto_means_allows_equivalent_or_implicit_wording(source, claim):
         source, claim, lambda *_: '{"supported":true,"evidence":[1,2]}', language="ps"
     )
     assert result.supported
+
+
+
+@pytest.mark.parametrize("marker", ["وروسته", "نه پس", "څخه پس"])
+@pytest.mark.parametrize("language", ["ps", "auto"])
+def test_pashto_review_timing_is_private_and_literals_keep_original(
+    marker, language, monkeypatch
+):
+    source = "له تمرین څخه پس ازموینه پیل شوه."
+    candidate = f"له تمرین {marker} ازموینه پیل شوه."
+    normalized = "له تمرین وروسته ازموینه پیل شوه."
+    literal_checks = []
+    original_literal_check = factuality._unsupported_literal
+
+    def check_literals(text, summary, language):
+        literal_checks.append((text, summary))
+        return original_literal_check(text, summary, language)
+
+    def generate(text, *_args):
+        assert text == source
+        return candidate
+
+    def review(_prompt, payload):
+        assert json.loads(payload) == {
+            "source": [{"id": 1, "text": normalized}],
+            "candidate": normalized,
+        }
+        return '{"supported":true,"evidence":[1]}'
+
+    monkeypatch.setattr(factuality, "_unsupported_literal", check_literals)
+    monkeypatch.setattr(qwen, "count_tokens", lambda *args, **kwargs: 12)
+    monkeypatch.setattr(qwen, "generate_candidate", generate)
+    monkeypatch.setattr(qwen, "review_candidate", review)
+
+    result = summarize(source, length="short", language=language, mode="guarded")
+    assert result.mode == "guarded"
+    assert result.text == candidate
+    assert literal_checks == [(source, candidate), (source, candidate)]
+
+
+def test_pashto_review_timing_leaves_before_untouched():
+    source = "له ازموینې نه مخکې تمرین وشو."
+
+    def review(_prompt, payload):
+        assert json.loads(payload) == {
+            "source": [{"id": 1, "text": source}],
+            "candidate": source,
+        }
+        return '{"supported":true,"evidence":[1]}'
+
+    assert check_summary(source, source, review, language="ps").supported
+
+
+def test_unsupported_original_timing_stops_before_payload_normalization():
+    source = "تمرین وشو. ازموینه پیل شوه."
+    candidate = "له تمرین نه پس ازموینه پیل شوه."
+
+    def unexpected_review(*_args):
+        pytest.fail("The original timing claim must be checked before review.")
+
+    result = check_summary(source, candidate, unexpected_review, language="ps")
+    assert not result.supported
+    assert result.reason == "The summary introduced an unsupported Pashto timing link."
