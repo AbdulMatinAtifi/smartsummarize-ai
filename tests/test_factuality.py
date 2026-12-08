@@ -38,6 +38,19 @@ def test_gate_rejects_unusable_or_unsupported_evidence(verdict):
     assert not result.supported
 
 
+@pytest.mark.parametrize(("evidence", "logged"), [([1, 2], True), ([], False)])
+def test_rejected_verdict_logs_only_out_of_range_ids(evidence, logged, caplog):
+    source = "The park is closed."
+    result = check_summary(
+        source, source,
+        lambda *_: json.dumps({"supported": False, "evidence": evidence}),
+    )
+    assert result.reason == "The factuality check found an unsupported claim."
+    assert not result.supported
+    assert ("out-of-range evidence IDs [2]" in caplog.text) is logged
+    assert source not in caplog.text
+
+
 def test_evidence_must_contain_the_number_in_the_claim():
     source = "The council held 3 meetings. The bridge will close on Monday."
     claim = "The bridge will close for ۳ days."
