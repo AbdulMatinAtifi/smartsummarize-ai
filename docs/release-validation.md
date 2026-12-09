@@ -1,7 +1,8 @@
 # Release validation follow-up
 
-The v1.0.0 scope includes verified abstractive summarization. The app remains a
-private research preview while that requirement is open.
+Validation not executed; v1.0.0 makes no verified-abstractive claim.
+
+The results below are development checks for the local research preview.
 
 ## Extractive ranking
 
@@ -66,8 +67,8 @@ bridge closure and library hours in the challenge set. On the separate
 follow-up, it changed a planned Dari water shutoff to a past event, supplied
 rain as the cause of an Urdu train cancellation, and attributed an English
 pool closure to the board without support in the passage. The first Pashto
-pipe-repair result ran into the token limit. These failures keep the model
-out of the app and v1.0.0 on hold. [4B outputs](release-qwen-3.5-4b-results.json) ·
+pipe-repair result ran into the token limit. The preview offers the model in
+experimental Qwen Guarded mode. [4B outputs](release-qwen-3.5-4b-results.json) ·
 [Pinned quantized checkpoint](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523)
 
 A Pashto-language prompt recovered the Friday pipe-repair decision, but

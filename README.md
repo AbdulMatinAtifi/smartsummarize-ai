@@ -1,19 +1,26 @@
 # SmartSummarize AI
 
-**v1.0 local research preview** (package and Git tag `v0.1.0`).
+**v1.0 local research preview** (package version `1.0.0`).
 SmartSummarize is a Python 3.12 project for local multilingual summarization. The app includes seven sample passages,
 text statistics, and UTF-8 export.
 
-**Extractive** is the default and runs without a model. The source-checked Qwen
-mode and research-only mT5 mode are experimental. See the
-[status and release requirements](docs/status-and-release-gate.md).
+## Status and limits
 
-The release pilot exercised English, Persian, Pashto, Dari, Chinese, Arabic, and
-Urdu. The abstractive model introduced unsupported details in the pilot.
-Extractive mode returns source sentences and can miss the main point.
-See the [pilot results and release decision](docs/evaluation.md).
-The [release validation follow-up](docs/release-validation.md) tests less
-predictable sentence order and a separate abstractive checkpoint.
+- **Supported.** Extractive is the default and runs without a model. It returns
+  source sentences without adding facts, but it can miss the main point.
+- **Experimental.** Qwen Guarded is experimental in every language. When its
+  check fails, the app displays a labeled extractive fallback. The research-only
+  mT5 mode is also experimental.
+- **Evidence.** The quality evidence comes from small developer-run pilots
+  reviewed by an assistant. Native speakers did not review the pilot outputs.
+  The release makes no summary-quality claim for Persian, Dari, or Pashto.
+  [Pilot results](docs/evaluation.md) · [Development follow-up](docs/release-validation.md) ·
+  [Release requirements](docs/status-and-release-gate.md)
+- **Known limits.** The documented limits include non-English month names,
+  ordinals, spelled-out numbers above twelve, compressed negation, and
+  provisional handling of the Pashto weekday form `اتوار`.
+  [Pre-freeze review](docs/pre-freeze-review-v2.md) ·
+  [Weekday review](docs/final-weekday-review.md)
 
 ## Persian and Dari status
 

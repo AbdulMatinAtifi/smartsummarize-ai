@@ -2,7 +2,7 @@
 
 ## v1.0 local research preview
 
-The package and Git tag use `0.1.0` and `v0.1.0`, respectively.
+The package version is `1.0.0`.
 
 - Extractive is the default in the Python API and Streamlit app.
 - Qwen Guarded and mT5 are experimental research options. Qwen can fall back
