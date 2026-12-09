@@ -69,11 +69,12 @@ estimates and are omitted for Chinese and Japanese text.
 ## Research-only mT5 CPU engine
 
 Install the optional inference dependencies after activating the Python 3.12 environment.
-The first run downloads the pinned mT5 XL-Sum checkpoint to the Hugging Face
-cache. The local Windows cache measured about 4.66 GB in total after a
-successful mT5 run. It held both PyTorch and safetensors weight files, so a
-fresh cache may use less. Subsequent runs can use the cache offline. Keep
-the checkpoint outside the Git repository.
+mT5 inference uses `pytorch_model.bin` from the pinned XL-Sum revision
+(about 2.33 GB for the weights). The Windows development cache measured about
+4.66 GB in total. It included a separate safetensors conversion under
+`refs/pr/7`, which the app does not load for inference. Transformers can cache
+a conversion during an online load. Subsequent runs can use the pinned files
+offline. Keep the cache outside the Git repository.
 
 The following commands work in Bash and PowerShell.
 
