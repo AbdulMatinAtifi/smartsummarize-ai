@@ -1,5 +1,9 @@
 # SmartSummarize AI
 
+[Watch the 1-minute demo (MP4)](https://github.com/AbdulMatinAtifi/smartsummarize-ai/releases/download/v1.0.0/smartsummarize-v1.0.0-demo.mp4)
+
+![Animated preview showing summary lengths, Urdu output, and the labeled Qwen fallback](docs/screenshots/smartsummarize-demo.gif)
+
 **v1.0 local research preview** (package version `1.0.0`).
 SmartSummarize is a Python 3.12 project for local multilingual summarization. The app includes seven sample passages,
 text statistics, and UTF-8 export.
