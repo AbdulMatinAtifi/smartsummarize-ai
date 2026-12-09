@@ -16,8 +16,8 @@ and mode that pass the release gate.
 |---|---|---|---|---|---|
 | English | en | No independent audit | Smoke only | None | None |
 | Pashto | ps | Development audit of weekdays, cause, timing and when/if | Extensive constructed probes | One Kandahar packet, five development rows. Earlier AI assessments excluded. | None |
-| Persian | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | None | None |
-| Dari | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | None | None |
+| Persian | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Tehran [development questionnaire](persian-dari-native-questionnaires.md) | None |
+| Dari | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Kabul [development questionnaire](persian-dari-native-questionnaires.md) | None |
 | Arabic | ar | No independent audit | Smoke only | None | None |
 | Urdu | ur | No independent audit | Smoke only | None | None |
 | Chinese | zh | No independent audit | Smoke only | None | None |
@@ -43,14 +43,16 @@ unconfigured. It measures repeatability on those samples.
 ### All languages
 
 - On ambiguous Persian and Dari text, Auto can return `fa-prs` and instruct
-  Qwen to use the same language as the source. «تخم», «باشندگان» and «دربارۀ»
-  remain candidate variety cues pending independent Dari review.
+  Qwen to use the same language as the source. The Tehran and Kabul reviewers
+  agree on «باشندگان» as a candidate Dari cue and disagree on «تخم» and
+  «دربارۀ». Keep all three out of single-word variety decisions.
 - The production Qwen reviewer runs with thinking off and returns no explanation
   field. Out-of-range evidence IDs are counted for diagnostics and do not change
   rejection policy.
-- In the smoke cases, Chinese changed an action into an option, and Dari used
-  «در مورد» in place of «دربارۀ». The verifier accepted these; native review
-  is pending.
+- In the Chinese smoke case, the summary changed an action into an option.
+  Native review is pending. Both questionnaire reviewers found «در مورد»
+  meaning-preserving in the Dari smoke example. The shift from «باشندگان»
+  to «ساکنان» still needs an in-context review.
 
 ## Release gate (per language variety and mode)
 

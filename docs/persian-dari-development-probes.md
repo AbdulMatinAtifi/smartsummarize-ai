@@ -11,6 +11,6 @@ Each group covered a weekday, a cause, and event order. Both changed weekdays st
 
 The literal matcher recognizes Friday in a weekday frame. It also reads the name «جمعه خان» as a weekday in these two languages. The standalone cause matcher recognizes comparative «چون» in «او چون شیر جنگید» as a causal marker, while «همچون» did not match. Persian and Dari timing rewrites and reversals both reach the verifier on the tested examples.
 
-The Dari library sample contains «تخم», «باشندگان» and «دربارۀ». Both library samples still return the shared Auto label. «تخم» in «تخم پرندگان» is an example of why the word alone is not a variety label. Keep all three as candidate cues until reviewed by a native Dari reader.
+The Dari library sample contains «تخم», «باشندگان» and «دربارۀ». Both library samples still return the shared Auto label. «تخم» in «تخم پرندگان» is an example of why the word alone is not a variety label. Record their variety judgments separately. The [native questionnaires](persian-dari-native-questionnaires.md) support «باشندگان» as a candidate but record disagreement on «تخم» and «دربارۀ».
 
 [Release status and validation gate](status-and-release-gate.md)
