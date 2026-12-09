@@ -1,12 +1,24 @@
 # SmartSummarize AI
 
-[Watch the 1-minute demo (MP4)](https://github.com/AbdulMatinAtifi/smartsummarize-ai/releases/download/v1.0.0/smartsummarize-v1.0.0-demo.mp4)
+![SmartSummarize AI overview. An experimental source check leads to a labeled extractive fallback when it fails.](docs/screenshots/smartsummarize-overview.png)
+
+**A local research preview by [Abdul Matin Atifi](https://github.com/AbdulMatinAtifi).** SmartSummarize compares an extractive baseline with experimental source-checked generation in seven languages, including Pashto, Dari, and Persian.
+
+[Watch the 1-minute demo (MP4)](https://github.com/AbdulMatinAtifi/smartsummarize-ai/releases/download/v1.0.0/smartsummarize-v1.0.0-demo.mp4) · [Run it locally](#installation) · [See the evidence](docs/evaluation.md) · [Read the validation plan](docs/independent-validation.md)
+
+## Research focus
+
+When a generated summary cannot be supported by its source, the app shows a labeled extractive fallback. That gives reviewers three measures to report separately. Reviewers can record factuality, fallback frequency, and main-point coverage.
+
+| What to inspect | Where to start |
+| --- | --- |
+| How source checks and fallbacks work | [Factuality gate](docs/factuality-gate.md) |
+| What the development pilots found | [Evaluation results](docs/evaluation.md) |
+| What still needs independent evidence | [Status by language](docs/status-and-release-gate.md) and [v1.1 roadmap](docs/roadmap.md) |
+
+**v1.0.0 local research preview.** Extractive is supported. Qwen Guarded is experimental in every language. Independent release validation is pending.
 
 ![Animated preview showing summary lengths, Urdu output, and the labeled Qwen fallback](docs/screenshots/smartsummarize-demo.gif)
-
-**v1.0 local research preview** (package version `1.0.0`).
-SmartSummarize is a Python 3.12 project for local multilingual summarization. The app includes seven sample passages,
-text statistics, and UTF-8 export.
 
 ## Status and limits
 
