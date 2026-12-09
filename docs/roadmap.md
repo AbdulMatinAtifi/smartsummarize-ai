@@ -7,17 +7,18 @@ The package and Git tag use `0.1.0` and `v0.1.0`, respectively.
 - Extractive is the default in the Python API and Streamlit app.
 - Qwen Guarded and mT5 are experimental research options. Qwen can fall back
   to extractive output when its local server is unavailable.
-- The app offers manual Persian and Dari selection. Use it for both varieties
-  while Auto detection remains provisional.
+- Auto asks the user to choose Persian or Dari when detection returns `fa`,
+  `prs`, or `fa-prs`. Persian and Dari detection has not been validated.
+- Experimental mT5 treats the shared Persian / Dari output label as compatible
+  with either manual selection. Unknown languages and mismatches still warn.
 - The preview includes the offline checks, development smoke fixtures, and
   the [release validation requirements](status-and-release-gate.md).
 
-Windows release checks with Python 3.12: 594 tests passed, 76 skipped.
-Ruff passed.
+Windows release checks with Python 3.12 passed with 616 tests passing and
+77 skipped. Ruff passed.
 
 ## v1.1 plans
 
-- Require manual selection for Persian and Dari. Preserve the other Auto routes.
 - Re-run the existing Iranian Persian and Dari reviewer checks. Recruit one new
   native Iranian Persian reviewer and one new native Dari reviewer.
 - Add a detector cue only after at least two independent reviewers of the same

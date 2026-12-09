@@ -7,7 +7,13 @@ from pathlib import Path
 
 import streamlit as st
 
-from src.languages import LANGUAGES, detect_language, language_info
+from src.languages import (
+    LANGUAGES,
+    MANUAL_ONLY,
+    MANUAL_ONLY_ERROR,
+    detect_language,
+    language_info,
+)
 from src.metrics import character_reduction, count_text
 from src.preprocessing import encode_text_export, validate_text
 from src.summarizer import InferenceError, ModelUnavailableError, summarize
@@ -50,6 +56,9 @@ def generate_summary(passage: str, length: str, language: str, mode: str) -> Non
     clear_result()
     try:
         text = validate_text(passage)
+        if language == "auto" and detect_language(text) in MANUAL_ONLY:
+            st.error(MANUAL_ONLY_ERROR)
+            return
         with st.spinner("Generating summary…"):
             result = summarize(text, length=length, language=language, mode=mode)
     except (ValueError, InferenceError, ModelUnavailableError) as error:
@@ -138,7 +147,11 @@ def main() -> None:
     )
     if language == "auto" and passage.strip():
         guess = detect_language(passage)
-        if guess is None:
+        if guess in MANUAL_ONLY:
+            st.caption(
+                "This looks like Persian or Dari. Please choose the language manually."
+            )
+        elif guess is None:
             st.caption("Auto is uncertain. You can select a language manually.")
         else:
             st.caption(f"Auto suggests {language_label(guess)}.")

@@ -18,7 +18,8 @@ predictable sentence order and a separate abstractive checkpoint.
 ## Persian and Dari status
 
 Dari is experimental. Persian and Dari detection has not been validated.
-Choose Persian or Dari in the Language menu for either variety.
+When Auto detects Persian, Dari, or their shared label, it asks you to choose
+Persian or Dari in the Language menu before generating a summary.
 
 ## Installation
 

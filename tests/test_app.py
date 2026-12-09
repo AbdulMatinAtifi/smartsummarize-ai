@@ -117,6 +117,25 @@ def test_multilingual_app_smoke(case, run, monkeypatch):
     assert detect_language(source) == case["auto_detection"]
     assert language_evidence(source) == case["language_evidence"]
 
+    if "error" in run:
+        def unexpected_summarize(*_args, **_kwargs):
+            pytest.fail("The app must stop before calling summarize.")
+
+        monkeypatch.setattr(summarizer, "summarize", unexpected_summarize)
+        app = app_testing.AppTest.from_file(APP).run()
+        app.text_area(key="passage").set_value(source)
+        app.selectbox(key="mode").select(run["setting"])
+        app.button[1].click().run()
+
+        assert not app.exception
+        assert app.error[0].value == run["error"]
+        caption = (
+            "This looks like Persian or Dari. Please choose the language manually."
+        )
+        assert any(c.value == caption for c in app.caption)
+        assert not app.header and not app.get("download_button")
+        return
+
     instructions = []
     reviews = []
 
@@ -156,9 +175,6 @@ def test_multilingual_app_smoke(case, run, monkeypatch):
         assert reviews == [run["displayed"]]
     else:
         assert not instructions and not reviews
-    if result.language == "fa-prs":
-        assert any("Auto suggests Persian / Dari." in c.value for c in app.caption)
-        assert any(c.value.endswith("Persian / Dari") for c in app.caption)
     if result.fallback_reason:
         assert any(c.value.startswith("Extractive fallback") for c in app.caption)
 
@@ -180,8 +196,15 @@ def test_mixed_script_family_abstention_still_produces_output():
 @pytest.mark.skipif(
     not os.environ.get(qwen.PORT_ENV), reason="Requires a local Qwen server"
 )
-def test_live_persian_manual_and_auto_agree(monkeypatch):
-    case = next(case for case in MULTILINGUAL_SMOKE_CASES if case["language"] == "fa")
+@pytest.mark.parametrize("language", ["fa", "prs"])
+def test_live_manual_persian_and_dari(language, monkeypatch):
+    case = next(
+        case for case in MULTILINGUAL_SMOKE_CASES if case["language"] == language
+    )
+    manual = next(
+        run for run in case["runs"]
+        if run["selection"] == language and run["verdict"] is not None
+    )
     generate = qwen.generate_candidate
     instructions = []
 
@@ -190,19 +213,12 @@ def test_live_persian_manual_and_auto_agree(monkeypatch):
         return generate(text, length, language_name)
 
     monkeypatch.setattr(qwen, "generate_candidate", record_language)
-    summaries = [
-        summarizer.summarize(
-            case["source"], length="short", language=row["selection"], mode="guarded"
-        )
-        for row in case["guarded_generation"]
-    ]
-    assert instructions == [row["instruction"] for row in case["guarded_generation"]]
-    assert [s.language for s in summaries] == [
-        row["displayed_language"] for row in case["guarded_generation"]
-    ]
-    assert all(s.mode == "guarded" for s in summaries)
-    assert summaries[0].text == summaries[1].text
-
+    summary = summarizer.summarize(
+        case["source"], length="short", language=language, mode="guarded"
+    )
+    assert instructions == [manual["generation_instruction"]]
+    assert summary.language == language
+    assert summary.mode == "guarded"
 
 
 @pytest.mark.parametrize("language", ["ps", "auto"])

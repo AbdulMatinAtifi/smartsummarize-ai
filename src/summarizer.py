@@ -13,7 +13,13 @@ from unicodedata import category, name
 
 from src import qwen
 from src.factuality import check_summary
-from src.languages import LANGUAGES, PERSIAN_DARI, detect_language
+from src.languages import (
+    LANGUAGES,
+    MANUAL_ONLY,
+    MANUAL_ONLY_ERROR,
+    PERSIAN_DARI,
+    detect_language,
+)
 from src.preprocessing import split_sentences, validate_text
 
 MODEL_ID = "csebuetnlp/mT5_multilingual_XLSum"
@@ -180,8 +186,6 @@ def _summarize_guarded(
 
     try:
         language_name = LANGUAGES[language].name if language in LANGUAGES else None
-        if language == PERSIAN_DARI:
-            language_name = "the same language as the source"
         candidate = validate_text(qwen.generate_candidate(text, length, language_name))
         source_scripts = _script_profile(text)
         candidate_scripts = _script_profile(candidate)
@@ -219,13 +223,11 @@ def summarize(
         raise ValueError("Choose a registered summarization mode.")
 
     selected = detect_language(text) if language == "auto" else language
+    if language == "auto" and selected in MANUAL_ONLY:
+        raise ValueError(MANUAL_ONLY_ERROR)
     warnings = []
     if selected is None:
         warnings.append("Source language is uncertain. Select it manually if known.")
-    elif selected == PERSIAN_DARI:
-        warnings.append(
-            "Auto could not distinguish Persian from Dari. Select either manually."
-        )
     elif selected == "prs":
         warnings.append("Dari is experimental. Review the summary before using it.")
 
@@ -268,12 +270,13 @@ def summarize(
     source_scripts = _script_profile(text)
     output_scripts = _script_profile(summary)
     output_language = detect_language(summary)
+    family_match = output_language == PERSIAN_DARI and selected in MANUAL_ONLY
     warnings.append("Check the summary against the source for unsupported details.")
     if source_scripts and output_scripts and source_scripts.isdisjoint(output_scripts):
         warnings.append(
             "The summary uses a different script. Review it or use extractive mode."
         )
-    elif selected is None or selected != output_language:
+    elif not family_match and (selected is None or selected != output_language):
         warnings.append("The summary language is uncertain. Review the result.")
     return Summary(
         summary, mode, selected, input_tokens, output_tokens, elapsed, tuple(warnings),

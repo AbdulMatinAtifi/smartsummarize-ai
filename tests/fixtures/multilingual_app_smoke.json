@@ -92,20 +92,6 @@
     "source": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد. بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند. هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود.",
     "auto_detection": "fa-prs",
     "language_evidence": "fa",
-    "guarded_generation": [
-      {
-        "selection": "fa",
-        "instruction": "Persian",
-        "displayed_language": "fa",
-        "summary": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود."
-      },
-      {
-        "selection": "auto",
-        "instruction": "the same language as the source",
-        "displayed_language": "fa-prs",
-        "summary": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود."
-      }
-    ],
     "runs": [
       {
         "selection": "fa",
@@ -140,30 +126,13 @@
         "selection": "auto",
         "setting": "extractive",
         "online": true,
-        "displayed_language": "fa-prs",
-        "result_mode": "extractive",
-        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد.",
-        "fallback_reason": null,
-        "generation_instruction": null,
-        "verdict": null
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       },
       {
         "selection": "auto",
         "setting": "guarded",
         "online": true,
-        "displayed_language": "fa-prs",
-        "result_mode": "guarded",
-        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد و بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند، در حالی که هفتهٔ آینده کارگاه رایگان کاشت لوبیا برگزار می‌شود.",
-        "fallback_reason": null,
-        "generation_instruction": "the same language as the source",
-        "verdict": {
-          "supported": true,
-          "evidence": [
-            1,
-            2,
-            3
-          ]
-        }
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       },
       {
         "selection": "fa",
@@ -180,12 +149,7 @@
         "selection": "auto",
         "setting": "guarded",
         "online": false,
-        "displayed_language": "fa-prs",
-        "result_mode": "extractive",
-        "displayed": "کتابخانهٔ محله روز شنبه برنامهٔ تبادل بذر را آغاز کرد. بازدیدکنندگان بذرهای مناسب باغچه‌های کوچک را با خود بردند.",
-        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
-        "generation_instruction": null,
-        "verdict": null
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       }
     ]
   },
@@ -228,30 +192,13 @@
         "selection": "auto",
         "setting": "extractive",
         "online": true,
-        "displayed_language": "fa-prs",
-        "result_mode": "extractive",
-        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد.",
-        "fallback_reason": null,
-        "generation_instruction": null,
-        "verdict": null
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       },
       {
         "selection": "auto",
         "setting": "guarded",
         "online": true,
-        "displayed_language": "fa-prs",
-        "result_mode": "guarded",
-        "displayed": "کتابخانه محل روز شنبه برنامه تبادل تخم را آغاز کرد و ساکنان برای باغچه‌های خود تخم برداشتند و هفته آینده یک کارگاه رایگان در مورد کشت لوبیا برگزار می‌شود.",
-        "fallback_reason": null,
-        "generation_instruction": "the same language as the source",
-        "verdict": {
-          "supported": true,
-          "evidence": [
-            1,
-            2,
-            3
-          ]
-        }
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       },
       {
         "selection": "prs",
@@ -268,12 +215,7 @@
         "selection": "auto",
         "setting": "guarded",
         "online": false,
-        "displayed_language": "fa-prs",
-        "result_mode": "extractive",
-        "displayed": "کتابخانۀ محل روز شنبه برنامۀ تبادلۀ تخم را آغاز کرد. هفتۀ آینده یک کارگاه رایگان دربارۀ کشت لوبیا برگزار می‌شود.",
-        "fallback_reason": "Set SMARTSUMMARIZE_QWEN_PORT to the port of the local Qwen server.",
-        "generation_instruction": null,
-        "verdict": null
+        "error": "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
       }
     ]
   },

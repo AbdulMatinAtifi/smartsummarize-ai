@@ -15,6 +15,11 @@ class Language:
 
 
 PERSIAN_DARI = "fa-prs"
+# The detector can return the family label as well as an individual code.
+MANUAL_ONLY = frozenset({"fa", "prs", PERSIAN_DARI})
+MANUAL_ONLY_ERROR = (
+    "Auto cannot tell Persian from Dari. Choose Persian or Dari in the Language menu."
+)
 _PASHTO_LETTERS = "ټډړږښڅځڼ"
 _NON_ARABIC_LETTERS = "پچژگ"
 _URDU_LETTERS = "ےںہھ"
@@ -79,7 +84,7 @@ _LANGUAGE_CUES = {
     "es": {"los", "las", "una", "para", "que", "está", "será", "con", "del"},
     "tr": {"bir", "için", "ve", "ile", "olarak", "değil", "olacak"},
     "fa": {"است", "شود", "کرد", "خواهد", "شهرداری", "اتوبوس", "خیابان", "مسافران"},
-    "prs": {"شاروالی", "موتر", "سرک", "دواخانه", "مکتب", "شفاخانه", "چاشت", "بس"},
+    "prs": {"شاروالی", "موتر", "سرک", "دواخانه", "مکتب", "شفاخانه", "چاشت"},
     "ur": {"اور", "ہے", "ہیں", "میں", "نے", "کے", "کی", "ہوگا", "جاتا", "لیے"},
     "ps": {"د", "په", "به", "چې", "له", "تر", "لپاره", "غونډه", "ورځ"},
     "ar": {"التي", "الذي", "في", "من", "على", "إلى", "سوف", "أعلنت", "يوم"},

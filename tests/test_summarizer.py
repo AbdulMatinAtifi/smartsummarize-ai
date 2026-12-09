@@ -7,6 +7,7 @@ import pytest
 
 from src import summarizer
 from src.languages import (
+    MANUAL_ONLY_ERROR,
     PERSIAN_DARI,
     _arabic_forms,
     detect_language,
@@ -84,6 +85,53 @@ def test_supplied_shared_script_cases(case):
             "form": form,
             "persian_letters": sum(char in "پچژگ" for char in text),
         }
+
+
+APP_SAMPLES = json.loads(
+    (Path(__file__).resolve().parents[1] / "examples" / "sample_texts.json")
+    .read_text(encoding="utf-8")
+)
+
+
+@pytest.mark.parametrize("code", ["fa", "prs"])
+@pytest.mark.parametrize("mode", ["extractive", "guarded", "abstractive"])
+def test_summarize_requires_manual_selection_for_persian_or_dari(code, mode):
+    text = APP_SAMPLES[code]
+    assert detect_language(text) == "fa-prs"
+    with pytest.raises(ValueError) as error:
+        summarizer.summarize(text, language="auto", mode=mode)
+    assert str(error.value) == (
+        "Auto cannot tell Persian from Dari. "
+        "Choose Persian or Dari in the Language menu."
+    )
+
+
+@pytest.mark.parametrize("detected", ["fa", "prs"])
+def test_auto_rejects_individual_manual_only_codes(detected, monkeypatch):
+    monkeypatch.setattr(summarizer, "detect_language", lambda _text: detected)
+    with pytest.raises(ValueError) as error:
+        summarizer.summarize(APP_SAMPLES[detected], language="auto")
+    assert str(error.value) == MANUAL_ONLY_ERROR
+
+
+@pytest.mark.parametrize("code", ["fa", "prs"])
+def test_manual_persian_or_dari_still_summarizes_extractive(code):
+    text = APP_SAMPLES[code]
+    result = summarizer.summarize(
+        text, language=code, length="short", mode="extractive"
+    )
+    assert result.language == code and result.mode == "extractive"
+    assert result.text and result.text in text
+
+
+@pytest.mark.parametrize("code", ["en", "zh", "ar", "ur", "ps"])
+def test_other_auto_samples_still_match_manual_extractive(code):
+    text = APP_SAMPLES[code]
+    auto = summarizer.summarize(text, language="auto", length="short")
+    manual = summarizer.summarize(text, language=code, length="short")
+    assert auto.language == manual.language == code
+    assert auto.mode == manual.mode == "extractive"
+    assert auto.text == manual.text
 
 
 def test_extract_is_explicit_and_keeps_source_order(monkeypatch):
@@ -205,6 +253,44 @@ def test_output_script_change_warns(monkeypatch):
     )
     assert result.language == "fa"
     assert any("different script" in warning for warning in result.warnings)
+
+
+@pytest.mark.parametrize("language", ["fa", "prs"])
+@pytest.mark.parametrize("detected", ["fa-prs", "ar", None])
+def test_abstractive_manual_persian_dari_language_warning(
+    language, detected, monkeypatch
+):
+    output = {
+        "fa-prs": APP_SAMPLES[language],
+        "ar": APP_SAMPLES["ar"],
+        None: "کتابخانه باز شد.",
+    }[detected]
+    assert detect_language(output) == detected
+    class Tokenizer:
+        def __call__(self, _text, **_options):
+            return {"input_ids": SimpleNamespace(shape=(1, 40))}
+
+        def decode(self, _tokens, **_options):
+            return output
+
+        def encode(self, _text, **_options):
+            return [1, 2]
+
+    model = SimpleNamespace(generate=lambda **_options: [[1, 2]])
+    torch = SimpleNamespace(inference_mode=nullcontext)
+    monkeypatch.setattr(summarizer, "load_model", lambda: (Tokenizer(), model, torch))
+
+    result = summarizer.summarize(
+        APP_SAMPLES[language], language=language, mode="abstractive"
+    )
+    assert result.language == language
+    warning = "The summary language is uncertain. Review the result."
+    assert (warning in result.warnings) is (detected != "fa-prs")
+    assert any("unsupported details" in warning for warning in result.warnings)
+
+
+def test_bus_is_not_an_independent_dari_cue():
+    assert language_evidence("بس موتر رسید.") is None
 
 
 def test_default_library_mode_does_not_load_research_mt5(monkeypatch):
