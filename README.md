@@ -1,12 +1,12 @@
 # SmartSummarize AI
 
-A Python 3.12 project for local multilingual summarization. The project includes a
-language registry, Unicode validation, text statistics, UTF-8 export, seven original
-sample passages, and a CPU summarization engine. This is a local research preview.
-Dari is experimental.
+**v1.0 local research preview** (package and Git tag `v0.1.0`).
+SmartSummarize is a Python 3.12 project for local multilingual summarization. The app includes seven sample passages,
+text statistics, and UTF-8 export.
 
-**Status:** Guarded mode is experimental and development-tested, not validated.
-See [docs/status-and-release-gate.md](docs/status-and-release-gate.md).
+**Extractive** is the default and runs without a model. The source-checked Qwen
+mode and research-only mT5 mode are experimental. See the
+[status and release requirements](docs/status-and-release-gate.md).
 
 The release pilot exercised English, Persian, Pashto, Dari, Chinese, Arabic, and
 Urdu. The abstractive model introduced unsupported details in the pilot.
@@ -15,28 +15,69 @@ See the [pilot results and release decision](docs/evaluation.md).
 The [release validation follow-up](docs/release-validation.md) tests less
 predictable sentence order and a separate abstractive checkpoint.
 
+## Persian and Dari status
+
+Dari is experimental. Persian and Dari detection has not been validated.
+Choose Persian or Dari in the Language menu for either variety.
+
+## Installation
+
+Use Python 3.12. Run the commands below from the repository root.
+
+Tested on Windows. Linux and macOS app runs are untested.
+
+| Use | Install | Runtime |
+|---|---|---|
+| Extractive Python API | No additional packages | Standard library, no model |
+| Local app | `python -m pip install -r requirements-ui.txt` | Streamlit, Extractive by default |
+| Development and UI tests | `python -m pip install -r requirements-dev.txt -r requirements-ui.txt` | pytest, Ruff, and Streamlit |
+| Experimental Qwen in the app | Install the local app, then follow [Qwen setup](docs/factuality-gate.md) | Separate local llama.cpp server and pinned model |
+| Experimental mT5 | `python -m pip install -r requirements-model.txt` | CPU PyTorch and a pinned checkpoint for non-commercial research |
+
+### Bash
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-ui.txt
+python -m streamlit run app.py
+```
+
+### PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-ui.txt
+python -m streamlit run app.py
+```
+
 ## Verify the foundation
 
-With Python 3.12 and an activated virtual environment, run from the repository root:
+With the virtual environment active, the same commands work in Bash and PowerShell.
 
 ```console
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt -r requirements-ui.txt
 python -m pytest
 python -m ruff check .
 ```
 
-Checks run offline after installing the development tools. Character counts use Unicode
-code points and include whitespace. Word counts are whitespace-based estimates and
-are omitted for Chinese and Japanese text.
+Checks run offline after installing the development tools. Character counts use
+Unicode code points and include whitespace. Word counts are whitespace-based
+estimates and are omitted for Chinese and Japanese text.
 
 ## Research-only mT5 CPU engine
 
 Install the optional inference dependencies after activating the Python 3.12 environment.
-The first run downloads the pinned mT5 XL-Sum checkpoint (about 2.33 GB) to the
-Hugging Face cache. Subsequent runs can use the cache offline. Keep the checkpoint
-outside the Git repository.
+The first run downloads the pinned mT5 XL-Sum checkpoint to the Hugging Face
+cache. The local Windows cache measured about 4.66 GB in total after a
+successful mT5 run. It held both PyTorch and safetensors weight files, so a
+fresh cache may use less. Subsequent runs can use the cache offline. Keep
+the checkpoint outside the Git repository.
 
-```powershell
+The following commands work in Bash and PowerShell.
+
+```console
 python -m pip install -r requirements-model.txt
 python -c "from src.summarizer import summarize; print(summarize('The library opened a seed exchange on Saturday. Visitors brought labeled envelopes and took seeds for small gardens.', language='en', length='short', mode='abstractive').text)"
 ```
@@ -50,6 +91,14 @@ Check abstractive results for unsupported details, especially with short passage
 
 With the development and inference dependencies installed, run the opt-in smoke test.
 
+Bash
+
+```bash
+SMARTSUMMARIZE_REAL_MODEL=1 python -m pytest -q -s tests/test_real_model.py
+```
+
+PowerShell
+
 ```powershell
 $env:SMARTSUMMARIZE_REAL_MODEL = '1'
 python -m pytest -q -s tests/test_real_model.py
@@ -61,18 +110,28 @@ Remove-Item Env:SMARTSUMMARIZE_REAL_MODEL
 The local Streamlit interface keeps the current passage and summary in browser-session
 state for reruns. The app does not write submitted text to disk.
 
-```powershell
-python -m pip install -r requirements-ui.txt
-streamlit run app.py
+Load a sample or paste a passage, choose a length, and select **Generate**.
+Results include the generation mode, warnings, statistics, and a UTF-8 TXT
+download. To enable mT5 in the app after installing the model dependencies,
+start Streamlit with the research opt-in.
+
+Bash
+
+```bash
+SMARTSUMMARIZE_ENABLE_RESEARCH_MT5=1 python -m streamlit run app.py
 ```
 
-Load a sample or paste a passage, choose a length, and select **Generate**.
-**Extractive** is the preview default and runs without model dependencies.
-For non-commercial mT5 research, install `requirements-model.txt` and opt in
-with `$env:SMARTSUMMARIZE_ENABLE_RESEARCH_MT5 = "1"` before starting Streamlit.
-Results include the generation mode, warnings, statistics, and a UTF-8 TXT download. To run the interface tests, also install `requirements-dev.txt`.
+PowerShell
+
+```powershell
+$env:SMARTSUMMARIZE_ENABLE_RESEARCH_MT5 = '1'
+python -m streamlit run app.py
+Remove-Item Env:SMARTSUMMARIZE_ENABLE_RESEARCH_MT5
+```
 
 The experimental source-checked Qwen option uses a separate local server.
+If the server is unconfigured or unreachable, pressing **Generate** in Guarded
+mode shows an **Extractive fallback** summary and a warning about the server.
 See [setup and factuality checks](docs/factuality-gate.md) and the
 [blind-pilot release decision](docs/blind-factuality-report.md). The
 [recovery check](docs/recovery-factuality-report.md) covers Pashto completion and fallback coverage.
@@ -91,7 +150,14 @@ and the [pinned model card](https://huggingface.co/csebuetnlp/mT5_multilingual_X
 
 ## Delivery phases
 
-1. Project foundation and offline tests
-2. Multilingual summarization engine and CPU smoke tests
-3. Streamlit interface and multilingual UI checks
-4. Evaluation, documentation, CI, and release checks
+| Phase | Status in the preview |
+|---|---|
+| 1. Project foundation | Done |
+| 2. Multilingual summarization | Done |
+| 3. Streamlit interface | Done |
+| 4. Evaluation and release checks | In progress |
+
+Preview documentation and offline checks are in place. Phase 4 remains open for
+independent language validation.
+
+[Known limits and next steps](docs/roadmap.md)

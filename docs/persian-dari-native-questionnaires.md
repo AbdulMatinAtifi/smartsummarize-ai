@@ -37,5 +37,18 @@ either word alone insufficient for classification. The questionnaires did not
 assess «باشندگان» → «ساکنان» in the displayed summary. Keep the Persian / Dari
 Auto label and leave the production rules in place.
 
+## Part 4 variety disagreements
+
+Raw variety labels from the two questionnaires.
+
+| Term | Tehran | Kabul |
+|---|---|---|
+| «تخم» | BOTH | DARI |
+| «بذر» | BOTH | PERSIAN |
+| «دربارۀ» | BOTH | DARI |
+| «موتر» | DARI | BOTH |
+| «خیابان» | BOTH | PERSIAN |
+| «بیمارستان» | BOTH | PERSIAN |
+
 [Development probes](persian-dari-development-probes.md) ·
 [Release status and validation gate](status-and-release-gate.md)

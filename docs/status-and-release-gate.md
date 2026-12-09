@@ -12,19 +12,19 @@ and mode that pass the release gate.
 
 ## Status by language
 
-| Language | Auto label on smoke sample | Rules audited | Verifier probed | Native review | Release evidence |
+| Language | Detector on smoke sample | Rules audited | Verifier probed | Native review | Release status |
 |---|---|---|---|---|---|
-| English | en | No independent audit | Smoke only | None | None |
-| Pashto | ps | Development audit of weekdays, cause, timing and when/if | Extensive constructed probes | One Kandahar packet, five development rows. Earlier AI assessments excluded. | None |
-| Persian | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Tehran [development questionnaire](persian-dari-native-questionnaires.md) | None |
-| Dari | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Kabul [development questionnaire](persian-dari-native-questionnaires.md) | None |
-| Arabic | ar | No independent audit | Smoke only | None | None |
-| Urdu | ur | No independent audit | Smoke only | None | None |
-| Chinese | zh | No independent audit | Smoke only | None | None |
+| English | en | No independent audit | Smoke only | None | Provisional |
+| Pashto | ps | Development audit of weekdays, cause, timing and when/if | Extensive constructed probes | One Kandahar packet, five development rows. Earlier AI assessments excluded. | Provisional |
+| Persian | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Tehran [development questionnaire](persian-dari-native-questionnaires.md) | Provisional |
+| Dari | fa-prs | Initial weekday, cause and timing checks | Smoke and [initial constructed pairs](persian-dari-development-probes.md) | One Kabul [development questionnaire](persian-dari-native-questionnaires.md) | Provisional |
+| Arabic | ar | No independent audit | Smoke only | None | Provisional |
+| Urdu | ur | No independent audit | Smoke only | None | Provisional |
+| Chinese | zh | No independent audit | Smoke only | None | Provisional |
 
 The [smoke fixture](../tests/fixtures/multilingual_app_smoke.json) freezes one
-source per language across Manual and Auto, including Guarded fallback with Qwen
-unconfigured. It measures repeatability on those samples.
+source per language across Manual and Auto, including Guarded fallback with
+Qwen unconfigured. It measures repeatability on those samples.
 
 ## Known issues
 
@@ -42,9 +42,9 @@ unconfigured. It measures repeatability on those samples.
 
 ### All languages
 
-- On ambiguous Persian and Dari text, Auto can return `fa-prs` and instruct
-  Qwen to use the same language as the source. The Tehran and Kabul reviewers
-  agree on «باشندگان» as a candidate Dari cue and disagree on «تخم» and
+- The detector can return `fa-prs` on ambiguous Persian and Dari text.
+  Choose Persian or Dari manually in this preview.
+  The Tehran and Kabul reviewers agree on «باشندگان» as a candidate Dari cue and disagree on «تخم» and
   «دربارۀ». Keep all three out of single-word variety decisions.
 - The production Qwen reviewer runs with thinking off and returns no explanation
   field. Out-of-range evidence IDs are counted for diagnostics and do not change

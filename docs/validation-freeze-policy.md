@@ -1,12 +1,13 @@
-# v1.0.0 promise and validation freeze
+# Validated release claims and evaluation freeze
 
 The owner chose per-language verified and experimental tiers before
 independent evaluation. Extractive mode remains available and has its own
 main-point coverage metric. Qwen is experimental for every language today.
 A future release can claim verified abstractive summarization only for
 language-and-mode pairs that qualify. For example, Manual can qualify for a
-language while Auto remains experimental. If no pair qualifies, v1.0.0 stays
-on hold under the verified-abstractive requirement.
+language while Auto remains experimental. v1.0 is a local research preview.
+The verified-abstractive requirement applies before claiming validation for a
+future release. See the [current release status](status-and-release-gate.md).
 
 For each language and mode, the agreed provisional thresholds are zero
 observed material errors in displayed outputs, at most 30% fallback,
